@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020617">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="Prop Scout: strict supply and demand setups across forex, metals and crypto.">
 <title>Prop Scout · Live setups</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +27,11 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;scroll-padding-top:84px;-webkit-tap-highlight-color:rgba(34,197,94,.18)}
+body,button,summary,label{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+.skip{position:absolute;left:12px;top:-64px;z-index:60;padding:10px 14px;border-radius:var(--r-sm);background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font);
   -webkit-font-smoothing:antialiased;min-height:100vh;
   background-image:radial-gradient(1200px 500px at 15% -10%,rgba(34,197,94,.07),transparent 60%),
@@ -46,10 +51,11 @@ svg{flex:none}
 .brand small{display:block;font-weight:500;font-size:12px;color:var(--fg-3);letter-spacing:0}
 .status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);
   padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--buy);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
-.status.stale .dot{background:var(--warn);animation:none}
-.status.off .dot{background:var(--fg-3);animation:none}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--buy)}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--buy);animation:pulse 2s ease-out infinite}
+.status.stale .dot{background:var(--warn)} .status.stale .dot::after,.status.off .dot::after{animation:none;opacity:0}
+.status.off .dot{background:var(--fg-3)}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;
   padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);
   font-size:14px;font-weight:500;transition:background .2s var(--ease),border-color .2s var(--ease)}
@@ -87,6 +93,7 @@ section{margin-top:var(--s8)}
 .sig.SELL{--side:var(--sell);--side-soft:var(--sell-soft)} .sig.BUY{--side:var(--buy);--side-soft:var(--buy-soft)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .sig-top{display:flex;align-items:center;gap:var(--s3)}
+.who{min-width:0} .who .sym,.who .cls{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;letter-spacing:.04em;
   padding:5px 10px;border-radius:999px;background:var(--side-soft);color:var(--side)}
 .sym{font-size:20px;font-weight:700;letter-spacing:-.01em}
@@ -114,7 +121,8 @@ section{margin-top:var(--s8)}
 .chk.no{color:var(--fg-3)}
 .sig-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);margin-top:var(--s4);
   padding-top:var(--s4);border-top:1px solid var(--border);font-size:13px;color:var(--fg-3)}
-.copy{min-height:40px}
+.copy{min-height:40px;white-space:nowrap;margin-left:auto}
+.sig-foot{flex-wrap:wrap} .sig-foot>span{min-width:0}
 
 /* ---------- Empty state ---------- */
 .empty{display:flex;gap:var(--s5);align-items:center;background:var(--card);border:1px dashed var(--border-strong);
@@ -162,8 +170,8 @@ section{margin-top:var(--s8)}
 .row .rtop .rrt{font-size:13px;color:var(--fg-3);margin-left:auto}
 .row .rtop .rrt b{color:var(--fg-2);font-weight:500}
 .row .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.row .lg div{min-width:0}
-.row .lg span{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.row .lg .cell{display:block;min-width:0}
+.row .lg .lab2{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
 .row .lg .num{font-size:14px;color:var(--fg);overflow-wrap:anywhere}
 .row .lg .st{color:var(--sell)} .row .lg .tg{color:var(--buy)}
 .row summary::-webkit-details-marker{display:none}
@@ -179,9 +187,10 @@ section{margin-top:var(--s8)}
   border:1px solid rgba(251,191,36,.3);border-radius:var(--r-md);padding:10px 12px}
 
 /* ---------- Skeleton ---------- */
-.skel{height:220px;border-radius:var(--r-lg);border:1px solid var(--border);
-  background:linear-gradient(100deg,var(--card) 40%,var(--card-2) 50%,var(--card) 60%) 0 0/200% 100%;animation:shimmer 1.4s infinite}
-@keyframes shimmer{to{background-position:-200% 0}}
+.skel{position:relative;overflow:hidden;height:220px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--card)}
+.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.045) 50%,transparent 70%);
+  transform:translateX(-100%);animation:shimmer 1.4s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
 
 /* ---------- Footer / toast ---------- */
 footer{margin:var(--s8) 0 0;padding:var(--s6) 0 calc(var(--s8) + env(safe-area-inset-bottom));border-top:1px solid var(--border);color:var(--fg-3);font-size:13px}
@@ -206,6 +215,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to setups</a>
 <!-- SVG icon sprite (Lucide-style stroke icons; decorative unless labelled) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-logo" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -227,7 +237,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
       <svg width="30" height="30" aria-hidden="true"><use href="#i-logo"/></svg>
       <div>Prop Scout<small>Supply &amp; demand · Varis top-down</small></div>
     </div>
-    <div class="status off" id="status" role="status" aria-live="polite">
+    <div class="status off" id="status">
       <span class="dot" aria-hidden="true"></span><span id="statusText">Connecting…</span>
     </div>
     <button class="iconbtn" id="refresh" type="button" aria-label="Refresh results">
@@ -236,14 +246,14 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   </div>
 </header>
 
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <div class="hero">
-    <h1>Today’s setups</h1>
+    <h1>Today’s Setups</h1>
     <p>Every market is checked top-down every 15 minutes: daily trend, 4H targets, 1H liquidity sweep, then a fresh 15m zone. Only setups that pass every rule appear here.</p>
     <div class="banner" id="banner" role="alert">
       <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg><span id="bannerText"></span>
     </div>
-    <div class="kpis" aria-label="Summary">
+    <div class="kpis" role="group" aria-label="Summary">
       <div class="kpi gold"><div class="lab">Strict signals</div><div class="val" id="kStrict">–</div></div>
       <div class="kpi"><div class="lab">All setups</div><div class="val" id="kSetups">–</div></div>
       <div class="kpi"><div class="lab">Markets live</div><div class="val" id="kMarkets">–</div></div>
@@ -255,7 +265,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
     <div class="sec-head">
       <div>
         <h2 id="h-strict"><svg width="20" height="20" style="color:var(--strict)" aria-hidden="true"><use href="#i-shield"/></svg>
-          Strict signals <span class="badge gold" id="strictCount">0</span></h2>
+          Strict Signals <span class="badge gold" id="strictCount">0</span></h2>
         <p>Score 7/8 or higher <strong>and</strong> a 1H liquidity sweep. These are the ones sent to Telegram.</p>
       </div>
     </div>
@@ -265,7 +275,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <section aria-labelledby="h-mkts">
     <div class="sec-head">
       <div>
-        <h2 id="h-mkts">All markets</h2>
+        <h2 id="h-mkts">All Markets</h2>
         <p>Tap a setup to see why it scored what it did.</p>
       </div>
       <div class="filters">
@@ -275,35 +285,41 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
           <button type="button" data-f="Metals" aria-pressed="false">Metals</button>
           <button type="button" data-f="Crypto" aria-pressed="false">Crypto</button>
         </div>
-        <label class="toggle"><input type="checkbox" id="onlySetups"> With setups only</label>
+        <label class="toggle"><input type="checkbox" id="onlySetups" name="onlySetups"> With Setups Only</label>
       </div>
     </div>
     <div class="markets" id="markets"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
 
   <footer>
-    <div class="how" aria-label="How a setup is built"><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
+    <div class="how" role="group" aria-label="How a setup is built"><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
     Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only:
     you decide and place every trade, and you check the zone on your own chart before entering. Not financial advice.
   </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr" id="announce" aria-live="polite"></div>
 
 <script>
 const CLASS = {EURUSD:"Forex",GBPUSD:"Forex",AUDUSD:"Forex",XAUUSD:"Metals",XAGUSD:"Metals",BTCUSD:"Crypto",ETHUSD:"Crypto"};
 const NAME = {EURUSD:"Euro / US Dollar",GBPUSD:"Pound / US Dollar",AUDUSD:"Aussie / US Dollar",XAUUSD:"Gold",XAGUSD:"Silver",BTCUSD:"Bitcoin",ETHUSD:"Ethereum"};
 const SCAN_EVERY_MIN = 15, STALE_MIN = 45;
-let DATA = null, filter = "all";
+const FILTERS = ["all", "Forex", "Metals", "Crypto"];
+const params = new URLSearchParams(location.search);
+let DATA = null, filter = FILTERS.includes(params.get("f")) ? params.get("f") : "all", lastScan = null, lastStale = null;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NF2 = new Intl.NumberFormat(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const NF5 = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5, useGrouping: false});
+const RTF = new Intl.RelativeTimeFormat(undefined, {numeric: "auto"});
 const px = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? "–" :
-  (Math.abs(+v) >= 100 ? (+v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}) : String(+(+v).toFixed(5)));
+  (Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v));
 const icon = (id, size = 14) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const isStrict = s => s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2;
 const localTime = s => { const d = new Date(String(s || "").replace(" ", "T"));
   return isNaN(d) ? "" : d.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}); };
-const ago = m => m < 1 ? "just now" : m < 60 ? `${m} min ago` : `${Math.floor(m/60)} h ${m%60} min ago`;
+const ago = m => m < 1 ? RTF.format(0, "second") : m < 60 ? RTF.format(-m, "minute") : RTF.format(-Math.round(m / 60), "hour");
 
 function sideTag(dir, mini){
   const ic = dir === "SELL" ? "down" : "up";
@@ -326,7 +342,7 @@ function signalCard(r, s, i){
   const text = `${s.direction} ${r.symbol}\nEntry ${px(s.entry)}\nStop ${px(s.stop)}\nTarget ${px(s.target)} (RR ${s.rr})\nScore ${s.score}/8`;
   return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, score ${esc(s.score)} of 8">
     <div class="sig-top">${sideTag(s.direction)}
-      <div><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")}</div></div>
+      <div class="who"><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")}</div></div>
       <div class="score"><div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}</div></div>
     <div class="levels">
       <div class="lvl"><div class="k">Entry</div><div class="v num">${px(s.entry)}</div></div>
@@ -336,7 +352,7 @@ function signalCard(r, s, i){
     ${rrBar(s.rr)}
     <div class="checks">${checks(s)}</div>
     <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
-      <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy levels</button></div>
+      <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
 }
 
@@ -369,11 +385,11 @@ function marketCard(r, i){
   const sw = r["1h_sweep"];
   const sweepTxt = sw ? `${sw.type === "swept_high" ? "Swept high" : "Swept low"} <span class="num">${px(sw.level)}</span>` : "No 1H sweep";
   const rows = r.setups.map(s => `<details class="row"><summary>
-      <div class="rtop">${sideTag(s.direction, true)}<span class="rrt">RR <b class="num">1 : ${(+s.rr).toFixed(1)}</b></span>
-        <span class="sc ${isStrict(s)?"gold":""}">${esc(s.score)}/8</span></div>
-      <div class="lg"><div><span>Entry</span><b class="num">${px(s.entry)}</b></div>
-        <div><span>Stop</span><b class="num st">${px(s.stop)}</b></div>
-        <div><span>Target</span><b class="num tg">${px(s.target)}</b></div></div></summary>
+      <span class="rtop">${sideTag(s.direction, true)}<span class="rrt">RR <b class="num">1 : ${(+s.rr).toFixed(1)}</b></span>
+        <span class="sc ${isStrict(s)?"gold":""}">${esc(s.score)}/8</span></span>
+      <span class="lg"><span class="cell"><span class="lab2">Entry</span><b class="num">${px(s.entry)}</b></span>
+        <span class="cell"><span class="lab2">Stop</span><b class="num st">${px(s.stop)}</b></span>
+        <span class="cell"><span class="lab2">Target</span><b class="num tg">${px(s.target)}</b></span></span></summary>
       <div class="more">${esc(s.why)}<div class="chips">${checks(s)}</div></div></details>`).join("");
   return `<article class="mkt" data-cls="${cls}" data-has="${r.setups.length?1:0}" style="animation-delay:${i*40}ms">
     <div class="mkt-head"><div><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")} · ${cls}</div></div>
@@ -385,6 +401,13 @@ function marketCard(r, i){
   </article>`;
 }
 
+function syncURL(){
+  const q = new URLSearchParams(location.search);
+  filter === "all" ? q.delete("f") : q.set("f", filter);
+  $("#onlySetups").checked ? q.set("setups", "1") : q.delete("setups");
+  q.delete("v"); q.delete("t");
+  const s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+}
 function applyFilter(){
   const only = $("#onlySetups").checked;
   document.querySelectorAll(".mkt").forEach(el => {
@@ -410,13 +433,18 @@ function render(){
 
   $("#signals").innerHTML = strict.length ? strict.map((x, i) => signalCard(x.r, x.s, i)).join("")
     : `<div class="empty"><div class="ico">${icon("shield",26)}</div><div>
-         <h3>No strict signals right now</h3>
+         <h3>No Strict Signals Right Now</h3>
          <p>Nothing passes every rule at the moment. No trade is a valid answer: protecting the account comes first.</p>
          ${closestCandidate(res)}</div></div>`;
   const order = Object.keys(CLASS);
   $("#markets").innerHTML = [...res].sort((a, b) => ((b.setups||[]).length ? 1 : 0) - ((a.setups||[]).length ? 1 : 0) || order.indexOf(a.symbol) - order.indexOf(b.symbol))
     .map(marketCard).join("");
   applyFilter();
+  document.querySelectorAll(".sym,.num").forEach(el => el.setAttribute("translate", "no"));
+  if (DATA.scanned_at !== lastScan) {
+    if (lastScan !== null) announce(`New scan: ${strict.length} strict signal${strict.length === 1 ? "" : "s"}, ${all.length} setups.`);
+    lastScan = DATA.scanned_at;
+  }
   tick();
 }
 
@@ -427,6 +455,8 @@ function tick(){
   const stale = mins > STALE_MIN;
   $("#status").className = "status" + (stale ? " stale" : "");
   $("#statusText").innerHTML = stale ? `Scan ${ago(mins)}` : `Live · ${ago(mins)}<span class="long"> · next scan ~${next} min</span>`;
+  if (lastStale !== null && stale !== lastStale) announce(stale ? "Warning: scan results are out of date." : "Scans are live again.");
+  lastStale = stale;
   const b = $("#banner");
   if (stale) { b.classList.add("show"); $("#bannerText").textContent =
     `The last scan finished ${ago(mins)}. The scheduler may be paused or delayed, so treat these levels as out of date.`; }
@@ -443,12 +473,13 @@ async function load(manual){
   } catch (e) {
     if (!DATA) {
       $("#statusText").textContent = "Waiting for the first scan";
-      $("#signals").innerHTML = `<div class="empty"><div class="ico">${icon("info",26)}</div><div><h3>No scan results yet</h3><p>The first scan appears within 15 minutes of setup.</p></div></div>`;
+      $("#signals").innerHTML = `<div class="empty"><div class="ico">${icon("info",26)}</div><div><h3>No Scan Results Yet</h3><p>The first scan appears within 15 minutes of setup.</p></div></div>`;
       $("#markets").innerHTML = "";
     } else if (manual) toast("Couldn’t refresh. Showing the last results.");
   } finally { btn.classList.remove("spin"); btn.disabled = false; }
 }
 
+function announce(msg){ const a = $("#announce"); a.textContent = ""; setTimeout(() => { a.textContent = msg; }, 50); }
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
 
@@ -456,9 +487,11 @@ document.addEventListener("click", async e => {
   const c = e.target.closest("[data-copy]");
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Levels copied"); } catch { toast("Copy not allowed in this browser"); } }
   const f = e.target.closest(".seg button");
-  if (f) { filter = f.dataset.f; document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b === f))); applyFilter(); }
+  if (f) { filter = f.dataset.f; setPressed(); applyFilter(); syncURL(); }
 });
-$("#onlySetups").addEventListener("change", applyFilter);
+$("#onlySetups").addEventListener("change", () => { applyFilter(); syncURL(); });
+function setPressed(){ document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter))); }
+$("#onlySetups").checked = params.get("setups") === "1"; setPressed();
 $("#refresh").addEventListener("click", () => load(true));
 load(); setInterval(load, 5 * 60 * 1000); setInterval(tick, 30 * 1000);
 </script>
