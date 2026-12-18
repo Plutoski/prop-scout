@@ -246,11 +246,11 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:30:48.224387+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "win",
+   "r_hold": 2.727,
    "r_jaybe": 0.182,
    "filled_at": "2026-12-18 12:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-18 13:30:00+00:00"
   },
   {
    "strategy": "A",
@@ -318,7 +318,7 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -336,7 +336,7 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -372,7 +372,7 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 10:00:43.151271+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -390,7 +390,7 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 10:00:43.151271+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -408,7 +408,7 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 11:01:11.903627+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -444,7 +444,7 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 11:02:23.323312+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -482,7 +482,9 @@
    "created": "2026-12-18 13:30:38.648887+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -498,7 +500,9 @@
    "created": "2026-12-18 13:30:38.648887+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
