@@ -345,8 +345,10 @@ function closestCandidate(results){
   for (const r of results) if (!r.error) for (const s of r.setups) if (!best || s.score > best.s.score) best = {r, s};
   if (!best) return "";
   const p = best.s.score_parts || {}, missing = [];
-  if ((p.sweep||0) < 2) missing.push("a 1H liquidity sweep");
-  if (best.s.score < 7) missing.push(`${7 - best.s.score} more point${7-best.s.score>1?"s":""}`);
+  const noSweep = (p.sweep||0) < 2;
+  if (noSweep) missing.push("a 1H liquidity sweep");              // a sweep adds 2 points
+  const short = 7 - best.s.score - (noSweep ? 2 : 0);
+  if (short > 0) missing.push(`${short} more point${short > 1 ? "s" : ""}`);
   return `<div class="near">Closest: <strong>${esc(best.s.direction)} ${esc(best.r.symbol)}</strong> at ${esc(best.s.score)}/8, still needs ${esc(missing.join(" and "))}.</div>`;
 }
 
