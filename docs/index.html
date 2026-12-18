@@ -241,7 +241,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <div class="wrap">
     <div class="brand">
       <svg width="30" height="30" aria-hidden="true"><use href="#i-logo"/></svg>
-      <div>Prop Scout<small>Supply &amp; demand · Varis top-down</small></div>
+      <div>Prop Scout<small>Supply &amp; demand · Forex, metals &amp; crypto</small></div>
     </div>
     <div class="status off" id="status">
       <span class="dot" aria-hidden="true"></span><span id="statusText">Connecting…</span>
@@ -256,7 +256,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 <main class="wrap" id="main" tabindex="-1">
   <div class="hero">
     <h1>Today’s Setups</h1>
-    <p>Every market is checked top-down every 15 minutes: daily trend, 4H targets, 1H liquidity sweep, then a fresh 15m zone. Only setups that pass every rule appear here.</p>
+    <p>Every market is checked every 15 minutes: daily trend, 4H targets, 1H liquidity sweep, then a fresh 15m zone. Only setups that pass every rule appear here.</p>
     <div class="banner" id="banner" role="alert">
       <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg><span id="bannerText"></span>
     </div>
@@ -308,6 +308,11 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 <div class="sr" id="announce" aria-live="polite"></div>
 
 <script>
+// Scan data lives on the "data" branch. On Vercel it comes through /data/ (a proxy, see vercel.json);
+// on github.io it is read straight from GitHub.
+const DATA_URL = location.hostname.endsWith("github.io")
+  ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json"
+  : "/data/latest.json";
 const CLASS = {EURUSD:"Forex",GBPUSD:"Forex",AUDUSD:"Forex",XAUUSD:"Metals",XAGUSD:"Metals",BTCUSD:"Crypto",ETHUSD:"Crypto"};
 const NAME = {EURUSD:"Euro / US Dollar",GBPUSD:"Pound / US Dollar",AUDUSD:"Aussie / US Dollar",XAUUSD:"Gold",XAGUSD:"Silver",BTCUSD:"Bitcoin",ETHUSD:"Ethereum"};
 const SCAN_EVERY_MIN = 15, STALE_MIN = 45;
@@ -473,7 +478,7 @@ function tick(){
 async function load(manual){
   const btn = $("#refresh"); btn.classList.add("spin"); btn.disabled = true;
   try {
-    const r = await fetch("latest.json?t=" + Date.now(), {cache: "no-store"});
+    const r = await fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
     DATA = await r.json(); render();
     if (manual) toast("Updated");

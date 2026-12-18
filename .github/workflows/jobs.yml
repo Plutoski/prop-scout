@@ -24,17 +24,25 @@ jobs:
       - run: pip install certifi
       - name: Tests
         run: python jobs/test_jobs.py
+      - name: Get saved data (data branch)
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          cp /tmp/data/seen.json jobs/seen.json
       - name: Find jobs
         run: python jobs/scout.py
-      - name: Save results for the website
+      - name: Save results to the data branch (main stays untouched, so Vercel doesn't redeploy)
         run: |
+          cp docs/jobs/jobs.json /tmp/data/jobs.json
+          cp jobs/seen.json /tmp/data/seen.json
+          cd /tmp/data
           git config user.name "job-scout-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/jobs/jobs.json jobs/seen.json
+          git add jobs.json seen.json
           git diff --cached --quiet && exit 0
           git commit -m "Job Scout: new results"
           for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs && git push && exit 0
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && exit 0
             sleep $((i * 5))
           done
           exit 1

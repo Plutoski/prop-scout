@@ -2,3 +2,7 @@
 __pycache__/
 account.json
 /latest.json
+sent.json
+jobs/seen.json
+docs/latest.json
+docs/jobs/jobs.json

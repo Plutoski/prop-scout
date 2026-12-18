@@ -37,6 +37,12 @@ jobs:
           python test_scanner.py
           python test_notify.py
 
+      - name: Get saved data (data branch)
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          cp /tmp/data/sent.json sent.json
+
       - name: Telegram test message (only when ticked)
         if: ${{ inputs.test_telegram }}
         env:
@@ -50,17 +56,18 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python notify.py once
 
-      - name: Save results for the website
+      - name: Save results to the data branch (main stays untouched, so Vercel doesn't redeploy)
         run: |
-          cp latest.json docs/latest.json
+          cp latest.json sent.json /tmp/data/
+          cd /tmp/data
           git config user.name "prop-scout-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sent.json docs/latest.json
+          git add latest.json sent.json
           git diff --cached --quiet && exit 0
           git commit -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
           # Job Scout also saves here; retry so sent.json is never lost (that would re-send alerts)
           for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs --quiet && git push && exit 0
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && exit 0
             sleep $((i * 5))
           done
           exit 1
