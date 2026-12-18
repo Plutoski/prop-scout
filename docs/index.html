@@ -28,7 +28,7 @@
   .setup{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
   .dir{font-weight:700} .SELL{color:var(--sell)} .BUY{color:var(--buy)}
   .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}
-  .levels div{background:#0f141a;border-radius:8px;padding:6px 8px}
+  .levels div{background:#0f141a;border-radius:8px;padding:6px 8px;min-width:0;overflow-wrap:anywhere}
   .levels span{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
   .why{color:var(--dim);font-size:13px}
   .strict{color:#0d1117;background:var(--gold);border-color:var(--gold);font-weight:650}
@@ -55,6 +55,9 @@ Check the zone on your own chart before entering.</footer>
 
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Round like a chart does: 2 decimals above 100 (crypto, gold), else up to 5 (forex, silver)
+const px = v => (v === null || v === undefined || v === "") ? "–" :
+  (Math.abs(+v) >= 100 ? (+v).toFixed(2) : String(+(+v).toFixed(5)));
 const isStrict = s => s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2;
 
 function setupHTML(r, s, showSym){
@@ -62,8 +65,8 @@ function setupHTML(r, s, showSym){
     <div class="row"><div><span class="dir ${esc(s.direction)}">${esc(s.direction)}</span>
       ${showSym ? `<span class="sym"> ${esc(r.symbol)}</span>` : ""}</div>
       <span class="pill ${isStrict(s) ? "strict" : ""}">${esc(s.score)}/8</span></div>
-    <div class="levels"><div><span>Entry</span>${esc(s.entry)}</div>
-      <div><span>Stop</span>${esc(s.stop)}</div><div><span>Target</span>${esc(s.target)}</div></div>
+    <div class="levels"><div><span>Entry</span>${px(s.entry)}</div>
+      <div><span>Stop</span>${px(s.stop)}</div><div><span>Target</span>${px(s.target)}</div></div>
     <div class="why">RR ${esc(s.rr)} · ${esc(s.why)}</div></div>`;
 }
 
@@ -95,12 +98,12 @@ async function load(){
       continue;
     }
     for (const s of r.setups) if (isStrict(s)) strictHTML += `<div class="card">${setupHTML(r, s, true)}
-      <div class="meta">Price now ${esc(r.price)} · data ${esc(r.as_of)}</div></div>`;
-    const sweep = r["1h_sweep"] ? `${r["1h_sweep"].type.replace("_", " ")} ${r["1h_sweep"].level}` : "no 1H sweep";
+      <div class="meta">Price now ${px(r.price)} · data ${esc(r.as_of)}</div></div>`;
+    const sweep = r["1h_sweep"] ? `${r["1h_sweep"].type.replace("_", " ")} ${px(r["1h_sweep"].level)}` : "no 1H sweep";
     allHTML += `<div class="card">
-      <div class="row"><span class="sym">${esc(r.symbol)}</span><span class="price">${esc(r.price)}</span></div>
+      <div class="row"><span class="sym">${esc(r.symbol)}</span><span class="price">${px(r.price)}</span></div>
       <div class="meta">Daily <b class="${esc(r.daily_trend)}">${esc(r.daily_trend)}</b> · ${esc(sweep)}</div>
-      <div class="meta">4H: ${esc(r["4h_swing_low_below"])} – ${esc(r["4h_swing_high_above"])}</div>
+      <div class="meta">4H: ${px(r["4h_swing_low_below"])} – ${px(r["4h_swing_high_above"])}</div>
       ${r.setups.length ? r.setups.map(s => setupHTML(r, s, false)).join("")
         : `<div class="meta">No setups: ${esc(r.zones_dropped || "nothing passes the rules")}</div>`}
     </div>`;
