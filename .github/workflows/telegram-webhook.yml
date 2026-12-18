@@ -1,0 +1,60 @@
+name: Telegram instant replies (webhook)
+
+# Run once by hand. "set" makes Telegram send your messages straight to the website's
+# /api/telegram function, so the bot answers in about a second. "delete" goes back to the
+# 15-minute fallback. The bot token never leaves GitHub Secrets: the website function
+# doesn't need it, because it answers inside Telegram's own request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "set or delete"
+        required: true
+        default: set
+        type: choice
+        options: [set, delete]
+
+permissions:
+  contents: write
+
+jobs:
+  webhook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Save the owner check (a hash of your chat ID) to the data branch
+        if: ${{ inputs.action == 'set' }}
+        env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$TELEGRAM_CHAT_ID" ] || { echo "TELEGRAM_CHAT_ID secret is missing"; exit 1; }
+          HASH=$(printf '%s' "$TELEGRAM_CHAT_ID" | sha256sum | cut -d' ' -f1)
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          printf '{"chat_sha256":"%s"}\n' "$HASH" > /tmp/data/owner.json
+          cd /tmp/data
+          git config user.name "prop-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add owner.json
+          git diff --cached --quiet || git commit -m "Telegram owner check"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && break
+            sleep $((i * 5))
+          done
+      - name: Tell Telegram where to send messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          [ -n "$TELEGRAM_BOT_TOKEN" ] || { echo "TELEGRAM_BOT_TOKEN secret is missing"; exit 1; }
+          if [ "${{ inputs.action }}" = "set" ]; then
+            curl -sS "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/setWebhook" \
+              --data-urlencode "url=https://prop-scout-docs.vercel.app/api/telegram" \
+              --data-urlencode 'allowed_updates=["message"]' | tee /tmp/r.json
+          else
+            curl -sS "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/deleteWebhook" | tee /tmp/r.json
+          fi
+          grep -q '"ok":true' /tmp/r.json
+          echo
+          curl -sS "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getWebhookInfo" | sed 's/bot[0-9]*:[A-Za-z0-9_-]*/bot***/g'

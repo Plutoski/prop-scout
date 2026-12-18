@@ -1,7 +1,8 @@
 """
 tg_commands.py - the "agent room" commands you can send the Telegram bot.
 
-Checked on every scan (every 15 minutes), so a reply can take up to 15 minutes.
+Normally answered instantly by the Vercel webhook (docs/api/telegram.js). This 15-minute
+poll is the fallback: it only runs when no webhook is set (Telegram answers 409 otherwise).
 Only messages from YOUR chat ID are answered; everything else is ignored.
 Answers come straight from the scanner's numbers (no AI writing the numbers).
 
@@ -14,6 +15,7 @@ Answers come straight from the scanner's numbers (no AI writing the numbers).
 """
 import json
 import ssl
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -138,6 +140,11 @@ def handle(token, chat_id, latest, j, send):
         return 0
     try:
         updates = fetch_updates(token, int(j.get("tg_offset", 0)))
+    except urllib.error.HTTPError as err:
+        if err.code == 409:                      # webhook active: Vercel answers instantly instead
+            return 0
+        print(f"telegram commands skipped ({err})")
+        return 0
     except Exception as err:                     # never let commands break the scan
         print(f"telegram commands skipped ({err})")
         return 0
