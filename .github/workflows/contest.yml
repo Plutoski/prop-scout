@@ -1,0 +1,76 @@
+name: Contest (A vs B vs C)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contest
+  cancel-in-progress: false
+
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [EURUSD, GBPUSD, AUDUSD, XAUUSD, BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD]
+        period: [pick, test]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: |
+          python test_seiden.py
+          python test_contest.py
+      - name: Replay ${{ matrix.market }} (${{ matrix.period }} period)
+        run: python -u contest.py part ${{ matrix.market }} ${{ matrix.period }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contest-${{ matrix.market }}-${{ matrix.period }}
+          path: contest-${{ matrix.market }}-${{ matrix.period }}.json
+          retention-days: 14
+
+  merge:
+    needs: part
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: contest-*
+          merge-multiple: true
+      - name: Pick on 2024-26, judge on 2021-24
+        run: |
+          ls -la contest-*.json
+          python -u contest.py merge contest-*.json
+      - name: Save to the data branch
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          cp contest.json /tmp/data/contest.json
+          cd /tmp/data
+          git config user.name "prop-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Contest $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
