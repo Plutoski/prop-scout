@@ -230,7 +230,9 @@
    "created": "2026-12-18 09:30:48.224387+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -246,7 +248,9 @@
    "created": "2026-12-18 09:30:48.224387+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -260,9 +264,11 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -276,9 +282,11 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -294,7 +302,9 @@
    "created": "2026-12-18 09:45:31.729569+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -310,7 +320,9 @@
    "created": "2026-12-18 09:45:31.729569+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -326,7 +338,9 @@
    "created": "2026-12-18 09:45:31.729569+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -340,6 +354,40 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 57.05,
+   "stop": 57.468,
+   "target": 54.68,
+   "rr": 5.01,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-18 10:00:43.151271+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "SELL",
+   "entry": 0.04697,
+   "stop": 0.04711,
+   "target": 0.04532,
+   "rr": 8.93,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 10:00:43.151271+00:00",
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null
