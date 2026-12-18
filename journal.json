@@ -354,7 +354,7 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:45:31.729569+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "filled_at": null,
@@ -395,8 +395,41 @@
    "r_jaybe": null,
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 60.15,
+   "stop": 60.678,
+   "target": 54.68,
+   "rr": 9.41,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-18 11:01:11.903627+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.0457,
+   "stop": 0.04557,
+   "target": 0.04794,
+   "rr": 13.07,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 11:01:11.903627+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
- "gate_why": "backtest: no strategy beat the dumb baselines after costs, so alerts are paused while both strategies keep being paper-tracked"
+ "gate_why": "backtest: no strategy beat the dumb baselines after costs, so alerts are paused while both strategies keep being paper-tracked",
+ "contest_first_seen": {}
 }
