@@ -180,7 +180,7 @@ def _binance_zip(url):
                          "Volume": df[5].astype(float).values}, index=idx)
 
 
-def binance_15m(sym, start, end, workers=8):
+def binance_15m(sym, start, end, workers=8, interval="15m"):
     pair = BINANCE[sym]
     base = "https://data.binance.vision/data/spot"
     urls = []
@@ -189,10 +189,10 @@ def binance_15m(sym, start, end, workers=8):
     this_month = pd.Timestamp.now(tz="UTC").tz_convert(None).to_period("M")
     for m in months:
         if m < this_month:
-            urls.append(f"{base}/monthly/klines/{pair}/15m/{pair}-15m-{m.year}-{m.month:02d}.zip")
+            urls.append(f"{base}/monthly/klines/{pair}/{interval}/{pair}-{interval}-{m.year}-{m.month:02d}.zip")
         else:
             for d in pd.date_range(m.start_time, min(end.tz_convert(None), m.end_time), freq="1D"):
-                urls.append(f"{base}/daily/klines/{pair}/15m/{pair}-15m-{d:%Y-%m-%d}.zip")
+                urls.append(f"{base}/daily/klines/{pair}/{interval}/{pair}-{interval}-{d:%Y-%m-%d}.zip")
     with ThreadPoolExecutor(workers) as ex:
         parts = [p for p in ex.map(_binance_zip, urls) if p is not None and len(p)]
     if not parts:
