@@ -725,6 +725,25 @@
    "twin_status": "half_win",
    "filled_at": "2026-12-18 16:45:00+00:00",
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "EURUSD",
+   "direction": "SELL",
+   "entry": 1.06849,
+   "stop": 1.06886,
+   "target": 1.06655,
+   "rr": 3.88,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 21:00:46.703371+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 1.06883
   }
  ],
  "gate": [],
