@@ -223,6 +223,13 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   background:var(--muted);color:var(--fg-2);white-space:nowrap}
 .stag.B{background:rgba(56,189,248,.12);color:#7DD3FC}
 .notsent{margin-top:var(--s3);font-size:12px;color:var(--fg-3)}
+.notice{margin-top:var(--s3);font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
+.wc{margin-top:var(--s3);font-size:14px;color:var(--fg)}
+.wc small{display:block;color:var(--fg-3);font-size:12px;margin-top:2px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.stag.wrap{white-space:normal;display:inline-block}
+.cal{width:100%;max-width:340px;height:auto;margin-top:var(--s2)}
+.cal text{fill:var(--fg-3);font-size:10px}
 .jb{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--border);font-size:13px;color:var(--fg-3);display:flex;gap:8px;align-items:flex-start}
 .jb b{color:var(--fg-2);font-weight:600}
 .tr{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
@@ -287,7 +294,8 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 <main class="wrap" id="main" tabindex="-1">
   <div class="hero">
     <h1>Today’s Setups</h1>
-    <p>Every market is checked every 15 minutes by two strategies side by side: <strong>A</strong>, your Varis rules, and <strong>B</strong>, Jaybe FX’s 8 steps. Both are paper-tracked. Telegram alerts only come from a strategy that beat dumb baselines after costs in the backtest.</p>
+    <p>Every market is checked every 15 minutes. Telegram alerts only come from an <strong>Edge Search</strong> strategy that passed a final test on years it was never tuned on. Until one does, setups are shown and paper-tracked only.</p>
+    <p class="notice" id="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
     <div class="banner" id="banner" role="alert">
       <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg><span id="bannerText"></span>
     </div>
@@ -304,7 +312,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
       <div>
         <h2 id="h-strict"><svg width="20" height="20" style="color:var(--strict)" aria-hidden="true"><use href="#i-shield"/></svg>
           Strict Signals <span class="badge gold" id="strictCount">0</span></h2>
-        <p id="strictDesc">Strategy A at 7/8 or higher with a 1H liquidity sweep, and every Strategy B setup that passes all 8 steps.</p>
+        <p id="strictDesc">Setups from Edge Search strategies that passed, plus Strategy A and B setups (tracked only).</p>
       </div>
     </div>
     <div class="signals" id="signals"><div class="skel"></div><div class="skel"></div></div>
@@ -342,8 +350,8 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <footer>
     <div class="how" role="group" aria-label="How Strategy A builds a setup"><span>A:</span><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
     <div class="how" role="group" aria-label="How Strategy B builds a setup"><span>B:</span><span>1H trend + BOS</span>→<span>A+ zone (impulse, FVG)</span>→<span>Tap</span>→<span>15m shift + FVG + sweep</span>→<span>RR ≥ 1:2</span></div>
-    Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only:
-    you decide and place every trade, and you check the zone on your own chart before entering. Not financial advice.
+    Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only.
+    <strong>Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</strong>
   </footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -373,9 +381,8 @@ const icon = (id, size = 14) => `<svg width="${size}" height="${size}" aria-hidd
 const isStrict = s => s.strategy === "B" || (s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2);
 const STRAT = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX", C: "Strategy C · Seiden"};
 const stag = s => `<span class="stag ${s.strategy === "A" || !s.strategy ? "" : "B"}">${esc(s.version ? "Contest winner " + s.version : STRAT[s.strategy || "A"])}</span>`;
-let ALLOWED = ["A_strict"];
-const isAlerted = s => s.version ? ALLOWED.includes("contest")
-  : s.strategy === "B" ? ALLOWED.includes("B") : ALLOWED.includes("A_strict");
+let ALLOWED = [];
+const isAlerted = s => s.win_chance !== undefined && ALLOWED.includes(s.version);
 const R = v => v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
 const PCT = v => v === null || v === undefined ? "–" : `${Math.round(v * 100)}%`;
 const localTime = s => { const d = new Date(String(s || "").replace(" ", "T"));
@@ -418,7 +425,7 @@ function signalCard(r, s, i){
     </div>
     ${rrBar(s.rr)}
     <div class="checks">${checks(s)}</div>
-    ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: this strategy hasn’t beaten the baselines yet.</div>`}
+    ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: alerts come only from Edge Search strategies that passed.</div>`}
     <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
       <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
@@ -525,6 +532,72 @@ function quarterBars(bq){
   const lbls = qs.map(([q]) => `<span>${esc(q.replace("-", " "))}</span>`).join("");
   return `<div class="sub">Total result by quarter (does the edge last?)</div><div class="qbars" role="img" aria-label="Total result per quarter: ${esc(qs.map(([q, s]) => q + " " + R(s.total_r)).join(", "))}">${bars}</div><div class="qlbl">${lbls}</div>`;
 }
+const FAM = {trend: "Trend · channel breakout", trend_long: "Trend · crypto buys only", xmom: "Crypto momentum · top 2 / bottom 2", meanrev: "Mean reversion · RSI(2) (control)"};
+function edgeName(v){
+  const p = v.family === "xmom" ? `${v.param}-day ranking` : v.family === "meanrev" ? `RSI < ${v.param}` : `${v.param} candles`;
+  return `${FAM[v.family] || v.family} · ${v.tf} · ${p}`;
+}
+function edgeSignalCard(s, i){
+  const text = `${s.direction} ${s.symbol} (Edge Search ${s.version})\nEntry about ${px(s.entry)}\nStop ${px(s.stop)}\n${s.target != null ? "Target " + px(s.target) : "Exit: " + s.exit_rule}\nWin chance ${PCT(s.win_chance)} (${PCT(s.win_low)}–${PCT(s.win_high)}, ${s.chance_n} past trades, ${s.chance_source})`;
+  return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(s.symbol)}, Edge Search">
+    <div class="sig-top">${sideTag(s.direction)}
+      <div class="who"><div class="sym">${esc(s.symbol)}</div><div class="cls"><span class="stag B wrap">${esc(edgeName({family: s.family, tf: s.tf, param: s.version.split("/")[2]}))}</span></div></div>
+      <div class="score"><div class="big num">${PCT(s.win_chance)}</div><span class="sr">win chance</span></div></div>
+    <div class="levels">
+      <div class="lvl"><div class="k">Entry (about)</div><div class="v num">${px(s.entry)}</div></div>
+      <div class="lvl stop"><div class="k">Stop</div><div class="v num">${px(s.stop)}</div></div>
+      <div class="lvl tgt"><div class="k">${s.target != null ? "Target" : "Exit"}</div><div class="v ${s.target != null ? "num" : ""}" style="${s.target != null ? "" : "font-size:12px"}">${s.target != null ? px(s.target) : esc(s.exit_rule)}</div></div>
+    </div>
+    <div class="wc">Win chance <b class="num">${PCT(s.win_chance)}</b> (range ${PCT(s.win_low)}–${PCT(s.win_high)})
+      <small>Estimate from ${esc(s.chance_n)} past trades · source: ${esc(s.chance_source)}${s.break_even != null ? ` · break-even at this target ${PCT(s.break_even)}` : ""}${s.expected_r != null ? ` · average ${R(s.expected_r)} per trade in 2021–2026` : ""}</small></div>
+    <div class="sig-foot"><span>${esc(s.tf)} candle closed ${esc(localTime(s.signal_time))}</span>
+      <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
+  </article>`;
+}
+function calChart(cal){
+  const bins = (cal || {}).bins || [];
+  if (!bins.length) return "";
+  const W = 300, H = 180, P = 28, x = v => P + v * (W - P - 8), y = v => H - P - v * (H - P - 8);
+  const pts = bins.map(b => `<line x1="${x(b.predicted)}" x2="${x(b.predicted)}" y1="${y(b.lo)}" y2="${y(b.hi)}" stroke="currentColor" opacity=".5"/>
+    <circle cx="${x(b.predicted)}" cy="${y(b.actual)}" r="4" fill="${b.pass ? "#22C55E" : "#EF4444"}"><title>predicted ${PCT(b.predicted)}, real ${PCT(b.actual)} over ${b.n} trades</title></circle>`).join("");
+  return `<svg class="cal" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calibration: ${esc(bins.map(b => `predicted ${PCT(b.predicted)}, real ${PCT(b.actual)} (${b.n} trades)`).join("; "))}">
+    <line x1="${x(0)}" y1="${y(0)}" x2="${x(1)}" y2="${y(1)}" stroke="currentColor" opacity=".25" stroke-dasharray="4 4"/>
+    <line x1="${P}" y1="${y(0)}" x2="${W - 8}" y2="${y(0)}" stroke="currentColor" opacity=".3"/><line x1="${P}" y1="${y(0)}" x2="${P}" y2="8" stroke="currentColor" opacity=".3"/>
+    <text x="${P}" y="${H - 8}">0%</text><text x="${W - 30}" y="${H - 8}">100%</text><text x="2" y="14">100%</text>
+    <text x="${W / 2 - 40}" y="${H - 8}">predicted win chance</text>${pts}</svg>`;
+}
+const GATE = {trades: "Enough trades", profitable: "Profitable after costs", both_halves: "Profitable in 2021–23 and 2024–26", beats_random: "Beats random entries by 0.05R+",
+  without_top5: "Profitable without its best 5%", max_dd: "Worst losing run ≤ 20R", groups: "Works in forex and crypto separately", weekdays: "Works on ≥5 of 7 rebalance days",
+  costs_stress: "Profitable with harsher costs", track_record: "Enough old data to judge", luck_test: "Passes the luck test (block bootstrap, Holm)"};
+const VERDICT = {pass: ["yes", "Passed: alerts on"], fail: ["no", "Failed"], inconclusive: ["no", "Inconclusive: not enough old data"]};
+function edgeCard(){
+  const e = DATA.edge;
+  if (!e) return `<article class="trc" style="grid-column:1/-1"><h3>Edge Search <span class="verdict">No verdict yet</span></h3>
+    <p>20 strategy versions with published evidence behind them (trend following, crypto momentum, a mean-reversion control) are being tested: picked on 2021–2026, then judged once on the years before 2021.</p></article>`;
+  const fin = e.final || {}, names = Object.keys(fin), passed = (e.eligible || []).length;
+  const head = e.stage !== "final" ? `<span class="verdict">Picking done · final test pending</span>`
+    : passed ? `<span class="verdict yes">${passed} passed: alerts on</span>` : `<span class="verdict no">Nothing passed: alerts off</span>`;
+  const byName = Object.fromEntries((e.versions || []).map(v => [v.name, v]));
+  const rows = [...(e.versions || [])].sort((a, b) => (b.t_daily ?? -99) - (a.t_daily ?? -99)).map(v => `<tr${(e.forwarded || []).includes(v.name) ? ' style="background:rgba(56,189,248,.08)"' : ""}>
+      <td>${esc(edgeName(v))}${(e.forwarded || []).includes(v.name) ? " ★" : ""}</td><td class="num">${v.trades ?? 0}</td><td class="num">${PCT(v.win_rate)}</td>
+      <td class="num ${sign(v.avg_r)}">${R(v.avg_r)}</td><td class="num">${v.max_dd_r == null ? "–" : (+v.max_dd_r).toFixed(1) + "R"}</td>
+      <td class="num">${v.t_daily == null ? "–" : (+v.t_daily).toFixed(2)}</td><td>${v.candidate ? "✓" : "✗"}</td></tr>`).join("");
+  const finals = names.map(n => { const f = fin[n], [cls, lbl] = VERDICT[f.verdict] || ["no", f.verdict];
+    const ck = f.checks || {}, wc = (e.calibration || {})[n];
+    return `<div class="sub">${esc(edgeName(byName[n] || {family: n.split("/")[0], tf: n.split("/")[1], param: n.split("/")[2]}))} · <span class="verdict ${cls}">${esc(lbl)}</span></div>
+      <div class="stats">${statBox("Trades", f.trades ?? 0)}${statBox("Win rate", PCT(f.win_rate))}${statBox("Avg per trade", R(f.avg_r), sign(f.avg_r))}
+        ${statBox("Random entries", R(f.random_avg), sign(f.random_avg))}${statBox("Harsher costs", R(f.stress_avg_r), sign(f.stress_avg_r))}${statBox("Worst run", f.max_dd_r == null ? "–" : (+f.max_dd_r).toFixed(1) + "R")}</div>
+      <div class="checks" style="margin-top:var(--s3)">${Object.keys(GATE).filter(k => k in ck).map(k => `<span class="chk ${ck[k] ? "ok" : ""}">${icon(ck[k] ? "check" : "info", 12)}<span>${GATE[k]}</span><span class="sr">${ck[k] ? "passed" : "failed"}</span></span>`).join("")}</div>
+      ${wc ? `<p>Win chance source: <b>${esc(wc.source)}</b>${wc.bins ? " · checked on the untouched years (dots inside the bars = honest)" : " (plain win rate: the model and table were not accurate enough on the untouched years)"}</p>${calChart(wc)}` : ""}`; }).join("");
+  const noForward = e.stage === "pick" || !names.length;
+  return `<article class="trc" style="grid-column:1/-1"><h3>Edge Search ${head}</h3>
+    <p>20 versions with published evidence behind them, fixed before any result was seen. Picked on 2021–2026 (daily-result t-stat, Deflated Sharpe ≥ ${e.dsr_min ?? 0.95} counting all ${e.n_trials ?? "–"} versions ever tried, overfitting check PBO ≤ ${e.pbo_max ?? 0.1}), then judged once on the years before 2021. Gold has little old data (gold token from late 2019); Solana is left out of the final test (history starts Aug 2020).</p>
+    <div class="stats">${statBox("Versions", (e.versions || []).length)}${statBox("Passed picking", (e.versions || []).filter(v => v.candidate).length)}${statBox("Overfitting (PBO)", e.pbo == null ? "–" : PCT(e.pbo))}${statBox("Sent to final test", (e.forwarded || []).length)}${statBox("Final passes", passed)}</div>
+    ${noForward && e.stage === "final" ? "<p>No version passed every picking check, so nothing was sent to the final test.</p>" : ""}
+    ${finals}
+    <div class="sub">All versions on 2021–2026 (★ = sent to the final test)</div>
+    <div class="tw"><table class="mt"><thead><tr><th>Version</th><th>Trades</th><th>Win rate</th><th>Avg</th><th>Worst run</th><th>t (daily)</th><th>All checks</th></tr></thead><tbody>${rows}</tbody></table></div></article>`;
+}
 const EXIT_NAME = {E1: "own target", E2: "nearest 1H liquidity", E3: "1R, wider stop", E4: "half off at 1R"};
 const STRAT_NAME = {A: "Varis", B: "Jaybe FX", C: "Seiden"};
 function contestCard(){
@@ -571,7 +644,7 @@ function trackRecord(){
   $("#trDesc").textContent = bt
     ? `Backtest ${dayMonthYear(bt.data_from)} to ${dayMonthYear(bt.data_to)}${bt.source === "long" ? " (free history: FXCM forex, Binance crypto, PAX Gold for gold)" : ""}${bt.markets ? ", markets: " + bt.markets.join(", ") : ""}. Then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
-  $("#tr").innerHTML = contestCard() + trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
+  $("#tr").innerHTML = edgeCard() + contestCard() + trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
 }
 
 function syncURL(){
@@ -590,16 +663,16 @@ function applyFilter(){
 
 function render(){
   const res = DATA.results;
-  ALLOWED = DATA.alerts_from || ["A_strict"];
+  ALLOWED = DATA.alerts_from || [];
   const strict = [], all = [];
   res.forEach(r => { if (!r.error) r.setups.forEach(s => { all.push(s); if (isStrict(s)) strict.push({r, s}); }); });
   (DATA.jaybe || []).forEach(b => { if (!b.error) (b.setups || []).forEach(s => { all.push(s); strict.push({r: b, s}); }); });
-  (DATA.contest_signals || []).forEach(s => { const r = res.find(x => x.symbol === s.symbol); if (r && !r.error) strict.push({r, s}); });
-  strict.sort((a, b) => isAlerted(b.s) - isAlerted(a.s) || b.s.score - a.s.score || b.s.rr - a.s.rr);
-  const sentCount = strict.filter(x => isAlerted(x.s)).length;
+  const edgeSigs = DATA.edge_signals || [];
+  strict.sort((a, b) => b.s.score - a.s.score || b.s.rr - a.s.rr);
+  const sentCount = edgeSigs.filter(isAlerted).length;
   $("#strictDesc").textContent = ALLOWED.length
-    ? `Telegram alerts come from ${ALLOWED.map(a => a === "B" ? "Strategy B (Jaybe FX)" : "Strategy A at 7/8+ with a 1H sweep").join(" and ")}. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""}`
-    : `Telegram alerts are paused. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Setups below are tracked only.`;
+    ? `Telegram alerts come from Edge Search: ${ALLOWED.join(", ")}. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Strategy A and B setups below are tracked only.`
+    : `Telegram alerts are off. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Setups below are tracked only.`;
 
   const live = res.filter(r => !r.error).length;
   const downs = res.filter(r => r.daily_trend === "down").length, ups = res.filter(r => r.daily_trend === "up").length;
@@ -609,9 +682,9 @@ function render(){
   $("#kBias").innerHTML = downs > ups ? `<span style="color:var(--sell)">Bearish</span><small>${downs} of ${live} down</small>`
                         : ups > downs ? `<span style="color:var(--buy)">Bullish</span><small>${ups} of ${live} up</small>`
                         : `Mixed<small>${ups} up · ${downs} down</small>`;
-  $("#strictCount").textContent = strict.length;
+  $("#strictCount").textContent = strict.length + edgeSigs.length;
 
-  $("#signals").innerHTML = strict.length ? strict.map((x, i) => signalCard(x.r, x.s, i)).join("")
+  $("#signals").innerHTML = (strict.length + edgeSigs.length) ? edgeSigs.map(edgeSignalCard).join("") + strict.map((x, i) => signalCard(x.r, x.s, i + edgeSigs.length)).join("")
     : `<div class="empty"><div class="ico">${icon("shield",26)}</div><div>
          <h3>No Strict Signals Right Now</h3>
          <p>Nothing passes every rule at the moment. No trade is a valid answer: protecting the account comes first.</p>
