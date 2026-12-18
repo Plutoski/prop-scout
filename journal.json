@@ -197,6 +197,22 @@
    "r_jaybe": null,
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XAUUSD",
+   "direction": "SELL",
+   "entry": 3684.69995,
+   "stop": 3691.19012,
+   "target": 3662.8999,
+   "rr": 3.14,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 09:15:33.638153+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
