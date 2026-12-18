@@ -57,6 +57,36 @@ def test_final_refuses_changed_forward():
     raise AssertionError("should refuse")
 
 
+def test_pick_refuses_after_final_and_final_refuses_changed_rules():
+    try:
+        er.merge("pick", [], edge={"final": {}})
+        raise AssertionError("pick after final should refuse")
+    except er.Refused:
+        pass
+    edge = {"stage": "pick", "forwarded": [], "final": None, "rules": "different"}
+    try:
+        er.merge("final", [], edge=edge)
+        raise AssertionError("changed rules should refuse")
+    except er.Refused:
+        pass
+
+
+def test_failed_downloads_block_picking():
+    import json, os, tempfile
+    d = tempfile.mkdtemp(); cwd = os.getcwd(); os.chdir(d)
+    try:
+        for s in list(ed.MARKETS) + ["XMOM"]:
+            part = {"symbol": s, "period": "pick", "versions": {}, "no_data": [s] if s == "XAUUSD" else [],
+                    "failed_downloads": 3 if s == "EURUSD" else 0}
+            json.dump(part, open(f"edge_part_{s}_pick.json", "w"))
+        er.main(["x", "merge", "pick"])
+        e = json.load(open("edge.json"))
+        assert e["forwarded"] == [] and any("XAUUSD" in m for m in e["missing_parts"])
+        assert any("EURUSD" in m for m in e["missing_parts"])
+    finally:
+        os.chdir(cwd)
+
+
 def test_final_needs_pick():
     try:
         er.merge("final", [], edge=None)

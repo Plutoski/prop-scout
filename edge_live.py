@@ -36,12 +36,20 @@ def load_edge(path=EDGE_FILE):
 
 
 def valid_edge(e):
-    """An edge.json we can act on: a final verdict, eligible names we know, a win chance each."""
-    if not isinstance(e, dict) or e.get("stage") != "final" or not isinstance(e.get("eligible"), list):
+    """An edge.json we can act on: a final verdict, eligible names we know, a win chance each.
+    Anything malformed counts as 'no verdict' (never an exception)."""
+    try:
+        if not isinstance(e, dict) or e.get("stage") != "final" or not isinstance(e.get("eligible"), list):
+            return False
+        fin, wc = e.get("final"), e.get("winchance")
+        if not isinstance(fin, dict) or not isinstance(wc, dict):
+            return False
+        return all(isinstance(n, str) and n in ef.BY_NAME and isinstance(fin.get(n), dict)
+                   and fin[n].get("passes") is True and isinstance(wc.get(n), dict)
+                   and wc[n].get("source") in ("model", "table", "plain")
+                   for n in e["eligible"])
+    except Exception:
         return False
-    fin, wc = e.get("final") or {}, e.get("winchance") or {}
-    return all(n in ef.BY_NAME and (fin.get(n) or {}).get("passes") is True and n in wc
-               for n in e["eligible"])
 
 
 def killed(j, name):
@@ -184,7 +192,15 @@ def track(j, bars_by_sym, now):
 
 
 def brief(e):
-    """What the website shows from edge.json."""
+    """What the website shows from edge.json (None if it is missing or malformed)."""
+    try:
+        return _brief(e)
+    except Exception as err:
+        print(f"edge brief skipped ({err})")
+        return None
+
+
+def _brief(e):
     if not isinstance(e, dict):
         return None
     keep = ("generated", "stage", "n_trials", "pbo", "pbo_max", "dsr_min", "forwarded", "final",

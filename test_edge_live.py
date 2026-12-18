@@ -65,6 +65,15 @@ def test_track_scores_finished_trade():
     assert j["edge_trades"][0]["r"] is not None
 
 
+def test_garbage_edge_never_raises():
+    for bad in ({"stage": "final", "eligible": [NAME], "final": [1], "winchance": {}},
+                {"stage": "final", "eligible": [{"x": 1}], "final": {}, "winchance": {}},
+                {"stage": "final", "eligible": [NAME], "final": {NAME: {"passes": True}}, "winchance": {NAME: []}},
+                {"versions": ["x"], "calibration": [1], "winchance": [1]}):
+        assert el.allowed(bad, {})[0] == []
+        el.brief(bad)                          # must not raise
+
+
 def test_brief_handles_missing():
     assert el.brief(None) is None
     assert el.brief(GOOD)["eligible"] == [NAME]

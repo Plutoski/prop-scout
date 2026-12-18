@@ -11,7 +11,8 @@ At most 3 versions go forward.
 
 Final (pre-2021, run once): each forwarded version vs its random baseline with a stationary
 block bootstrap over days, Holm-corrected. Verdict pass / fail / inconclusive (too little
-old data to judge: fewer than 50 trades or fewer days than the minimum track record length).
+old data to judge: fewer than 50 trades or fewer days than the minimum track record length;
+a version that loses money on the old data is a fail even when the data is short).
 
 A result row is a dict with symbol, entry_time, exit_time, r (and for xmom, offset).
 """
@@ -150,7 +151,7 @@ def pbo(matrix, blocks=PBO_BLOCKS):
 
 def holm(pvalues, alpha=ALPHA):
     """{name: rejected?} with Holm's step-down."""
-    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    items = sorted(pvalues.items(), key=lambda kv: (kv[1] is None, kv[1] if kv[1] is not None else 1.0))
     m, out, still = len(items), {}, True
     for k, (name, p) in enumerate(items):
         still = still and p is not None and p <= alpha / (m - k)
@@ -329,9 +330,10 @@ def final(results, versions, forwarded, pick_series, start, end, seeds=(0, 1)):
     for name, row in out.items():
         row["checks"]["luck_test"] = rejected.get(name, False)
         too_short = not row["checks"]["trades"] or not row["checks"]["track_record"]
+        losing = not row["checks"]["profitable"] or not row["checks"]["costs_stress"]
         if all(row["checks"].values()):
             row["verdict"] = "pass"
-        elif too_short:
+        elif too_short and not losing:          # a loser is a fail, however little data
             row["verdict"] = "inconclusive"
         else:
             row["verdict"] = "fail"

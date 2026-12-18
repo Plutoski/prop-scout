@@ -68,12 +68,11 @@ jobs:
         with:
           pattern: edge-*-${{ inputs.stage }}
           merge-multiple: true
-      - name: Earlier results (final stage only)
-        if: ${{ inputs.stage == 'final' }}
+      - name: Earlier results (the lock needs them in both stages)
         run: |
           git fetch --depth=1 origin data
-          git show FETCH_HEAD:edge.json > edge.json
-          git show FETCH_HEAD:edge_pick_rows.json > edge_pick_rows.json
+          git show FETCH_HEAD:edge.json > edge.json 2>/dev/null || rm -f edge.json
+          if [ "${{ inputs.stage }}" = "final" ]; then git show FETCH_HEAD:edge_pick_rows.json > edge_pick_rows.json; fi
       - name: Judge (${{ inputs.stage }})
         run: |
           ls -la edge_part_*.json

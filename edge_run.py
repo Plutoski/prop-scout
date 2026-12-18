@@ -21,11 +21,15 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
+import hashlib
+import os
+
 import edge_data as ed
 import edge_engine as en
 import edge_families as ef
 import edge_judge as ej
 import edge_winchance as ew
+import history
 
 RANDOM_RUNS = 20
 RANDOM_TIMES_RUNS = 5
@@ -36,6 +40,20 @@ KEEP = ("symbol", "direction", "entry_time", "exit_time", "r", "offset") + tuple
 
 class Refused(Exception):
     pass
+
+
+RULE_FILES = ("edge_data.py", "edge_engine.py", "edge_families.py", "edge_judge.py", "costs.py")
+
+
+def rules_fingerprint():
+    """Hash of the code that defines the rules: the final stage must run the exact rules that
+    were picked, not an edited version under the same names."""
+    h = hashlib.sha256()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for f in RULE_FILES:
+        with open(os.path.join(here, f), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:16]
 
 
 def _compact(trades, offset=None, full=True):
@@ -98,7 +116,9 @@ def part(sym, period, bars_fn=ed.bars, edge=None):
         vs = [v for v in versions if v["family"] in ef.CROSS_MARKET]
         if not vs:
             return result
+        before = len(history.FAILED)
         bars_by = {s: bars_fn(s, period) for s in ed.CRYPTO}
+        result["failed_downloads"] = len(history.FAILED) - before
         result["no_data"] = [s for s, b in bars_by.items() if not b]
         for v in vs:
             acc = {"rows": [], "stress_rows": [], "random": [[] for _ in range(RANDOM_RUNS)], "random_times": []}
@@ -114,7 +134,9 @@ def part(sym, period, bars_fn=ed.bars, edge=None):
                         acc["random"][k] += _compact(en.simulate(s, df, rs, mh), offset=off, full=False)
             result["versions"][v["name"]] = acc
         return result
+    before = len(history.FAILED)
     bars = bars_fn(sym, period)
+    result["failed_downloads"] = len(history.FAILED) - before
     if not bars:
         result["no_data"] = [sym]
         return result
@@ -168,6 +190,9 @@ def merge(stage, parts, edge=None, now=None):
     results, no_data = _combine(parts)
     versions = {v["name"]: v for v in ef.VERSIONS}
     if stage == "pick":
+        if edge and edge.get("final") is not None:
+            raise Refused("the untouched pre-2021 years were already used by a final test; "
+                          "a new pick would reuse them")
         s, e = ed.PERIODS["pick"]
         out = ej.pick(results, versions, s, e)
         table = [{k: v for k, v in r.items()} for r in out["table"]]
@@ -175,12 +200,15 @@ def merge(stage, parts, edge=None, now=None):
                 "pbo_max": ej.PBO_MAX, "dsr_min": ej.DSR_MIN, "versions": table,
                 "forwarded": out["forwarded"], "no_data_pick": no_data,
                 "pick_series": {n: [float(x) for x in out["series"][n].to_numpy()] for n in out["forwarded"]},
-                "pick_series_start": s.isoformat(), "final": None, "eligible": [], "winchance": {}}
+                "pick_series_start": s.isoformat(), "final": None, "eligible": [], "winchance": {},
+                "rules": rules_fingerprint()}
         rows = {n: results.get(n, {}).get("rows", []) for n in out["forwarded"]}
         return _clean(edge), rows
     if not edge or edge.get("stage") not in ("pick", "final"):
         raise Refused("final stage needs a pick-stage edge.json")
     fwd = edge.get("forwarded") or []
+    if edge.get("rules") != rules_fingerprint():
+        raise Refused("the rule code changed since picking; the final test must use the picked rules")
     if edge.get("final") is not None and sorted(edge["final"].keys()) != sorted(fwd):
         raise Refused("final already judged for a different forwarded list; the untouched years are used once")
     s, e = ed.PERIODS["final"]
@@ -233,8 +261,18 @@ def main(argv):
                 parts.append(json.load(f))
         expected = set(ed.MARKETS) | {"XMOM"}
         missing = sorted(expected - {p["symbol"] for p in parts})
+        allowed_gaps = set(ed.FINAL_EXCLUDED) if stage == "final" else set()
+        for p in parts:                      # a market with no candles or failed files is a gap too
+            gaps = [x for x in p.get("no_data", []) if x not in allowed_gaps]
+            if gaps or p.get("failed_downloads", 0):
+                missing.append(p["symbol"] + (f" ({p['failed_downloads']} files failed)" if p.get("failed_downloads") else " (no data)"))
+        missing = sorted(set(missing))
         if stage == "pick":
-            edge, rows = merge("pick", parts)
+            try:
+                edge, rows = merge("pick", parts, edge=load_edge())
+            except Refused as e:
+                print("REFUSED:", e)
+                return 1
             if missing:                      # never pick on a subset of markets
                 edge["forwarded"], edge["missing_parts"] = [], missing
                 rows = {}

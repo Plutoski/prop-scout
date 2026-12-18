@@ -95,6 +95,10 @@ def test_holm():
     assert j.holm({"a": 0.015, "b": 0.02, "c": 0.024}) == {"a": True, "b": True, "c": True}
 
 
+def test_holm_with_missing_p():
+    assert j.holm({"a": 0.01, "b": None}) == {"a": True, "b": False}
+
+
 def test_bootstrap_detects_and_rejects():
     rng = np.random.default_rng(10)
     assert j.bootstrap_p(rng.normal(0.3, 1, 800), reps=2000) < 0.01
@@ -121,6 +125,14 @@ def test_final_fail_when_enough_data_and_losing():
     res = {"a": {"rows": lose, "random": [rows(np.zeros(300), "EURUSD", start=FS, step_days=7)], "stress_rows": lose}}
     out = j.final(res, _versions("a"), ["a"], {"a": pick_ser}, FS, FE)["a"]
     assert out["verdict"] == "fail"
+
+
+def test_short_but_losing_is_fail():
+    FS, FE = pd.Timestamp("2017-01-01", tz="UTC"), pd.Timestamp("2021-01-01", tz="UTC")
+    pick_ser = pd.Series(np.random.default_rng(1).normal(0.02, 1, 2000))
+    lose = rows([-0.5] * 20, "BTCUSD", start=pd.Timestamp("2020-06-01", tz="UTC"), step_days=3)
+    res = {"a": {"rows": lose, "random": [rows([0.0] * 20, start=pd.Timestamp("2020-06-01", tz="UTC"))], "stress_rows": lose}}
+    assert j.final(res, _versions("a"), ["a"], {"a": pick_ser}, FS, FE)["a"]["verdict"] == "fail"
 
 
 def test_xmom_weekday_gate():
