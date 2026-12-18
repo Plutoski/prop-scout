@@ -118,7 +118,10 @@ def from_himalayas(raw):
 
 SOURCES = [
     # (name, url(s), parser)
-    ("Remotive", ["https://remotive.com/api/remote-jobs?limit=300"], from_remotive),
+    ("Remotive", ["https://remotive.com/api/remote-jobs?limit=300"] +
+     [f"https://remotive.com/api/remote-jobs?search={q}" for q in
+      ("ai", "annotation", "data%20entry", "evaluator", "writer", "virtual%20assistant", "customer%20support")],
+     from_remotive),
     ("RemoteOK", ["https://remoteok.com/api"], from_remoteok),
     ("We Work Remotely", ["https://weworkremotely.com/remote-jobs.rss"], from_wwr),
     ("Himalayas", [f"https://himalayas.app/jobs/api?limit=20&offset={o}" for o in range(0, 200, 20)],
@@ -209,9 +212,10 @@ def run(now=None):
                 got += len(items)
                 if name == "Himalayas" and not items:
                     break                      # no more pages
-            except Exception as e:             # one broken source must not stop the rest
-                err = f"{type(e).__name__}: {str(e)[:120]}"
-                break
+            except Exception as e:             # one broken page must not stop the rest
+                err = err or f"{type(e).__name__}: {str(e)[:120]}"
+        if got:
+            err = None                         # the board worked, even if one page didn't
         status.append({"source": name, "fetched": got, "error": err})
         print(f"{name:18} {got:4} jobs" + (f"   ERROR {err}" if err else ""))
 
