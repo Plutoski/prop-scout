@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Scout · setups</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#262d36;--text:#e6edf3;--dim:#8b949e;
+        --sell:#f0525f;--buy:#2fb67c;--warn:#d29922;--gold:#e3b341}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 18px 10px;max-width:980px;margin:auto}
+  h1{margin:0;font-size:22px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:13px;margin-top:4px}
+  .banner{margin:12px 0 0;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+  .banner.warn{display:block;background:#2b2111;border:1px solid #5a4313;color:var(--gold)}
+  main{max-width:980px;margin:auto;padding:8px 18px 40px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:22px 0 10px}
+  .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .sym{font-weight:650;font-size:17px}
+  .price{color:var(--dim);font-variant-numeric:tabular-nums}
+  .meta{color:var(--dim);font-size:13px;margin-top:6px}
+  .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+  .down{color:var(--sell)} .up{color:var(--buy)}
+  .setup{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .dir{font-weight:700} .SELL{color:var(--sell)} .BUY{color:var(--buy)}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0;font-variant-numeric:tabular-nums}
+  .levels div{background:#0f141a;border-radius:8px;padding:6px 8px}
+  .levels span{display:block;color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  .why{color:var(--dim);font-size:13px}
+  .strict{color:#0d1117;background:var(--gold);border-color:var(--gold);font-weight:650}
+  .err{color:var(--warn);font-size:13px;margin-top:8px}
+  .empty{color:var(--dim);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px}
+  footer{max-width:980px;margin:auto;padding:0 18px 30px;color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prop Scout</h1>
+  <div class="sub" id="when">Loading the latest scan…</div>
+  <div class="banner" id="banner"></div>
+</header>
+<main>
+  <h2>Strict signals · 7/8+ with a 1H sweep</h2>
+  <div id="strict" class="grid"></div>
+  <h2>All markets</h2>
+  <div id="markets" class="grid"></div>
+</main>
+<footer>Supply &amp; demand top-down: daily trend → 4H targets → 1H liquidity sweep → fresh 15m zone.
+Gold and silver are futures prices, slightly above spot. The scanner finds and reports; you decide and place every trade.
+Check the zone on your own chart before entering.</footer>
+
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isStrict = s => s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2;
+
+function setupHTML(r, s, showSym){
+  return `<div class="setup">
+    <div class="row"><div><span class="dir ${esc(s.direction)}">${esc(s.direction)}</span>
+      ${showSym ? `<span class="sym"> ${esc(r.symbol)}</span>` : ""}</div>
+      <span class="pill ${isStrict(s) ? "strict" : ""}">${esc(s.score)}/8</span></div>
+    <div class="levels"><div><span>Entry</span>${esc(s.entry)}</div>
+      <div><span>Stop</span>${esc(s.stop)}</div><div><span>Target</span>${esc(s.target)}</div></div>
+    <div class="why">RR ${esc(s.rr)} · ${esc(s.why)}</div></div>`;
+}
+
+async function load(){
+  let data;
+  try {
+    const res = await fetch("latest.json?t=" + Date.now(), {cache: "no-store"});
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    document.getElementById("when").textContent = "No scan results yet. The first scan appears within 15 minutes.";
+    return;
+  }
+  const t = new Date(data.scanned_at);
+  const mins = Math.round((Date.now() - t) / 60000);
+  document.getElementById("when").textContent =
+    `Last scan ${t.toLocaleString()} (${mins} min ago) · refreshes every 5 minutes`;
+  const banner = document.getElementById("banner");
+  if (mins > 45) {
+    banner.className = "banner warn";
+    banner.textContent = `This scan is ${mins} minutes old. The scheduled scanner may be paused or delayed, so treat these levels as out of date.`;
+  } else { banner.className = "banner"; }
+
+  const strictBox = document.getElementById("strict"), mk = document.getElementById("markets");
+  let strictHTML = "", allHTML = "";
+  for (const r of data.results) {
+    if (r.error) {
+      allHTML += `<div class="card"><div class="sym">${esc(r.symbol)}</div><div class="err">${esc(r.error)}</div></div>`;
+      continue;
+    }
+    for (const s of r.setups) if (isStrict(s)) strictHTML += `<div class="card">${setupHTML(r, s, true)}
+      <div class="meta">Price now ${esc(r.price)} · data ${esc(r.as_of)}</div></div>`;
+    const sweep = r["1h_sweep"] ? `${r["1h_sweep"].type.replace("_", " ")} ${r["1h_sweep"].level}` : "no 1H sweep";
+    allHTML += `<div class="card">
+      <div class="row"><span class="sym">${esc(r.symbol)}</span><span class="price">${esc(r.price)}</span></div>
+      <div class="meta">Daily <b class="${esc(r.daily_trend)}">${esc(r.daily_trend)}</b> · ${esc(sweep)}</div>
+      <div class="meta">4H: ${esc(r["4h_swing_low_below"])} – ${esc(r["4h_swing_high_above"])}</div>
+      ${r.setups.length ? r.setups.map(s => setupHTML(r, s, false)).join("")
+        : `<div class="meta">No setups: ${esc(r.zones_dropped || "nothing passes the rules")}</div>`}
+    </div>`;
+  }
+  strictBox.innerHTML = strictHTML ||
+    `<div class="empty">No strict signals right now. No trade is a valid answer.</div>`;
+  mk.innerHTML = allHTML;
+}
+load(); setInterval(load, 5 * 60 * 1000);
+</script>
+</body>
+</html>

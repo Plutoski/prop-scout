@@ -1,0 +1,323 @@
+"""
+scanner.py - finds supply & demand setups the way the strategy file describes.
+
+  Daily -> trend (only trade in this direction)
+  4H    -> structure (swing highs/lows become targets)
+  1H    -> liquidity sweep (a wick past an old high/low that closes back inside)
+  15m   -> fresh zone (the base right before a strong move, untouched since)
+
+No AI in this file. It does the maths; the agent judges the results.
+Run it alone:   python scanner.py            (all markets)
+                python scanner.py XAUUSD     (one market)
+"""
+import sys
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+MARKETS = {
+    "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "AUDUSD": "AUDUSD=X",
+    "XAUUSD": "GC=F", "XAGUSD": "SI=F",
+    "BTCUSD": "BTC-USD", "ETHUSD": "ETH-USD",
+}
+
+# ---- settings you can tune later ----
+SWING_N = 2            # a swing high is higher than the 2 candles each side
+DAILY_SWING_N = 5      # daily trend uses MAJOR swings: 5 days each side
+IMPULSE_X = 2.0        # strong move = candle body at least 2x the average body
+STRONG_X = 3.0         # strong move: +1 zone point
+VERY_STRONG_X = 6.0    # very strong move: +1 more zone point
+BASE_MAX = 3           # a base is 1 to 3 small candles before the strong move
+BASE_CANDLE_X = 1.0    # ...and each base candle's body is no bigger than average
+DEPART_X = 2.0         # price must move 2x the zone's height away within 3 candles
+SWEEP_LOOKBACK = 24    # look for a 1H sweep in the last 24 hours
+MIN_RR = 2.0           # skip setups below 1:2
+MAX_DIST_ADR = 1.5     # ignore zones more than 1.5 average daily ranges from price
+
+
+def fetch(ticker, period, interval):
+    df = yf.Ticker(ticker).history(period=period, interval=interval)
+    return df[["Open", "High", "Low", "Close"]].dropna()
+
+
+def swings(df, n=SWING_N):
+    """Swing highs and lows: (time, price) pairs, oldest first."""
+    highs, lows = [], []
+    h, l = df["High"].values, df["Low"].values
+    for i in range(n, len(df) - n):
+        if h[i] == max(h[i - n:i + n + 1]):
+            highs.append((df.index[i], float(h[i])))
+        if l[i] == min(l[i - n:i + n + 1]):
+            lows.append((df.index[i], float(l[i])))
+    return highs, lows
+
+
+def daily_trend(d1):
+    # Major swings only: a small 2-3 day bounce inside a big move must not
+    # count as a "higher low" (bug found 18 Dec on ETHUSD).
+    highs, lows = swings(d1, n=DAILY_SWING_N)
+    if len(highs) < 2 or len(lows) < 2:
+        return "range"
+    higher_high = highs[-1][1] > highs[-2][1]
+    higher_low = lows[-1][1] > lows[-2][1]
+    if higher_high and higher_low:
+        return "up"
+    if not higher_high and not higher_low:
+        return "down"
+    return "range"
+
+
+def structure_4h(h4, price):
+    highs, lows = swings(h4)
+    above = sorted(p for _, p in highs if p > price)
+    below = sorted((p for _, p in lows if p < price), reverse=True)
+    return (above[0] if above else None), (below[0] if below else None)
+
+
+def sweep_1h(h1, price):
+    """Most recent wick past an older 1H swing that closed back inside
+    AND that price has not broken through since (otherwise it was a breakout)."""
+    recent = h1.iloc[-SWEEP_LOOKBACK:]
+    older = h1.iloc[:-SWEEP_LOOKBACK]
+    highs, lows = swings(older)
+    high_levels = [p for _, p in highs[-5:]]
+    low_levels = [p for _, p in lows[-5:]]
+    for ts, row in recent[::-1].iterrows():          # newest candle first
+        for lvl in high_levels:
+            if row["High"] > lvl and row["Close"] < lvl and price < lvl:
+                return {"type": "swept_high", "level": round(lvl, 5), "time": str(ts)}
+        for lvl in low_levels:
+            if row["Low"] < lvl and row["Close"] > lvl and price > lvl:
+                return {"type": "swept_low", "level": round(lvl, 5), "time": str(ts)}
+    return None
+
+
+def moves(m15):
+    """Size of each candle's move, measured from the PREVIOUS close to this close,
+    plus the 20-candle average. (Bug found 18 Dec on GBPUSD: Yahoo's forex candles
+    can open far from the last close, so open-to-close hid an 18-pip drop.)"""
+    o, c = m15["Open"].values, m15["Close"].values
+    prev = np.r_[o[0], c[:-1]]
+    move = abs(c - prev)
+    avg = pd.Series(move).rolling(20).mean().values
+    return move, avg
+
+
+def check_move(m15, i, body=None, avg=None):
+    """Looks at candle i. If it is a strong move, decides whether the zone behind
+    it is valid and fresh. Returns (zone or None, reason). Used by the scanner AND
+    by explain_zones.py, so the two can never disagree."""
+    o, h, l, c = (m15[k].values for k in ("Open", "High", "Low", "Close"))
+    if body is None:
+        body, avg = moves(m15)
+    if not avg[i - 1] or body[i] < IMPULSE_X * avg[i - 1]:
+        return None, "not a strong move"
+    bullish = c[i] > c[i - 1]
+
+    # Base = 1-3 candles right before the move that are small BY THEMSELVES
+    # (bug found 18 Dec on GBPUSD: big candles were counted as "base" next to a
+    # huge move, making 39-66 pip zones that wiped out real ones).
+    base, j = [], i - 1
+    while (j >= i - BASE_MAX and body[j] < 0.5 * body[i]
+           and body[j] <= BASE_CANDLE_X * avg[i - 1]):
+        base.append(j)
+        j -= 1
+    if not base:
+        b = body[i - 1]
+        return None, (f"no small-candle base right before the move (the candle before "
+                      f"was {b / avg[i - 1]:.1f}x average, limit {BASE_CANDLE_X:g}x; "
+                      f"and {b / body[i]:.0%} of the move, limit 50%)")
+    top = max(h[k] for k in base)
+    bottom = min(l[k] for k in base)
+    if bullish:
+        bottom = min(bottom, l[i])
+    else:
+        top = max(top, h[i])
+    height = top - bottom
+    zone = {"kind": "demand" if bullish else "supply",
+            "top": round(float(top), 5), "bottom": round(float(bottom), 5),
+            "formed": str(m15.index[i]),
+            "strength": round(float(body[i] / avg[i - 1]), 1),
+            "base_candles": len(base)}
+
+    # Strong move AWAY: within 3 candles price must travel 2x the zone's height
+    # (bug found 18 Dec on GBPUSD: a slow staircase down counted as a strong move).
+    end = min(i + 3, len(m15))
+    away = (max(h[i:end]) - top) if bullish else (bottom - min(l[i:end]))
+    if height > 0 and away < DEPART_X * height:
+        return None, (f"weak move away: only {away / height:.1f}x the zone height "
+                      f"in 3 candles (needs {DEPART_X:g}x)")
+
+    # Fresh: price has not come back to the zone since
+    for k in range(i + 1, len(m15)):
+        if (bullish and l[k] <= top) or (not bullish and h[k] >= bottom):
+            touch = l[k] if bullish else h[k]
+            return None, (f"price came back to it at {m15.index[k]} "
+                          f"(candle {'low' if bullish else 'high'} {touch:.5f})")
+    return zone, "fresh"
+
+
+def zones_15m(m15):
+    """Fresh zones: the small-candle base right before a strong move away,
+    which price has not come back to since."""
+    body, avg = moves(m15)
+    zones = []
+    for i in range(21, len(m15) - 1):
+        zone, _ = check_move(m15, i, body, avg)
+        if zone:
+            zones.append(zone)
+    return zones
+
+
+CRYPTO = ("BTCUSD", "ETHUSD")
+
+
+def stale_minutes(sym, last_candle, now=None):
+    """How many minutes old the data is, IF that is too old to trust; else None.
+    (Bug found 18 Dec: Yahoo sent ETHUSD data ending 2 hours early, and the
+    scanner used it as if it were live.)"""
+    now = now or pd.Timestamp.now(tz="UTC")
+    last = pd.Timestamp(last_candle).tz_convert("UTC")
+    age = (now - last).total_seconds() / 60
+    if sym in CRYPTO:                         # crypto trades 24/7
+        return round(age) if age > 45 else None
+    wd, hr = now.weekday(), now.hour          # forex/metals close at the weekend
+    weekend = wd == 5 or (wd == 4 and hr >= 21) or (wd == 6 and hr < 22)
+    if weekend:
+        return None
+    return round(age) if age > 90 else None
+
+
+def zone_points(strength):
+    """0-3 zone points: fresh = 1, plus 1 for a 3x move, plus 1 more for a 6x move."""
+    return 1 + (strength >= STRONG_X) + (strength >= VERY_STRONG_X)
+
+
+def describe_dropped(n_zones, dropped):
+    """One plain sentence: why fresh zones did not become setups."""
+    if n_zones == 0:
+        return "no fresh 15m zones right now"
+    parts = [f"{n} {reason}" for reason, n in dropped.items() if n]
+    return ("of the fresh 15m zones: " + ", ".join(parts)) if parts else "none dropped"
+
+
+def too_far(near_edge, price, adr):
+    """True if a zone is too far from price to matter right now."""
+    return abs(near_edge - price) > MAX_DIST_ADR * adr
+
+
+def scan(symbol):
+    """Full top-down scan of one market. Returns a dict the agent can read."""
+    sym = symbol.upper().replace("/", "").replace("GOLD", "XAUUSD").replace("SILVER", "XAGUSD")
+    if sym not in MARKETS:
+        return {"error": f"Unknown market '{symbol}'. Use one of: {list(MARKETS)}"}
+    t = MARKETS[sym]
+    d1 = fetch(t, "1y", "1d")
+    h1 = fetch(t, "60d", "1h")
+    m15 = fetch(t, "30d", "15m")
+    if d1.empty or h1.empty or m15.empty:
+        return {"error": f"No data for {sym} right now. Try again in a minute."}
+    old = stale_minutes(sym, m15.index[-1])
+    if old:
+        return {"error": (f"{sym}: STALE DATA. The latest candle is {old} minutes old "
+                          f"({m15.index[-1]}), so no setups are shown. "
+                          f"Try again in a minute.")}
+    h4 = h1.resample("4h").agg({"Open": "first", "High": "max",
+                                "Low": "min", "Close": "last"}).dropna()
+
+    price = float(m15["Close"].iloc[-1])
+    trend = daily_trend(d1)
+    swing_above, swing_below = structure_4h(h4, price)
+    sweep = sweep_1h(h1, price)
+    zones = zones_15m(m15)
+    adr = float((d1["High"] - d1["Low"]).tail(14).mean())   # average daily range
+
+    setups = []
+    # Count WHY zones were dropped, so the agent can quote facts instead of
+    # inventing a reason (bug found 18 Dec on XAUUSD).
+    dropped = {"against the daily trend": 0, "too far from price": 0,
+               "no 4H target beyond it": 0, f"risk/reward below 1:{MIN_RR:g}": 0}
+    for z in zones:
+        buy = z["kind"] == "demand"
+        if (buy and trend == "down") or (not buy and trend == "up"):
+            dropped["against the daily trend"] += 1     # never trade against the trend
+            continue
+        near_edge = z["top"] if buy else z["bottom"]
+        if too_far(near_edge, price, adr):
+            dropped["too far from price"] += 1          # too far to matter now
+            continue
+        height = z["top"] - z["bottom"]
+        if buy:
+            entry, stop, target = z["top"], z["bottom"] - 0.1 * height, swing_above
+        else:
+            entry, stop, target = z["bottom"], z["top"] + 0.1 * height, swing_below
+        if target is None or entry == stop:
+            dropped["no 4H target beyond it"] += 1
+            continue
+        rr = abs(target - entry) / abs(entry - stop)
+        if rr < MIN_RR:
+            dropped[f"risk/reward below 1:{MIN_RR:g}"] += 1
+            continue
+
+        trend_pts = 2 if trend in ("up", "down") else 1
+        sweep_ok = sweep and ((buy and sweep["type"] == "swept_low") or
+                              (not buy and sweep["type"] == "swept_high"))
+        sweep_pts = 2 if sweep_ok else 0
+        # Zone points: fresh (1) + strong move (3x: +1) + very strong move (6x: +1).
+        # Your rule (18 Dec): the sharper the move away, the better the zone.
+        zone_pts = zone_points(z["strength"])
+        rr_pts = 1 if rr >= 3 else 0
+        score = trend_pts + sweep_pts + zone_pts + rr_pts
+
+        why = [f"daily trend {trend}",
+               "1H liquidity swept" if sweep_ok else "no 1H sweep yet",
+               f"fresh 15m {z['kind']} zone, move {z['strength']}x average",
+               f"RR {rr:.1f}"]
+        setups.append({
+            "direction": "BUY" if buy else "SELL",
+            "entry": round(entry, 5), "stop": round(stop, 5),
+            "target": round(target, 5), "rr": round(rr, 2),
+            "score": score, "score_parts": {"trend": trend_pts, "sweep": sweep_pts,
+                                            "zone": zone_pts, "rr": rr_pts},
+            "why": "; ".join(why), "zone_formed": z["formed"],
+            "distance_in_daily_ranges": round(abs(near_edge - price) / adr, 2),
+        })
+
+    setups.sort(key=lambda s: (-s["score"], abs(s["entry"] - price)))
+    return {
+        "symbol": sym, "price": round(price, 5), "as_of": str(m15.index[-1]),
+        "daily_trend": trend,
+        "4h_swing_high_above": swing_above and round(swing_above, 5),
+        "4h_swing_low_below": swing_below and round(swing_below, 5),
+        "1h_sweep": sweep,
+        "fresh_15m_zones": len(zones),
+        "zones_dropped": describe_dropped(len(zones), dropped),
+        "setups": setups[:3],
+        "note": ("gold/silver are futures prices, slightly above spot"
+                 if sym in ("XAUUSD", "XAGUSD") else ""),
+    }
+
+
+if __name__ == "__main__":
+    targets = sys.argv[1:] or list(MARKETS)
+    for s in targets:
+        r = scan(s)
+        print("\n" + "=" * 60)
+        if "error" in r:
+            print(r["error"])
+            continue
+        print(f"{r['symbol']}  price {r['price']}  ({r['as_of']})")
+        print(f"  Daily trend : {r['daily_trend']}")
+        print(f"  4H targets  : high above {r['4h_swing_high_above']}, "
+              f"low below {r['4h_swing_low_below']}")
+        print(f"  1H sweep    : {r['1h_sweep'] or 'none in last 24h'}")
+        print(f"  15m zones   : {r['fresh_15m_zones']} fresh ({r['zones_dropped']})")
+        if not r["setups"]:
+            print("  SETUPS      : none that pass your rules right now")
+        for st in r["setups"]:
+            print(f"  >> {st['direction']} score {st['score']}/8  entry {st['entry']}  "
+                  f"stop {st['stop']}  target {st['target']}  RR {st['rr']}  "
+                  f"({st['distance_in_daily_ranges']} daily ranges away)")
+            print(f"     why: {st['why']}")
+        if r["note"]:
+            print(f"  note: {r['note']}")
