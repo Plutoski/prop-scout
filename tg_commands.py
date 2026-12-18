@@ -65,7 +65,8 @@ def answer(text, latest, j):
         res = latest.get("results", [])
         live = sum(1 for r in res if "error" not in r)
         route = ", ".join(latest.get("alerts_from") or []) or "none (alerts off)"
-        return (f"Last scan: {latest.get('scanned_at', '?')} UTC\nMarkets live: {live} of {len(res)}\n"
+        when = str(latest.get("scanned_at", "?")).replace("T", " ")[:16]
+        return (f"Last scan: {when} UTC\nMarkets live: {live} of {len(res)}\n"
                 f"Telegram alerts from: {route}\nWhy: {latest.get('alerts_why', '')}\n\n{edge_live.NOTICE}")
     if cmd == "/ask":
         if len(parts) < 2:
