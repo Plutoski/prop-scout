@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Job Scout: remote AI training, data annotation and generalist jobs open worldwide, scored out of 8.">
+<title>Job Scout · Remote AI &amp; Generalist Jobs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Ccircle cx='14' cy='14' r='6' stroke='%2338BDF8' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#020617; --surface:#0B1120; --card:#0E1223; --card-2:#121831; --muted:#1A1E2F;
+  --border:#1E293B; --border-strong:#334155;
+  --fg:#F8FAFC; --fg-2:#CBD5E1; --fg-3:#94A3B8;
+  --accent:#38BDF8; --accent-soft:rgba(56,189,248,.12); --good:#22C55E; --good-soft:rgba(34,197,94,.12);
+  --warn:#FBBF24; --warn-soft:rgba(251,191,36,.10); --gold:#EAB308;
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;scroll-padding-top:84px;-webkit-tap-highlight-color:rgba(56,189,248,.18)}
+body,button,label,a{touch-action:manipulation}
+h1,h2,h3{text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(1200px 500px at 15% -10%,rgba(56,189,248,.08),transparent 60%),
+                   radial-gradient(900px 400px at 100% 0%,rgba(34,197,94,.05),transparent 60%)}
+.skip{position:absolute;left:12px;top:-64px;z-index:60;padding:10px 14px;border-radius:var(--r-sm);background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left)) 0 max(20px,env(safe-area-inset-right))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{flex:none}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(2,6,23,.82);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--border)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-right:auto;color:var(--fg);text-decoration:none}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--fg-3)}
+.navlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border);
+  background:var(--surface);color:var(--fg-2);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease)}
+.navlink:hover{background:var(--card-2);border-color:var(--border-strong);color:var(--fg)}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.status.stale .dot{background:var(--warn)} .status.off .dot{background:var(--fg-3)}
+
+/* hero */
+.hero{padding:32px 0 8px}
+.hero h1{margin:0;font-size:clamp(24px,3.2vw,32px);line-height:1.15;letter-spacing:-.02em}
+.hero p{margin:6px 0 0;color:var(--fg-3);font-size:15px;max-width:720px}
+.banner{display:none;gap:10px;margin-top:16px;padding:12px 14px;border-radius:var(--r-md);background:var(--warn-soft);border:1px solid rgba(251,191,36,.35);color:#FDE68A;font-size:14px}
+.banner.show{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;min-width:0}
+.kpi .lab{font-size:12px;font-weight:500;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
+.kpi .val{margin-top:4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.kpi.hi .val{color:var(--accent)}
+
+/* controls */
+.controls{position:sticky;top:64px;z-index:10;margin-top:24px;padding:12px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{position:relative;flex:1 1 280px;min-width:0}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--fg-3);pointer-events:none}
+.search input{width:100%;min-height:44px;padding:0 12px 0 38px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+  color:var(--fg);font:inherit;font-size:16px}
+.search input::placeholder{color:var(--fg-3)}
+.search input:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.seg{display:inline-flex;flex-wrap:wrap;padding:4px;gap:4px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.seg button{min-height:36px;padding:0 12px;border-radius:7px;border:0;background:transparent;font-size:14px;font-weight:500;color:var(--fg-3);transition:background .2s var(--ease),color .2s var(--ease)}
+.seg button[aria-pressed="true"]{background:var(--card-2);color:var(--fg);box-shadow:inset 0 0 0 1px var(--border-strong)}
+.seg button:hover{color:var(--fg)}
+.seg .n{font-family:var(--mono);font-size:12px;color:var(--fg-3);margin-left:4px}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:14px;color:var(--fg-2);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.select{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--fg-2);font:inherit;font-size:14px}
+.count{margin:6px 0 0;font-size:13px;color:var(--fg-3)}
+
+/* job cards */
+.list{display:grid;gap:12px;margin-top:8px}
+.job{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:16px 18px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--r-lg);transition:border-color .2s var(--ease),background .2s var(--ease)}
+.job:hover{border-color:var(--border-strong);background:var(--card-2)}
+.job.strong{border-color:rgba(56,189,248,.35);background:linear-gradient(180deg,rgba(56,189,248,.05),var(--card))}
+.job h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px;font-size:14px;color:var(--fg-3)}
+.meta b{color:var(--fg-2);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--fg-2);white-space:nowrap}
+.tag.new{border-color:rgba(34,197,94,.4);color:#86EFAC;background:var(--good-soft)}
+.tag.strong{border-color:rgba(56,189,248,.45);color:#7DD3FC;background:var(--accent-soft)}
+.why{grid-column:1/-1;margin:0;font-size:13px;color:var(--fg-3)}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.score{font-size:22px;font-weight:700;text-align:right;line-height:1}
+.score span{font-size:13px;color:var(--fg-3);font-weight:500}
+.meter{display:flex;gap:3px;margin-top:6px}
+.meter i{width:8px;height:6px;border-radius:2px;background:var(--muted)}
+.meter i.on{background:var(--gold)}
+.apply{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:var(--r-sm);background:var(--accent);color:#04121C;
+  font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .2s var(--ease)}
+.apply:hover{background:#7DD3FC}
+.more{display:block;margin:16px auto 0;min-height:44px;padding:0 20px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:500}
+.more:hover{background:var(--card-2)}
+.empty{margin-top:8px;padding:24px;border:1px dashed var(--border-strong);border-radius:var(--r-lg);background:var(--card);color:var(--fg-3);font-size:14px}
+.empty h3{margin:0 0 4px;color:var(--fg);font-size:16px}
+.skel{height:118px;border-radius:var(--r-lg);background:linear-gradient(90deg,var(--card),var(--card-2),var(--card));background-size:200% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+
+/* footer */
+footer{margin:40px 0 32px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--fg-3)}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.src{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--border)}
+.src.err{border-color:rgba(251,191,36,.4);color:#FDE68A}
+
+@media (max-width:720px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:minmax(0,1fr)}
+  .side{flex-direction:row;justify-content:space-between;align-items:center}
+  .status{display:none}
+  .controls{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#jobs">Skip to jobs</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B1120"/><circle cx="14" cy="14" r="6" stroke="#38BDF8" stroke-width="3" fill="none"/><path d="M19 19l6 6" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>Job Scout<small>Remote · worldwide · English</small></span>
+    </a>
+    <div class="status off" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Loading…</span></div>
+    <a class="navlink" href="../">Prop Scout →</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Remote Jobs That Fit You</h1>
+    <p>AI training, data annotation and generalist roles you can do from anywhere. Each job is scored out of 8. You open the job and apply yourself: the scout only finds and ranks.</p>
+    <div class="banner" id="banner" role="status"></div>
+    <div class="kpis" role="group" aria-label="Summary">
+      <div class="kpi hi"><div class="lab">Strong Matches</div><div class="val num" id="kStrong">–</div></div>
+      <div class="kpi"><div class="lab">All Matches</div><div class="val num" id="kAll">–</div></div>
+      <div class="kpi"><div class="lab">New Today</div><div class="val num" id="kNew">–</div></div>
+      <div class="kpi"><div class="lab">Boards Checked</div><div class="val num" id="kSrc">–</div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="row">
+      <div class="search">
+        <label class="sr" for="q">Search jobs</label>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" name="q" placeholder="Search title or company…" autocomplete="off" spellcheck="false">
+      </div>
+      <label class="toggle"><input type="checkbox" id="strongOnly"> Strong only</label>
+      <label class="sr" for="sort">Sort jobs</label>
+      <select class="select" id="sort">
+        <option value="score">Best match</option>
+        <option value="new">Newest</option>
+      </select>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="seg" id="groups" role="group" aria-label="Job type"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+
+  <section id="jobs" aria-label="Jobs">
+    <div class="list" id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
+  <footer>
+    <div>Checked every 6 hours. Scores: role fit 3 · open worldwide 2 · entry-level signs 1 · freshness 2. Always check the job page for country rules before applying.</div>
+    <div class="srcs" id="srcs"></div>
+  </footer>
+</main>
+
+<script>
+const GROUPS = ["All", "AI training", "Annotation", "Generalist"];
+const PAGE = 40;
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat("en");
+const rtf = new Intl.RelativeTimeFormat("en", {numeric: "auto"});
+let DATA = null, shown = PAGE;
+const params = new URLSearchParams(location.search);
+const state = {q: params.get("q") || "", g: GROUPS.includes(params.get("g")) ? params.get("g") : "All",
+               strong: params.get("strong") === "1", sort: params.get("sort") === "new" ? "new" : "score"};
+
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
+function ago(iso) {
+  if (!iso) return "date unknown";
+  const mins = (new Date(iso) - Date.now()) / 60000;
+  if (Math.abs(mins) < 60) return rtf.format(Math.round(mins), "minute");
+  if (Math.abs(mins) < 1440) return rtf.format(Math.round(mins / 60), "hour");
+  return rtf.format(Math.round(mins / 1440), "day");
+}
+function isNew(j) { return j.first_seen && DATA && (new Date(DATA.scanned_at) - new Date(j.first_seen)) < 864e5; }
+
+function syncUrl() {
+  const p = new URLSearchParams();
+  if (state.q) p.set("q", state.q);
+  if (state.g !== "All") p.set("g", state.g);
+  if (state.strong) p.set("strong", "1");
+  if (state.sort !== "score") p.set("sort", state.sort);
+  history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+}
+
+function filtered() {
+  const q = state.q.trim().toLowerCase();
+  let list = DATA.jobs.filter(j =>
+    (state.g === "All" || j.group === state.g) &&
+    (!state.strong || j.score >= DATA.strong_score) &&
+    (!q || (j.title + " " + j.company).toLowerCase().includes(q)));
+  if (state.sort === "new") list = list.slice().sort((a, b) => (a.age_days ?? 99) - (b.age_days ?? 99) || b.score - a.score);
+  return list;
+}
+
+function card(j) {
+  const strong = j.score >= DATA.strong_score;
+  const meter = Array.from({length: 8}, (_, i) => `<i class="${i < j.score ? "on" : ""}"></i>`).join("");
+  return `<article class="job${strong ? " strong" : ""}">
+    <div style="min-width:0">
+      <h3>${esc(j.title)}</h3>
+      <div class="meta"><b>${esc(j.company)}</b><span>${esc(j.location)}</span><span>${esc(ago(j.posted))}</span><span>via ${esc(j.source)}</span></div>
+      <div class="tags">
+        ${strong ? '<span class="tag strong">Strong match</span>' : ""}
+        ${isNew(j) ? '<span class="tag new">New</span>' : ""}
+        <span class="tag">${esc(j.group)}</span>
+      </div>
+    </div>
+    <div class="side">
+      <div><div class="score num" aria-label="Score ${j.score} out of 8">${j.score}<span>/8</span></div><div class="meter" aria-hidden="true">${meter}</div></div>
+      <a class="apply" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Open Job<span class="sr"> (opens in a new tab)</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <p class="why">${esc(j.why)}</p>
+  </article>`;
+}
+
+function render() {
+  const list = filtered();
+  const counts = Object.fromEntries(GROUPS.map(g => [g, g === "All" ? DATA.jobs.length : DATA.jobs.filter(j => j.group === g).length]));
+  $("groups").innerHTML = GROUPS.map(g => `<button type="button" aria-pressed="${g === state.g}" data-g="${esc(g)}">${esc(g)}<span class="n">${nf.format(counts[g])}</span></button>`).join("");
+  $("count").textContent = `${nf.format(list.length)} job${list.length === 1 ? "" : "s"} shown`;
+  if (!list.length) {
+    $("list").innerHTML = DATA.jobs.length
+      ? `<div class="empty"><h3>No jobs match these filters</h3>Try clearing the search or turning off “Strong only”.</div>`
+      : `<div class="empty"><h3>No matching jobs right now</h3>The next check runs within 6 hours. New gigs appear here automatically.</div>`;
+    return;
+  }
+  $("list").innerHTML = list.slice(0, shown).map(card).join("") +
+    (list.length > shown ? `<button class="more" type="button" id="more">Show ${nf.format(Math.min(PAGE, list.length - shown))} More</button>` : "");
+}
+
+function header() {
+  const j = DATA.jobs, ok = DATA.sources.filter(s => !s.error);
+  $("kStrong").textContent = nf.format(j.filter(x => x.score >= DATA.strong_score).length);
+  $("kAll").textContent = nf.format(j.length);
+  $("kNew").textContent = nf.format(j.filter(isNew).length);
+  $("kSrc").textContent = `${ok.length}/${DATA.sources.length}`;
+  const hours = (Date.now() - new Date(DATA.scanned_at)) / 36e5;
+  $("status").className = "status" + (hours > 8 ? " stale" : "");
+  $("statusText").textContent = "Checked " + ago(DATA.scanned_at);
+  const b = $("banner");
+  if (hours > 8) { b.textContent = `The last check was ${ago(DATA.scanned_at)}. The schedule may be paused on GitHub.`; b.classList.add("show"); }
+  else b.classList.remove("show");
+  $("srcs").innerHTML = DATA.sources.map(s => `<span class="src${s.error ? " err" : ""}" title="${esc(s.error || "")}">${esc(s.source)}: ${s.error ? "failed" : nf.format(s.fetched)}</span>`).join("");
+}
+
+async function load() {
+  try {
+    const r = await fetch("jobs.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    DATA = await r.json();
+    header(); render();
+  } catch (e) {
+    $("statusText").textContent = "No data yet";
+    $("list").innerHTML = `<div class="empty"><h3>No scan yet</h3>The first check hasn't finished. Refresh this page in a few minutes.</div>`;
+  }
+}
+
+let t;
+$("q").value = state.q; $("strongOnly").checked = state.strong; $("sort").value = state.sort;
+$("q").addEventListener("input", e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; shown = PAGE; syncUrl(); DATA && render(); }, 150); });
+$("strongOnly").addEventListener("change", e => { state.strong = e.target.checked; shown = PAGE; syncUrl(); DATA && render(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; syncUrl(); DATA && render(); });
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-g]");
+  if (g) { state.g = g.dataset.g; shown = PAGE; syncUrl(); render(); }
+  if (e.target.closest("#more")) { shown += PAGE; render(); }
+});
+load();
+</script>
+</body>
+</html>
