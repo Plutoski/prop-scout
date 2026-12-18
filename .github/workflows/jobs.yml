@@ -33,8 +33,8 @@ jobs:
           git add docs/jobs/jobs.json jobs/seen.json
           git diff --cached --quiet && exit 0
           git commit -m "Job Scout: new results"
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             git pull --rebase -X theirs && git push && exit 0
-            sleep 5
+            sleep $((i * 5))
           done
           exit 1

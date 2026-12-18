@@ -2,7 +2,7 @@ name: scan
 
 on:
   schedule:
-    - cron: "*/15 * * * *"     # every 15 minutes (GitHub may start it a few minutes late)
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes, off the busy :00/:15/:30/:45 slots
   workflow_dispatch:           # lets you run it by hand from the Actions tab
     inputs:
       test_telegram:
@@ -56,6 +56,11 @@ jobs:
           git config user.name "prop-scout-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add sent.json docs/latest.json
-          git diff --cached --quiet || git commit -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --quiet || true
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
+          # Job Scout also saves here; retry so sent.json is never lost (that would re-send alerts)
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --quiet && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
