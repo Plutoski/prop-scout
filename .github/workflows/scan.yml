@@ -36,6 +36,8 @@ jobs:
         run: |
           python test_scanner.py
           python test_notify.py
+          python test_outcomes.py
+          python test_jaybe.py
 
       - name: Get saved data (data branch)
         run: |

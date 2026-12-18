@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import costs
+
 MARKETS = {
     "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "AUDUSD": "AUDUSD=X",
     "XAUUSD": "GC=F", "XAGUSD": "SI=F",
@@ -33,6 +35,8 @@ DEPART_X = 2.0         # price must move 2x the zone's height away within 3 cand
 SWEEP_LOOKBACK = 24    # look for a 1H sweep in the last 24 hours
 MIN_RR = 2.0           # skip setups below 1:2
 MAX_DIST_ADR = 1.5     # ignore zones more than 1.5 average daily ranges from price
+M15_DAYS = 10          # 15m history used for zones (same live and in the backtest)
+H1_DAYS = 60           # 1H history used for sweeps and 4H structure
 
 
 def fetch(ticker, period, interval):
@@ -103,11 +107,11 @@ def moves(m15):
     return move, avg
 
 
-def check_move(m15, i, body=None, avg=None):
+def check_move(m15, i, body=None, avg=None, arrs=None):
     """Looks at candle i. If it is a strong move, decides whether the zone behind
     it is valid and fresh. Returns (zone or None, reason). Used by the scanner AND
     by explain_zones.py, so the two can never disagree."""
-    o, h, l, c = (m15[k].values for k in ("Open", "High", "Low", "Close"))
+    o, h, l, c = arrs if arrs is not None else (m15[k].values for k in ("Open", "High", "Low", "Close"))
     if body is None:
         body, avg = moves(m15)
     if not avg[i - 1] or body[i] < IMPULSE_X * avg[i - 1]:
@@ -161,9 +165,10 @@ def zones_15m(m15):
     """Fresh zones: the small-candle base right before a strong move away,
     which price has not come back to since."""
     body, avg = moves(m15)
+    arrs = tuple(m15[k].values for k in ("Open", "High", "Low", "Close"))
     zones = []
     for i in range(21, len(m15) - 1):
-        zone, _ = check_move(m15, i, body, avg)
+        zone, _ = check_move(m15, i, body, avg, arrs)
         if zone:
             zones.append(zone)
     return zones
@@ -206,15 +211,22 @@ def too_far(near_edge, price, adr):
     return abs(near_edge - price) > MAX_DIST_ADR * adr
 
 
+def normalize(symbol):
+    return symbol.upper().replace("/", "").replace("GOLD", "XAUUSD").replace("SILVER", "XAGUSD")
+
+
+def fetch_frames(sym):
+    """Live data for one market. Returns (d1, h1, m15)."""
+    t = MARKETS[sym]
+    return fetch(t, "1y", "1d"), fetch(t, f"{H1_DAYS}d", "1h"), fetch(t, f"{M15_DAYS}d", "15m")
+
+
 def scan(symbol):
-    """Full top-down scan of one market. Returns a dict the agent can read."""
-    sym = symbol.upper().replace("/", "").replace("GOLD", "XAUUSD").replace("SILVER", "XAGUSD")
+    """Full top-down scan of one market, live. Returns a dict the agent can read."""
+    sym = normalize(symbol)
     if sym not in MARKETS:
         return {"error": f"Unknown market '{symbol}'. Use one of: {list(MARKETS)}"}
-    t = MARKETS[sym]
-    d1 = fetch(t, "1y", "1d")
-    h1 = fetch(t, "60d", "1h")
-    m15 = fetch(t, "30d", "15m")
+    d1, h1, m15 = fetch_frames(sym)
     if d1.empty or h1.empty or m15.empty:
         return {"error": f"No data for {sym} right now. Try again in a minute."}
     old = stale_minutes(sym, m15.index[-1])
@@ -222,8 +234,15 @@ def scan(symbol):
         return {"error": (f"{sym}: STALE DATA. The latest candle is {old} minutes old "
                           f"({m15.index[-1]}), so no setups are shown. "
                           f"Try again in a minute.")}
+    return analyze(sym, d1, h1, m15)
+
+
+def analyze(sym, d1, h1, m15):
+    """The strategy itself, on whatever candles it is given. The backtest calls this
+    with history cut off at a past moment, so it can never see the future."""
     h4 = h1.resample("4h").agg({"Open": "first", "High": "max",
                                 "Low": "min", "Close": "last"}).dropna()
+    m15 = m15[m15.index >= m15.index[-1] - pd.Timedelta(days=M15_DAYS)]
 
     price = float(m15["Close"].iloc[-1])
     trend = daily_trend(d1)
@@ -236,7 +255,8 @@ def scan(symbol):
     # Count WHY zones were dropped, so the agent can quote facts instead of
     # inventing a reason (bug found 18 Dec on XAUUSD).
     dropped = {"against the daily trend": 0, "too far from price": 0,
-               "no 4H target beyond it": 0, f"risk/reward below 1:{MIN_RR:g}": 0}
+               "no 4H target beyond it": 0, "stop too tight for trading costs": 0,
+               f"risk/reward after costs below 1:{MIN_RR:g}": 0}
     for z in zones:
         buy = z["kind"] == "demand"
         if (buy and trend == "down") or (not buy and trend == "up"):
@@ -254,9 +274,14 @@ def scan(symbol):
         if target is None or entry == stop:
             dropped["no 4H target beyond it"] += 1
             continue
-        rr = abs(target - entry) / abs(entry - stop)
+        # Costs (kocer guide, sec. 04): a stop of a few pips is mostly spread.
+        if costs.stop_too_tight(sym, entry, stop):
+            dropped["stop too tight for trading costs"] += 1
+            continue
+        rr_gross = abs(target - entry) / abs(entry - stop)
+        rr = costs.rr_after_costs(sym, entry, stop, target)
         if rr < MIN_RR:
-            dropped[f"risk/reward below 1:{MIN_RR:g}"] += 1
+            dropped[f"risk/reward after costs below 1:{MIN_RR:g}"] += 1
             continue
 
         trend_pts = 2 if trend in ("up", "down") else 1
@@ -272,11 +297,13 @@ def scan(symbol):
         why = [f"daily trend {trend}",
                "1H liquidity swept" if sweep_ok else "no 1H sweep yet",
                f"fresh 15m {z['kind']} zone, move {z['strength']}x average",
-               f"RR {rr:.1f}"]
+               f"RR {rr:.1f} after costs"]
         setups.append({
+            "strategy": "A",
             "direction": "BUY" if buy else "SELL",
             "entry": round(entry, 5), "stop": round(stop, 5),
-            "target": round(target, 5), "rr": round(rr, 2),
+            "target": round(target, 5), "rr": round(rr, 2), "rr_gross": round(rr_gross, 2),
+            "break_even_win_rate": round(costs.break_even_hit_rate(sym, entry, stop, target), 3),
             "score": score, "score_parts": {"trend": trend_pts, "sweep": sweep_pts,
                                             "zone": zone_pts, "rr": rr_pts},
             "why": "; ".join(why), "zone_formed": z["formed"],
