@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SENT_FILE = os.path.join(HERE, "sent.json")      # setups already sent
 LATEST_FILE = os.path.join(HERE, "latest.json")  # last full scan (for the website)
 BACKTEST_FILE = os.path.join(HERE, "backtest.json")
+REFINE_FILE = os.path.join(HERE, "refine.json")
 
 MIN_SCORE = 7          # STRICT: only setups scoring 7/8 or more
 REQUIRE_SWEEP = True   # STRICT: the 1H liquidity sweep must have happened
@@ -163,6 +164,23 @@ def backtest_brief(bt):
     return out
 
 
+def refine_brief():
+    """The Strategy A refinement result, for the website (refine.py)."""
+    try:
+        with open(REFINE_FILE) as f:
+            r = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+    ch = r.get("chosen") or {}
+    return {"generated": r.get("generated"), "dev_until": r.get("dev_until"),
+            "data_from": r.get("data_from"), "data_to": r.get("data_to"),
+            "versions_tested": len(r.get("versions", {})), "chosen": ch.get("version"),
+            "chosen_dev": ch.get("dev"), "chosen_holdout": ch.get("holdout"),
+            "chosen_random": ch.get("random_holdout_avg_r"),
+            "today_dev": (r.get("today_rules") or {}).get("dev"),
+            "trend_holdout": r.get("trend_holdout"), "verdict": r.get("verdict")}
+
+
 def scan_once():
     now = pd.Timestamp.now(tz="UTC")
     results, b_results, m15_by_sym = [], [], {}
@@ -231,7 +249,8 @@ def scan_once():
                    "alerts_from": allowed, "alerts_why": why,
                    "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
                    "track_record": journal.summary(j),
-                   "backtest": backtest_brief(bt)}, f, indent=1, default=str)
+                   "backtest": backtest_brief(bt),
+                   "refine": refine_brief()}, f, indent=1, default=str)
     stamp = datetime.now().strftime("%H:%M")
     errors = [r["error"] for r in results if "error" in r]
     print(f"[{stamp}] scanned {len(results)} markets, sent {delivered} new signal(s), "

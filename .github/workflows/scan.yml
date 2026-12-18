@@ -46,6 +46,7 @@ jobs:
           cp /tmp/data/sent.json sent.json
           cp /tmp/data/journal.json journal.json 2>/dev/null || true
           cp /tmp/data/backtest.json backtest.json 2>/dev/null || true
+          cp /tmp/data/refine.json refine.json 2>/dev/null || true
 
       - name: Telegram test message (only when ticked)
         if: ${{ inputs.test_telegram }}

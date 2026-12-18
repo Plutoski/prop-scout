@@ -522,12 +522,28 @@ function quarterBars(bq){
   const lbls = qs.map(([q]) => `<span>${esc(q.replace("-", " "))}</span>`).join("");
   return `<div class="sub">Total result by quarter (does the edge last?)</div><div class="qbars" role="img" aria-label="Total result per quarter: ${esc(qs.map(([q, s]) => q + " " + R(s.total_r)).join(", "))}">${bars}</div><div class="qlbl">${lbls}</div>`;
 }
+function refineCard(){
+  const f = DATA.refine;
+  if (!f) return "";
+  const d = f.chosen_dev || {}, h = f.chosen_holdout || {}, v = f.verdict || {};
+  const label = {zone10: "stop at zone edge", atr15: "stop 1x 15m range out", atr1h: "stop ½ 1H range out",
+    "4h": "4H swing target", liq1h: "nearest 1H liquidity target", r3: "3R target",
+    all: "all hours", ldn_ny: "London + New York only", hold: "hold to target", jaybe: "half off at 1:1"};
+  const parts = (f.chosen || "").split("/").map(p => label[p] || p).join(" · ");
+  return `<article class="trc"><h3>Strategy A, refined <span class="verdict ${v.passes ? "yes" : "no"}">${v.passes ? "Passed the holdout" : "Did not pass the holdout"}</span></h3>
+    <p>${esc(f.versions_tested)} versions tested. The best one on ${dayMonthYear(f.data_from)} to ${dayMonthYear(f.dev_until)} was picked, then judged on later months it had never seen.</p>
+    <div class="sub">Chosen version</div><p style="margin-top:0;color:var(--fg-2)">${esc(parts)}</p>
+    <div class="sub">Picking period vs locked holdout</div>
+    <div class="stats">${statBox("Picking: avg", R(d.avg_r), sign(d.avg_r))}${statBox("Holdout: avg", R(h.avg_r), sign(h.avg_r))}${statBox("Holdout trades", h.trades ?? 0)}
+      ${statBox("Today’s rules", R((f.today_dev || {}).avg_r), sign((f.today_dev || {}).avg_r))}${statBox("Random (holdout)", R(f.chosen_random), sign(f.chosen_random))}${statBox("Trend rule (holdout)", R((f.trend_holdout || {}).avg_r), sign((f.trend_holdout || {}).avg_r))}</div>
+    <p>${esc(v.why || "")}.</p></article>`;
+}
 function trackRecord(){
   const bt = DATA.backtest;
   $("#trDesc").textContent = bt
     ? `Backtest ${dayMonthYear(bt.data_from)} to ${dayMonthYear(bt.data_to)}${bt.source === "long" ? " (free history: FXCM forex, Binance crypto, PAX Gold for gold)" : ""}${bt.markets ? ", markets: " + bt.markets.join(", ") : ""}. Then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
-  $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all");
+  $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
 }
 
 function syncURL(){
