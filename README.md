@@ -56,6 +56,23 @@ The scan and the alerts use plain rules. They do not call an AI model. The Forty
 
 Secrets (Settings, then Secrets and variables, then Actions): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 
+### Edge Search (the only route to Telegram alerts)
+
+20 strategy versions with published evidence behind them (trend following on 1h/4h/1d, crypto
+buy-only trend, crypto momentum, and an RSI(2) mean-reversion control), fixed before any result
+was seen (`edge_families.py`, plan in `design/plans/2026-12-18-edge-search.md`, evidence in
+`reports/Evidence based trading edges.md`). Picked on 2021-2026 with luck checks (daily t-stat,
+Deflated Sharpe counting all 82 versions ever tried, PBO overfitting check), then judged once on
+the untouched years before 2021 (`edge_run.py`, workflow `edge.yml`). The final stage is locked
+to the exact picked rule code. Alerts come only from versions that pass, with a win chance shown
+as a range (`edge_winchance.py`, `edge_live.py`).
+
+Result of the 18 Dec 2026 run: no version passed picking (PBO 41%), so nothing was sent to the
+final test, the pre-2021 years are still untouched, and alerts stay off.
+
+Research tool, not financial advice. Past results don't guarantee future results. Trading costs
+are estimates. You decide and place every trade.
+
 ## Job Scout
 
 Finds remote AI training, data annotation and generalist jobs open worldwide or to Nigeria, Africa or EMEA, in English.
