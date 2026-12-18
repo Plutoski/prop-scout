@@ -492,7 +492,7 @@ function trCard(key, title, liveKey){
 function trackRecord(){
   const bt = DATA.backtest;
   $("#trDesc").textContent = bt
-    ? `Backtest ${dayMonth(bt.data_from)} to ${dayMonth(bt.data_to)}, then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. Days from ${bt.dev_days_from || "16 Dec"} are left out of the fair test because they were used while building the scanner.`
+    ? `Backtest ${dayMonth(bt.data_from)} to ${dayMonth(bt.data_to)}, then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
   $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all");
 }

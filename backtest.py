@@ -15,8 +15,9 @@ Honesty rules (kocer guide, sections 04, 05, 08, 10, 17, 20; Jaybe: backtest 100
       - trend rule: every day at 08:00 UTC trade the daily trend, stop a quarter of the
         average daily range, target 2R
     A strategy only counts as better if it beats BOTH after costs.
-  * Trades from 16 Dec 2026 onwards are reported separately: those days were used
-    while building and fixing the scanner, so they are not a fair test.
+  * Trades from 16-18 Dec 2026 are reported separately: those days were used while
+    building and fixing the scanner, so they are not a fair test. Every day after that
+    counts again.
 """
 import json
 import random
@@ -32,7 +33,8 @@ import jaybe
 import outcomes
 import scanner
 
-DEV_FROM = pd.Timestamp("2026-12-16", tz="UTC")
+DEV_FROM = pd.Timestamp("2026-12-16", tz="UTC")   # days used while building and fixing the rules
+DEV_TO = pd.Timestamp("2026-12-19", tz="UTC")     # (16-18 Dec); later days are fair again
 MAX_PER_DAY = 2
 MIN_TRADES = 30
 RANDOM_RUNS = 50
@@ -171,8 +173,10 @@ def trend_rule_baseline(trend_days_by_sym, m15_by_sym):
 
 
 def split(results):
-    fair = [r for r in results if pd.Timestamp(r["created"]) < DEV_FROM]
-    dev = [r for r in results if pd.Timestamp(r["created"]) >= DEV_FROM]
+    def is_dev(r):
+        return DEV_FROM <= pd.Timestamp(r["created"]) < DEV_TO
+    fair = [r for r in results if not is_dev(r)]
+    dev = [r for r in results if is_dev(r)]
     return fair, dev
 
 
@@ -207,7 +211,8 @@ def run(markets):
     report = {"generated": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
               "data_from": str(data_from), "data_to": str(data_to),
               "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
-              "dev_days_from": str(DEV_FROM.date()), "strategies": {}}
+              "dev_days_from": str(DEV_FROM.date()), "dev_days_to": str((DEV_TO - pd.Timedelta(days=1)).date()),
+              "strategies": {}}
     trend = trend_rule_baseline(trend_days, m15_by_sym)
     report["trend_rule_baseline"] = trend
     for name, setups in groups.items():
@@ -221,7 +226,7 @@ def run(markets):
                                          for m in m15_by_sym}}
             if mgmt == "hold":
                 entry["trades"] = res
-        fair_setups = [s for s in setups if s["created"] < DEV_FROM]
+        fair_setups = [s for s in setups if not (DEV_FROM <= s["created"] < DEV_TO)]
         entry["random_baseline"] = random_baseline(fair_setups, m15_by_sym)
         def avg(m):
             a = entry[m]["fair_test"].get("avg_r")
