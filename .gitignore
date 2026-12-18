@@ -6,3 +6,5 @@ sent.json
 jobs/seen.json
 docs/latest.json
 docs/jobs/jobs.json
+journal.json
+backtest.json

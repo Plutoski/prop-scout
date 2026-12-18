@@ -218,6 +218,24 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   .kpi .val{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- Strategies & track record ---------- */
+.stag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;
+  background:var(--muted);color:var(--fg-2);white-space:nowrap}
+.stag.B{background:rgba(56,189,248,.12);color:#7DD3FC}
+.notsent{margin-top:var(--s3);font-size:12px;color:var(--fg-3)}
+.jb{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--border);font-size:13px;color:var(--fg-3);display:flex;gap:8px;align-items:flex-start}
+.jb b{color:var(--fg-2);font-weight:600}
+.tr{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.trc{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5)}
+.trc h3{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.verdict{display:inline-flex;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
+.verdict.yes{background:var(--buy-soft);color:var(--buy)} .verdict.no{background:var(--sell-soft);color:var(--sell)}
+.trc .sub{margin:var(--s4) 0 6px;font-size:12px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.stat{background:rgba(2,6,23,.55);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;min-width:0}
+.stat .k{font-size:11px;color:var(--fg-3)} .stat .v{font-size:15px;margin-top:2px}
+.stat .v.pos{color:var(--buy)} .stat .v.neg{color:var(--sell)}
+.trc p{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}
 </style>
 </head>
 <body>
@@ -256,7 +274,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 <main class="wrap" id="main" tabindex="-1">
   <div class="hero">
     <h1>Today’s Setups</h1>
-    <p>Every market is checked every 15 minutes: daily trend, 4H targets, 1H liquidity sweep, then a fresh 15m zone. Only setups that pass every rule appear here.</p>
+    <p>Every market is checked every 15 minutes by two strategies side by side: <strong>A</strong>, your Varis rules, and <strong>B</strong>, Jaybe FX’s 8 steps. Both are paper-tracked. Telegram alerts only come from a strategy that beat dumb baselines after costs in the backtest.</p>
     <div class="banner" id="banner" role="alert">
       <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg><span id="bannerText"></span>
     </div>
@@ -273,7 +291,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
       <div>
         <h2 id="h-strict"><svg width="20" height="20" style="color:var(--strict)" aria-hidden="true"><use href="#i-shield"/></svg>
           Strict Signals <span class="badge gold" id="strictCount">0</span></h2>
-        <p>Score 7/8 or higher <strong>and</strong> a 1H liquidity sweep. These are the ones sent to Telegram.</p>
+        <p id="strictDesc">Strategy A at 7/8 or higher with a 1H liquidity sweep, and every Strategy B setup that passes all 8 steps.</p>
       </div>
     </div>
     <div class="signals" id="signals"><div class="skel"></div><div class="skel"></div></div>
@@ -298,8 +316,19 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
     <div class="markets" id="markets"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
   </section>
 
+  <section aria-labelledby="h-tr">
+    <div class="sec-head">
+      <div>
+        <h2 id="h-tr">Track Record</h2>
+        <p id="trDesc">Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.</p>
+      </div>
+    </div>
+    <div class="tr" id="tr"><div class="skel"></div><div class="skel"></div></div>
+  </section>
+
   <footer>
-    <div class="how" role="group" aria-label="How a setup is built"><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
+    <div class="how" role="group" aria-label="How Strategy A builds a setup"><span>A:</span><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
+    <div class="how" role="group" aria-label="How Strategy B builds a setup"><span>B:</span><span>1H trend + BOS</span>→<span>A+ zone (impulse, FVG)</span>→<span>Tap</span>→<span>15m shift + FVG + sweep</span>→<span>RR ≥ 1:2</span></div>
     Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only:
     you decide and place every trade, and you check the zone on your own chart before entering. Not financial advice.
   </footer>
@@ -328,7 +357,13 @@ const RTF = new Intl.RelativeTimeFormat(undefined, {numeric: "auto"});
 const px = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? "–" :
   (Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v));
 const icon = (id, size = 14) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const isStrict = s => s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2;
+const isStrict = s => s.strategy === "B" || (s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2);
+const STRAT = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX"};
+const stag = s => `<span class="stag ${s.strategy === "B" ? "B" : ""}">${esc(STRAT[s.strategy || "A"])}</span>`;
+let ALLOWED = ["A_strict"];
+const isAlerted = s => s.strategy === "B" ? ALLOWED.includes("B") : ALLOWED.includes("A_strict");
+const R = v => v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
+const PCT = v => v === null || v === undefined ? "–" : `${Math.round(v * 100)}%`;
 const localTime = s => { const d = new Date(String(s || "").replace(" ", "T"));
   return isNaN(d) ? "" : d.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}); };
 const ago = m => m < 1 ? RTF.format(0, "second") : m < 60 ? RTF.format(-m, "minute") : RTF.format(-Math.round(m / 60), "hour");
@@ -340,6 +375,8 @@ function sideTag(dir, mini){
 }
 function meter(score){ return `<div class="meter" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i<score?"on":""}"></i>`).join("")}</div>`; }
 function checks(s){
+  if (s.strategy === "B") return ["1H trend + BOS", "A+ zone", "Zone tapped", "15m shift", "FVG + sweep"]
+    .map(l => `<span class="chk ok">${icon("check",12)}<span>${l}</span><span class="sr">passed</span></span>`).join("");
   const p = s.score_parts || {};
   const items = [["Daily trend", p.trend >= 2], ["1H sweep", p.sweep >= 2], [`Zone ${p.zone ?? 0}/3`, (p.zone||0) >= 2], ["RR ≥ 1:3", p.rr >= 1]];
   return items.map(([l, ok]) => `<span class="chk ${ok?"ok":"no"}">${icon(ok?"check":"x",12)}<span>${l}</span><span class="sr">${ok?"passed":"not passed"}</span></span>`).join("");
@@ -351,11 +388,13 @@ function rrBar(rr){
 }
 
 function signalCard(r, s, i){
-  const text = `${s.direction} ${r.symbol}\nEntry ${px(s.entry)}\nStop ${px(s.stop)}\nTarget ${px(s.target)} (RR ${s.rr})\nScore ${s.score}/8`;
-  return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, score ${esc(s.score)} of 8">
+  const B = s.strategy === "B";
+  const grade = B ? "A+ (all 8 steps)" : `Score ${s.score}/8`;
+  const text = `${s.direction} ${r.symbol} (${STRAT[s.strategy || "A"]})\nEntry ${px(s.entry)}\nStop ${px(s.stop)}\nTarget ${px(s.target)} (RR ${s.rr} after costs)\n${grade}`;
+  return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, ${esc(grade)}">
     <div class="sig-top">${sideTag(s.direction)}
-      <div class="who"><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")}</div></div>
-      <div class="score"><div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}</div></div>
+      <div class="who"><div class="sym">${esc(r.symbol)}</div><div class="cls">${stag(s)}</div></div>
+      <div class="score">${B ? `<div class="big">A+</div>` : `<div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}`}</div></div>
     <div class="levels">
       <div class="lvl"><div class="k">Entry</div><div class="v num">${px(s.entry)}</div></div>
       <div class="lvl stop"><div class="k">Stop</div><div class="v num">${px(s.stop)}</div></div>
@@ -363,6 +402,7 @@ function signalCard(r, s, i){
     </div>
     ${rrBar(s.rr)}
     <div class="checks">${checks(s)}</div>
+    ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: this strategy hasn’t beaten the baselines yet.</div>`}
     <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
       <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
@@ -388,6 +428,16 @@ function rangeBar(r){
     <div class="track" role="img" aria-label="Price ${px(p)} between 4H low ${px(lo)} and 4H high ${px(hi)}"><span class="mark" style="left:${pos}%"></span></div></div>`;
 }
 
+function jaybeLine(sym){
+  const b = (DATA.jaybe || []).find(x => x.symbol === sym);
+  if (!b || b.error) return "";
+  if (b.setups && b.setups.length) {
+    const s = b.setups[0];
+    return `<div class="jb">${icon("check",16)}<span><b>Strategy B:</b> A+ ${esc(s.direction)} · entry <span class="num">${px(s.entry)}</span> · stop <span class="num">${px(s.stop)}</span> · target <span class="num">${px(s.target)}</span> · RR ${(+s.rr).toFixed(1)}</span></div>`;
+  }
+  return `<div class="jb">${icon("info",16)}<span><b>Strategy B:</b> step ${esc(b.step ?? "–")} of 8. ${esc(b.reason || "")}.</span></div>`;
+}
+
 function marketCard(r, i){
   const cls = CLASS[r.symbol] || "";
   if (r.error) return `<article class="mkt" data-cls="${cls}" data-has="0" style="animation-delay:${i*40}ms">
@@ -403,14 +453,48 @@ function marketCard(r, i){
         <span class="cell"><span class="lab2">Stop</span><b class="num st">${px(s.stop)}</b></span>
         <span class="cell"><span class="lab2">Target</span><b class="num tg">${px(s.target)}</b></span></span></summary>
       <div class="more">${esc(s.why)}<div class="chips">${checks(s)}</div></div></details>`).join("");
-  return `<article class="mkt" data-cls="${cls}" data-has="${r.setups.length?1:0}" style="animation-delay:${i*40}ms">
+  const hasB = ((DATA.jaybe || []).find(x => x.symbol === r.symbol) || {}).setups?.length;
+  return `<article class="mkt" data-cls="${cls}" data-has="${r.setups.length || hasB ? 1 : 0}" style="animation-delay:${i*40}ms">
     <div class="mkt-head"><div><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")} · ${cls}</div></div>
       <div class="px"><div class="num">${px(r.price)}</div><small>data ${esc(localTime(r.as_of))}</small></div></div>
     <div class="pills"><span class="pill ${esc(t)}">${icon(tIcon,12)}Daily ${esc(t)}</span><span class="pill">${sweepTxt}</span></div>
     ${rangeBar(r)}
     ${r.setups.length ? `<div class="setups">${rows}</div>`
-      : `<div class="none">${icon("info",16)}<span>No setup: ${esc(r.zones_dropped || "nothing passes the rules right now")}.</span></div>`}
+      : `<div class="none">${icon("info",16)}<span>Strategy A, no setup: ${esc(r.zones_dropped || "nothing passes the rules right now")}.</span></div>`}
+    ${jaybeLine(r.symbol)}
   </article>`;
+}
+
+const dayMonth = s => { const d = new Date(String(s || "").replace(" ", "T"));
+  return isNaN(d) ? "" : d.toLocaleDateString([], {day: "numeric", month: "short"}); };
+function statBox(k, v, cls = ""){ return `<div class="stat"><div class="k">${k}</div><div class="v num ${cls}">${v}</div></div>`; }
+const sign = v => v === null || v === undefined ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+function trCard(key, title, liveKey){
+  const bt = DATA.backtest && DATA.backtest.strategies ? DATA.backtest.strategies[key] : null;
+  const live = (DATA.track_record || {})[liveKey] || {};
+  const lh = live.hold || {};
+  let head = `<span class="verdict">Backtest not run yet</span>`, body = `<p>The backtest runs on GitHub every Sunday, or when started by hand.</p>`;
+  if (bt) {
+    const v = bt.verdict || {}, f = bt.fair_test || {}, rnd = bt.random || {}, tr = DATA.backtest.trend_rule || {};
+    head = v.beats_baselines ? `<span class="verdict yes">Beats the baselines</span>`
+         : `<span class="verdict no">${(v.fair_trades || 0) < 30 ? "Not enough trades yet" : "Does not beat the baselines"}</span>`;
+    body = `<div class="sub">Backtest · fair days only (${esc(v.best_management === "jaybe" ? "half off at 1:1" : "hold to target")})</div>
+      <div class="stats">${statBox("Trades", f.trades ?? 0)}${statBox("Win rate", PCT(f.win_rate))}${statBox("Avg per trade", R(f.avg_r), sign(f.avg_r))}
+        ${statBox("Total", R(f.total_r), sign(f.total_r))}${statBox("Worst drop", R(f.worst_drawdown_r), "neg")}${statBox("Losing streak", f.worst_losing_streak ?? "–")}</div>
+      <div class="sub">Baselines on the same days</div>
+      <div class="stats">${statBox("Random direction", R(rnd.avg_r), sign(rnd.avg_r))}${statBox("Trend rule", R(tr.avg_r), sign(tr.avg_r))}${statBox("Setups found", bt.setups_found ?? 0)}</div>
+      <p>${esc(v.why || "")}.</p>`;
+  }
+  body += `<div class="sub">Live paper tracking</div>
+    <div class="stats">${statBox("Tracked", live.tracked ?? 0)}${statBox("Finished", lh.trades ?? 0)}${statBox("Avg per trade", R(lh.avg_r), sign(lh.avg_r))}</div>`;
+  return `<article class="trc"><h3>${esc(title)} ${head}</h3>${body}</article>`;
+}
+function trackRecord(){
+  const bt = DATA.backtest;
+  $("#trDesc").textContent = bt
+    ? `Backtest ${dayMonth(bt.data_from)} to ${dayMonth(bt.data_to)}, then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. Days from ${bt.dev_days_from || "16 Dec"} are left out of the fair test because they were used while building the scanner.`
+    : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
+  $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all");
 }
 
 function syncURL(){
@@ -429,13 +513,19 @@ function applyFilter(){
 
 function render(){
   const res = DATA.results;
+  ALLOWED = DATA.alerts_from || ["A_strict"];
   const strict = [], all = [];
   res.forEach(r => { if (!r.error) r.setups.forEach(s => { all.push(s); if (isStrict(s)) strict.push({r, s}); }); });
-  strict.sort((a, b) => b.s.score - a.s.score || b.s.rr - a.s.rr);
+  (DATA.jaybe || []).forEach(b => { if (!b.error) (b.setups || []).forEach(s => { all.push(s); strict.push({r: b, s}); }); });
+  strict.sort((a, b) => isAlerted(b.s) - isAlerted(a.s) || b.s.score - a.s.score || b.s.rr - a.s.rr);
+  const sentCount = strict.filter(x => isAlerted(x.s)).length;
+  $("#strictDesc").textContent = ALLOWED.length
+    ? `Telegram alerts come from ${ALLOWED.map(a => a === "B" ? "Strategy B (Jaybe FX)" : "Strategy A at 7/8+ with a 1H sweep").join(" and ")}. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""}`
+    : `Telegram alerts are paused. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Setups below are tracked only.`;
 
   const live = res.filter(r => !r.error).length;
   const downs = res.filter(r => r.daily_trend === "down").length, ups = res.filter(r => r.daily_trend === "up").length;
-  $("#kStrict").innerHTML = `${strict.length}<small>sent to Telegram</small>`;
+  $("#kStrict").innerHTML = `${sentCount}<small>sent to Telegram</small>`;
   $("#kSetups").innerHTML = `${all.length}<small>pass the base rules</small>`;
   $("#kMarkets").innerHTML = `${live}<small>of ${res.length}</small>`;
   $("#kBias").innerHTML = downs > ups ? `<span style="color:var(--sell)">Bearish</span><small>${downs} of ${live} down</small>`
@@ -451,6 +541,7 @@ function render(){
   const order = Object.keys(CLASS);
   $("#markets").innerHTML = [...res].sort((a, b) => ((b.setups||[]).length ? 1 : 0) - ((a.setups||[]).length ? 1 : 0) || order.indexOf(a.symbol) - order.indexOf(b.symbol))
     .map(marketCard).join("");
+  trackRecord();
   applyFilter();
   document.querySelectorAll(".sym,.num").forEach(el => el.setAttribute("translate", "no"));
   if (DATA.scanned_at !== lastScan) {

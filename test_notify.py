@@ -40,6 +40,56 @@ def test_strict_mode_needs_seven_and_a_sweep():
     assert notify.strict_enough(good)
 
 
+def test_alerts_follow_the_backtest():
+    import journal
+    j = {"entries": []}
+    assert notify.allowed_strategies(None, j)[0] == ["A_strict"]        # before any backtest
+    assert notify.allowed_strategies({"alerts_from": []}, j)[0] == []   # nobody beat baselines
+    assert notify.allowed_strategies({"alerts_from": ["B"]}, j)[0] == ["B"]
+
+
+def test_day_one_kill_switch():
+    import journal
+    losers = [{"strategy": "B", "symbol": "EURUSD", "direction": "BUY", "entry": i,
+               "stop": 0, "alerted": True, "r_hold": -1.1} for i in range(journal.KILL_AFTER)]
+    j = {"entries": losers}
+    assert journal.killed(j, "B")
+    assert notify.allowed_strategies({"alerts_from": ["B"]}, j)[0] == []
+    j["entries"] = losers[:-1]
+    assert not journal.killed(j, "B"), "needs the full sample before judging"
+
+
+def test_strategy_b_has_its_own_key_and_label():
+    s = dict(GBP["setups"][0], strategy="B")
+    assert notify.setup_key("GBPUSD", s).startswith("B|")
+    assert notify.setup_key("GBPUSD", GBP["setups"][0]) == "GBPUSD|SELL|1.28112"
+    assert "Jaybe" in notify.format_signal(GBP, s)
+
+
+def test_journal_writes_each_setup_once():
+    import journal
+    j = {"entries": []}
+    s = dict(GBP["setups"][0], strategy="A")
+    assert journal.add(j, "GBPUSD", s, "2026-12-18T00:00:00+00:00", True, False)
+    assert not journal.add(j, "GBPUSD", s, "2026-12-18T00:15:00+00:00", True, False)
+    assert len(j["entries"]) == 1
+
+
+def test_journal_scores_a_finished_trade():
+    import journal, pandas as pd
+    t0 = pd.Timestamp("2026-12-01 00:00", tz="UTC")
+    m15 = pd.DataFrame([[1.1005, 1.1006, 1.0999, 1.1002], [1.1002, 1.1021, 1.1001, 1.1019]],
+                       columns=["Open", "High", "Low", "Close"],
+                       index=[t0, t0 + pd.Timedelta(minutes=15)])
+    j = {"entries": []}
+    s = {"strategy": "B", "direction": "BUY", "entry": 1.1, "stop": 1.099, "target": 1.102,
+         "rr": 1.8, "score": 8}
+    journal.add(j, "EURUSD", s, t0, True, True)
+    journal.update(j, {"EURUSD": m15})
+    e = j["entries"][0]
+    assert e["status"] == "win" and e["r_hold"] > 1.8, e
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

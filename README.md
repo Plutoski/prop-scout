@@ -5,23 +5,48 @@ Prop Scout never places trades, and Job Scout never applies for jobs.
 
 ## Prop Scout
 
-A supply-and-demand setup scanner: daily trend, 4-hour structure, 1-hour liquidity sweep,
-fresh 15-minute zone.
+Two supply-and-demand strategies run side by side on every scan:
 
-- **Strict alerts.** A setup is sent only if it scores 7/8 or more and the 1-hour liquidity sweep has happened.
-- **Schedule.** `.github/workflows/scan.yml` runs at :07, :22, :37 and :52 past each hour. GitHub can start a run a few minutes late.
-- **Website.** https://plutoski.github.io/prop-scout/ (and the Vercel copy) reads `latest.json` from the `data` branch.
-- **Tests run before every scan.** If one fails, nothing is sent.
-- **Gold and silver** use futures prices (GC=F, SI=F), which sit slightly above spot. Every alert says so.
+- **Strategy A (your Varis rules, `scanner.py`):** daily trend, 4-hour structure, 1-hour liquidity
+  sweep, fresh 15-minute zone. Strict = score 7/8 or more with a 1-hour sweep.
+- **Strategy B (Jaybe FX, "Demand & Supply Made Easy", `jaybe.py`):** 1-hour trend and break of
+  structure, A+ zone (impulsive move + fair value gap + break), wait for the tap, 15-minute market
+  structure shift with its own fair value gap and liquidity sweep, limit order on the gap, target the
+  15-minute high/low. Forex stops capped at 15 pips.
 
-The scan and the Telegram alerts use fixed rules in `scanner.py` and `notify.py`. They do not call an AI model.
-The Fortytwo API is used only by `agent.py`, which you run on your own computer to ask questions in plain English.
+How we find out which one, if any, works (kocer, "How to Use AI to Win at Trading"):
+
+- **Costs first.** `costs.py` holds the spread per market (estimates until you add Vertical Prop's).
+  Risk/reward is shown after costs, and stops smaller than 3x the cost are rejected.
+- **Backtest.** `backtest.py` replays both strategies over the last ~60 days of 15-minute data, one
+  candle at a time, so they only ever see closed candles (`test_backtest.py` checks this). Results are
+  compared with two dumb baselines: random direction with the same stop/target sizes, and a daily trend
+  rule. Max 2 trades a day. Days from 16 Dec 2026 are reported separately because they were used while
+  building the scanner. Runs every Sunday (`.github/workflows/backtest.yml`) or by hand.
+- **Alert gate.** Telegram alerts only come from a strategy that beat both baselines after costs with
+  at least 30 fair trades (`backtest.json` → `alerts_from`). If none does, alerts pause and you get a
+  Telegram message saying so.
+- **Live paper tracking.** `journal.py` writes down every setup from both strategies and scores it on
+  later candles with the same rules as the backtest (`outcomes.py`).
+- **Kill switch, set on day one.** After 30 finished live alerts, if a strategy's average result after
+  costs is below zero, its alerts stop until the rules are reviewed.
+
+Schedule: `.github/workflows/scan.yml` runs at :07, :22, :37 and :52 past each hour, started by a
+cron-job.org timer (GitHub's own schedule is the backup).
+
+The scan and the alerts use plain rules. They do not call an AI model. The Fortytwo API is used only by
+`agent.py`, which you run on your own computer to ask questions in plain English.
 
 | File | What it does |
 |---|---|
-| `scanner.py` | The strategy in code. `python scanner.py GBPUSD` |
-| `notify.py` | Sends new strict setups to Telegram and writes the website data |
-| `explain_zones.py` | Shows why each zone was kept or rejected |
+| `scanner.py` | Strategy A. `python scanner.py GBPUSD` |
+| `jaybe.py` | Strategy B |
+| `costs.py` | Spread per market (estimates) |
+| `outcomes.py` | Scores a setup on later candles (shared by backtest and journal) |
+| `backtest.py` | Walk-forward backtest with baselines |
+| `journal.py` | Live paper tracking and the kill switch |
+| `notify.py` | Runs both strategies, tracks them, sends allowed alerts to Telegram |
+| `explain_zones.py` | Shows why each Strategy A zone was kept or rejected |
 | `agent.py` | Ask questions in plain English (needs `FORTYTWO_API_KEY`, runs locally) |
 | `guard.py` | Optional Vertical Prop limits check (3% daily, 6% static) |
 | `test_*.py` | Every bug found so far, as a test |
@@ -43,8 +68,8 @@ No secrets are needed.
 
 ## Saving results
 
-Both workflows save their results to the `data` branch (`latest.json`, `sent.json`, `jobs.json`,
-`seen.json`), not to `main`. Each save retries up to 5 times, so the two never overwrite each other
+The workflows save their results to the `data` branch (`latest.json`, `sent.json`, `journal.json`,
+`backtest.json`, `jobs.json`, `seen.json`), not to `main`. Each save retries up to 5 times, so the two never overwrite each other
 and Prop Scout never loses its record of sent alerts.
 
 Keeping data off `main` matters for Vercel: its free plan allows 100 deployments a day, and a
