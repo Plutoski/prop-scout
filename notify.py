@@ -121,7 +121,9 @@ def scan_once():
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "loop"
     if mode == "test":
-        send("✅ Prop Scout is connected. Your setups will arrive here.")
+        if not send("✅ Prop Scout is connected. Your setups will arrive here."):
+            raise SystemExit("Test message NOT sent: add the TELEGRAM_BOT_TOKEN and "
+                             "TELEGRAM_CHAT_ID secrets first.")
         print("Test message sent. Check Telegram.")
     elif mode == "once":
         scan_once()
