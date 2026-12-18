@@ -716,14 +716,14 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-18 15:00:50.103980+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending",
-   "twin_status": "pending",
-   "filled_at": null,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-18 16:45:00+00:00",
    "closed_at": null
   }
  ],
