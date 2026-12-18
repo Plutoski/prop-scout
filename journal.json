@@ -718,7 +718,13 @@
    "created": "2026-12-18 15:00:50.103980+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
