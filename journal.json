@@ -78,7 +78,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -94,7 +96,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -108,6 +112,56 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 04:17:54.206805+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 45648.39844,
+   "stop": 45781.90664,
+   "target": 43638.19922,
+   "rr": 12.11,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 04:30:33.262077+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 48193.39844,
+   "stop": 48315.6875,
+   "target": 43638.19922,
+   "rr": 29.71,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 04:30:33.262077+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 49499.85156,
+   "stop": 49884.91602,
+   "target": 43638.19922,
+   "rr": 14.05,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 04:30:33.262077+00:00",
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null
