@@ -9,12 +9,10 @@ Signals come straight from the strategy code (no AI in between), so every number
 is the code's number. It only messages YOUR chat ID, and never sends the same
 setup twice. It finds and reports: you decide and place every trade.
 
-Two strategies run side by side (your choice, 18 Dec):
-  A = your Varis rules (scanner.py)      B = Jaybe FX's 8 steps (jaybe.py)
-Both are paper-tracked on every scan (journal.py). Telegram alerts only come from
-the strategy the backtest says beats the dumb baselines after costs
-(backtest.json "alerts_from"). Before the first backtest exists, strict A alerts
-are sent as before.
+Strategies A (Varis) and B (Jaybe FX) are still paper-tracked on every scan for the
+site (journal.py), but since 18 Dec 2026 the ONLY route to Telegram is the Edge Search
+(edge_live.py): a version must pass the final test on untouched pre-2021 years. If none
+has, alerts stay off. Every alert carries the public notice (edge_live.NOTICE).
 """
 import json, os, ssl, sys, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -24,6 +22,7 @@ import pandas as pd
 
 import contest
 import costs
+import edge_live
 import jaybe
 import journal
 import scanner
@@ -152,28 +151,9 @@ def contest_field(ct):
     return "r_jaybe" if ct["chosen"].split("/")[1] == "E4" else "r_hold"
 
 
-def allowed_strategies(bt, j, ct=None):
-    """Which strategies may send Telegram alerts, and why (plain words).
-    A contest winner that passed all six checks replaces everything else, until the
-    day-one rule (journal.killed) stops it."""
-    if valid_contest(ct):
-        if not journal.killed(j, "c", contest_field(ct)):
-            return ["contest"], (f"contest winner {ct['chosen']} passed all six checks on "
-                                 f"2021-2024 data it was never tuned on")
-        return [], (f"contest winner {ct['chosen']} stopped by the day-one rule (live average "
-                    f"below 0 after {journal.KILL_AFTER} alerts)")
-    if bt is None:
-        allowed, why = ["A_strict"], "no backtest yet, so strict Strategy A alerts are sent as before"
-    else:
-        allowed = list(bt.get("alerts_from", []))
-        why = ("backtest: beat both baselines after costs" if allowed else
-               "backtest: no strategy beat the dumb baselines after costs, so alerts are "
-               "paused while both strategies keep being paper-tracked")
-    for name, strat in (("A_strict", "A"), ("B", "B")):
-        if name in allowed and journal.killed(j, strat):
-            allowed.remove(name)
-            why += f"; {name} stopped by the day-one rule (live average below 0 after {journal.KILL_AFTER} alerts)"
-    return allowed, why
+def allowed_strategies(e, j):
+    """Which Edge Search versions may send Telegram alerts, and why (plain words)."""
+    return edge_live.allowed(e, j)
 
 
 def backtest_brief(bt):
@@ -213,42 +193,6 @@ def refine_brief():
             "chosen_random": ch.get("random_holdout_avg_r"),
             "today_dev": (r.get("today_rules") or {}).get("dev"),
             "trend_holdout": r.get("trend_holdout"), "verdict": r.get("verdict")}
-
-
-def contest_live(frames_by_sym, ct, now, first_seen):
-    """Live setups for the contest winner, built exactly like the backtest: closed
-    candles only, its strategy's signals, its exit, and its session rule applied to
-    the FIRST time each zone signalled (first_seen is updated in place).
-    Returns [(symbol, setup)]."""
-    strat, exit_, session = ct["chosen"].split("/")
-    out = []
-    for sym, (d1, h1, m15) in frames_by_sym.items():
-        try:
-            m15c, h1c = m15.iloc[:-1], h1.iloc[:-1]        # drop the candle still forming
-            if len(m15c) < 100 or len(h1c) < 100:
-                continue
-            if strat == "A":
-                raw = [x for x in scanner.analyze(sym, d1, h1c, m15c)["setups"] if contest.is_strict_a(x)]
-            elif strat == "B":
-                raw = jaybe.analyze(sym, h1c, m15c)["setups"]
-            else:
-                raw = seiden.analyze(sym, d1, h1c, m15c)["setups"]
-            if not raw:
-                continue
-            ctx = contest.exit_context(h1c, float(m15c["Close"].iloc[-1]))
-            for x in raw:
-                key = f"{strat}|{sym}|{x['direction']}|{x['zone_formed']}"
-                first = first_seen.setdefault(key, now.isoformat())
-                if not contest.in_session(first, session):
-                    continue
-                e = contest.apply_exit(dict(x, symbol=sym), exit_, ctx)
-                if e:
-                    e["version"] = ct["chosen"]
-                    e["rr"] = round(costs.rr_after_costs(sym, e["entry"], e["stop"], e["target"]), 2)
-                    out.append((sym, e))
-        except Exception as err:                # one market must not stop the scan
-            print(f"contest_live {sym}: skipped ({err})")
-    return out
 
 
 def contest_brief(ct):
@@ -298,43 +242,39 @@ def scan_once():
 
     bt = load_backtest()
     ct = load_contest()
-    allowed, why = allowed_strategies(bt, j, ct)
-    first_seen = j.setdefault("contest_first_seen", {})
-    cutoff = (now - pd.Timedelta(days=3)).isoformat()
-    for k in [k for k, v in first_seen.items() if v < cutoff]:
-        del first_seen[k]
+    e = edge_live.load_edge()
+    allowed, why = allowed_strategies(e, j)
     sent = load_sent()
-    picks = []
-    contest_signals = []
-    if "A_strict" in allowed:
-        picks += [(k, t, r_s) for k, t, r_s in new_signals(results, sent, with_setup=True)]
-    if "contest" in allowed:
-        price_of = {r["symbol"]: r for r in results if "error" not in r}
-        for sym, s in contest_live(frames_by_sym, ct, now, first_seen):
-            s = dict(s, strategy_label=s["strategy"])
-            journal.add(j, sym, dict(s, strategy="c"), now, True, alerted=False)
-            contest_signals.append(dict(s, symbol=sym))
-            k = f"contest|{s['version']}|{sym}|{s['direction']}|{s['entry']}"
-            if k not in sent and sym in price_of:
-                picks.append((k, format_signal(price_of[sym], s), (sym, s)))
-    if "B" in allowed:
-        for rb in b_results:
-            for s in rb.get("setups", []):
-                k = setup_key(rb["symbol"], s)
+    picks, edge_signals = [], []
+    open_trades = any(x.get("r") is None for x in j.get("edge_trades", []))
+    if allowed or open_trades:
+        edge_bars = {}
+        for sym in scanner.MARKETS:
+            if sym == "XAGUSD":
+                continue
+            try:
+                edge_bars[sym] = edge_live.live_bars(sym, scanner.fetch)
+            except Exception as err:
+                print(f"edge bars {sym}: skipped ({err})")
+        edge_live.track(j, edge_bars, now)
+        if allowed:
+            edge_signals = edge_live.live_signals(edge_bars, e, allowed, now)
+            for s in edge_signals:
+                k = f"edge|{s['version']}|{s['symbol']}|{s['direction']}|{s['signal_time']}"
                 if k not in sent:
-                    picks.append((k, format_signal(rb, s), (rb["symbol"], s)))
+                    picks.append((k, edge_live.format_signal(s), (s["symbol"], s)))
 
-    if j.get("gate") != allowed and (j.get("gate") is not None or bt is not None):
-        names = ", ".join("Contest winner " + ct["chosen"] if a == "contest" else STRATEGY_NAMES[a[0]]
-                          for a in allowed) or "none"
-        send(f"ℹ️ Prop Scout alert settings changed.\nAlerts now come from: {names}.\nWhy: {why}.")
+    if j.get("gate") != allowed and j.get("gate") is not None:
+        names = ", ".join(allowed) or "none"
+        send(f"ℹ️ Prop Scout alert settings changed.\nAlerts now come from: {names}.\nWhy: {why}.\n"
+             + edge_live.NOTICE)
     j["gate"], j["gate_why"] = allowed, why
 
     delivered = 0
     for key, text, (sym, s) in picks:
         if send(text):                    # only remember setups that really arrived
             sent[key] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            journal.mark_alerted(j, sym, dict(s, strategy="c") if s.get("version") else s)
+            edge_live.record(j, s)
             delivered += 1
     journal.save(j)
     with open(SENT_FILE, "w") as f:
@@ -348,7 +288,9 @@ def scan_once():
                    "backtest": backtest_brief(bt),
                    "refine": refine_brief(),
                    "contest": contest_brief(ct),
-                   "contest_signals": contest_signals}, f, indent=1, default=str)
+                   "edge": edge_live.brief(e),
+                   "edge_signals": edge_signals,
+                   "notice": edge_live.NOTICE}, f, indent=1, default=str)
     stamp = datetime.now().strftime("%H:%M")
     errors = [r["error"] for r in results if "error" in r]
     print(f"[{stamp}] scanned {len(results)} markets, sent {delivered} new signal(s), "

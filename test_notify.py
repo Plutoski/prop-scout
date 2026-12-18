@@ -40,21 +40,12 @@ def test_strict_mode_needs_seven_and_a_sweep():
     assert notify.strict_enough(good)
 
 
-def test_alerts_follow_the_backtest():
-    import journal
-    j = {"entries": []}
-    assert notify.allowed_strategies(None, j)[0] == ["A_strict"]        # before any backtest
-    assert notify.allowed_strategies({"alerts_from": []}, j)[0] == []   # nobody beat baselines
-    assert notify.allowed_strategies({"alerts_from": ["B"]}, j)[0] == ["B"]
-
-
 def test_day_one_kill_switch():
     import journal
     losers = [{"strategy": "B", "symbol": "EURUSD", "direction": "BUY", "entry": i,
                "stop": 0, "alerted": True, "r_hold": -1.1} for i in range(journal.KILL_AFTER)]
     j = {"entries": losers}
     assert journal.killed(j, "B")
-    assert notify.allowed_strategies({"alerts_from": ["B"]}, j)[0] == []
     j["entries"] = losers[:-1]
     assert not journal.killed(j, "B"), "needs the full sample before judging"
 
@@ -88,50 +79,6 @@ def test_journal_scores_a_finished_trade():
     journal.update(j, {"EURUSD": m15})
     e = j["entries"][0]
     assert e["status"] == "win" and e["r_hold"] > 1.8, e
-
-
-def test_malformed_or_killed_contest_sends_nothing():
-    import journal
-    j = {"entries": []}
-    for bad in ("x", [], {"passes": True, "chosen": "C/E3"}, {"passes": "yes", "chosen": "C/E3/all"},
-                {"passes": True, "chosen": "Z/E9/all"}):
-        assert notify.allowed_strategies({"alerts_from": []}, j, bad)[0] == []
-    losers = [{"strategy": "c", "symbol": "EURUSD", "direction": "BUY", "entry": i, "stop": 0,
-               "alerted": True, "r_hold": -1.1, "r_jaybe": -1.1} for i in range(journal.KILL_AFTER)]
-    assert notify.allowed_strategies({"alerts_from": []}, {"entries": losers},
-                                     {"passes": True, "chosen": "C/E3/all"})[0] == []
-
-
-def test_no_contest_keeps_alerts_paused():
-    j = {"entries": []}
-    assert notify.allowed_strategies({"alerts_from": []}, j, None)[0] == []
-    assert notify.allowed_strategies({"alerts_from": []}, j, {"passes": False, "chosen": "C/E3/all"})[0] == []
-
-
-def test_passed_contest_alerts_chosen_version():
-    import pandas as pd, seiden
-    j = {"entries": []}
-    ct = {"passes": True, "chosen": "C/E3/ldn_ny"}
-    assert notify.allowed_strategies({"alerts_from": []}, j, ct)[0] == ["contest"]
-    idx = pd.date_range("2026-12-01", periods=200, freq="1h", tz="UTC")
-    h1 = pd.DataFrame({"Open": 1.1, "High": 1.1005, "Low": 1.0995, "Close": 1.1}, index=idx)
-    frames = {"EURUSD": (h1, h1, h1)}
-    fake = {"strategy": "C", "direction": "BUY", "entry": 1.1000, "stop": 1.0989, "target": 1.1040,
-            "zone_far": 1.0990, "score": 9, "zone_formed": "x"}
-    real = seiden.analyze
-    seiden.analyze = lambda *a, **k: {"setups": [fake]}
-    try:
-        seen = {}
-        assert notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 03:00", tz="UTC"), seen) == []
-        # first seen out of session: still not sent later (matches the backtest)
-        assert notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 10:00", tz="UTC"), seen) == []
-        got = notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 10:00", tz="UTC"), {})
-    finally:
-        seiden.analyze = real
-    assert len(got) == 1 and got[0][1]["version"] == "C/E3/ldn_ny"
-    s = got[0][1]
-    assert s["stop"] < 1.0990 and abs((s["target"] - s["entry"]) - (s["entry"] - s["stop"])) < 1e-9
-    assert "Seiden" in notify.format_signal({"symbol": "EURUSD", "price": 1.1, "as_of": "x"}, s)
 
 
 if __name__ == "__main__":

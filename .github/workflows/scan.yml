@@ -20,7 +20,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10        # step limit for the whole run
+    timeout-minutes: 15        # step limit for the whole run
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +39,10 @@ jobs:
           python test_outcomes.py
           python test_jaybe.py
           python test_seiden.py
+          python test_edge_engine.py
+          python test_edge_families.py
+          python test_edge_winchance.py
+          python test_edge_live.py
 
       - name: Get saved data (data branch)
         run: |
@@ -49,6 +53,7 @@ jobs:
           cp /tmp/data/backtest.json backtest.json 2>/dev/null || true
           cp /tmp/data/refine.json refine.json 2>/dev/null || true
           cp /tmp/data/contest.json contest.json 2>/dev/null || true
+          cp /tmp/data/edge.json edge.json 2>/dev/null || true
 
       - name: Telegram test message (only when ticked)
         if: ${{ inputs.test_telegram }}
@@ -57,7 +62,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python notify.py test
 
-      - name: Scan and send strict signals to Telegram
+      - name: Scan, and send Edge Search signals to Telegram (only versions that passed)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
