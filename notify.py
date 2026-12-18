@@ -22,10 +22,12 @@ from datetime import datetime, timezone
 import certifi
 import pandas as pd
 
+import contest
 import costs
 import jaybe
 import journal
 import scanner
+import seiden
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -34,6 +36,7 @@ SENT_FILE = os.path.join(HERE, "sent.json")      # setups already sent
 LATEST_FILE = os.path.join(HERE, "latest.json")  # last full scan (for the website)
 BACKTEST_FILE = os.path.join(HERE, "backtest.json")
 REFINE_FILE = os.path.join(HERE, "refine.json")
+CONTEST_FILE = os.path.join(HERE, "contest.json")
 
 MIN_SCORE = 7          # STRICT: only setups scoring 7/8 or more
 REQUIRE_SWEEP = True   # STRICT: the 1H liquidity sweep must have happened
@@ -62,15 +65,17 @@ def setup_key(sym, s):
     return base if s.get("strategy", "A") == "A" else f"{s['strategy']}|{base}"
 
 
-STRATEGY_NAMES = {"A": "Strategy A · Varis rules", "B": "Strategy B · Jaybe FX 8 steps"}
+STRATEGY_NAMES = {"A": "Strategy A · Varis rules", "B": "Strategy B · Jaybe FX 8 steps",
+                  "C": "Strategy C · Seiden Odds Enhancers", "c": "Contest winner"}
 
 
 def format_signal(r, s):
     strat = s.get("strategy", "A")
-    grade = f"score {s['score']}/8" if strat == "A" else "A+ (all 8 steps)"
+    grade = (f"score {s['score']}/8" if strat == "A" else "A+ (all 8 steps)" if strat == "B"
+             else f"Seiden score {s['score']:g}/10")
     lines = [
         f"{'🔴 SELL' if s['direction'] == 'SELL' else '🟢 BUY'} {r['symbol']}  ·  {grade}",
-        STRATEGY_NAMES[strat],
+        STRATEGY_NAMES[strat] + (f"  ·  contest winner {s['version']}" if s.get("version") else ""),
         f"Entry  {s['entry']}  (limit order)",
         f"Stop   {s['stop']}",
         f"Target {s['target']}   (RR {s['rr']} after est. costs)",
@@ -78,7 +83,7 @@ def format_signal(r, s):
     if s.get("break_even_win_rate") is not None:
         lines.append(f"Break-even win rate {s['break_even_win_rate']:.0%}")
     lines += [
-        f"Why: {s['why']}",
+        f"Why: {s.get('why', '')}",
         f"Price now {r['price']} · data {r['as_of']}",
     ]
     if r.get("note"):
@@ -126,8 +131,20 @@ def load_backtest():
         return None
 
 
-def allowed_strategies(bt, j):
-    """Which strategies may send Telegram alerts, and why (plain words)."""
+def load_contest():
+    try:
+        with open(CONTEST_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return None
+
+
+def allowed_strategies(bt, j, ct=None):
+    """Which strategies may send Telegram alerts, and why (plain words).
+    A contest winner that passed all six checks replaces everything else."""
+    if ct and ct.get("passes") and ct.get("chosen"):
+        return ["contest"], (f"contest winner {ct['chosen']} passed all six checks on "
+                             f"2021-2024 data it was never tuned on")
     if bt is None:
         allowed, why = ["A_strict"], "no backtest yet, so strict Strategy A alerts are sent as before"
     else:
@@ -181,9 +198,44 @@ def refine_brief():
             "trend_holdout": r.get("trend_holdout"), "verdict": r.get("verdict")}
 
 
+def contest_live(frames_by_sym, ct, now):
+    """Live setups for the contest winner: its strategy's signals with its exit and
+    session rules. Returns [(symbol, setup)]."""
+    strat, exit_, session = ct["chosen"].split("/")
+    if not contest.in_session(now, session):
+        return []
+    out = []
+    for sym, (d1, h1, m15) in frames_by_sym.items():
+        if strat == "A":
+            raw = [x for x in scanner.analyze(sym, d1, h1, m15)["setups"] if contest.is_strict_a(x)]
+        elif strat == "B":
+            raw = jaybe.analyze(sym, h1, m15)["setups"]
+        else:
+            raw = seiden.analyze(sym, d1, h1, m15)["setups"]
+        if not raw:
+            continue
+        ctx = contest.exit_context(h1, float(m15["Close"].iloc[-1]))
+        for x in raw:
+            e = contest.apply_exit(dict(x, symbol=sym), exit_, ctx)
+            if e:
+                e["version"] = ct["chosen"]
+                e["rr"] = round(costs.rr_after_costs(sym, e["entry"], e["stop"], e["target"]), 2)
+                out.append((sym, e))
+    return out
+
+
+def contest_brief(ct):
+    if not ct:
+        return None
+    return {k: ct.get(k) for k in ("generated", "markets", "periods", "costs_are_estimates",
+                                   "win_goal", "min_trades", "chosen", "win_rate_goal_met",
+                                   "checks", "passes", "test_detail", "why")} | {
+        "versions": {n: v.get("pick") for n, v in (ct.get("versions") or {}).items()}}
+
+
 def scan_once():
     now = pd.Timestamp.now(tz="UTC")
-    results, b_results, m15_by_sym = [], [], {}
+    results, b_results, m15_by_sym, frames_by_sym = [], [], {}, {}
     for sym in scanner.MARKETS:
         try:
             d1, h1, m15 = scanner.fetch_frames(sym)
@@ -196,6 +248,7 @@ def scan_once():
                                f"({m15.index[-1]}), so no setups are shown.")}
                 rb = {"symbol": sym, "strategy": "B", "setups": [], "error": r["error"]}
             else:
+                frames_by_sym[sym] = (d1, h1, m15)
                 r = scanner.analyze(sym, d1, h1, m15)
                 rb = jaybe.analyze(sym, h1, m15)
                 rb["price"], rb["as_of"], rb["note"] = r["price"], r["as_of"], r["note"]
@@ -217,11 +270,20 @@ def scan_once():
     journal.update(j, m15_by_sym)
 
     bt = load_backtest()
-    allowed, why = allowed_strategies(bt, j)
+    ct = load_contest()
+    allowed, why = allowed_strategies(bt, j, ct)
     sent = load_sent()
     picks = []
+    contest_signals = []
     if "A_strict" in allowed:
         picks += [(k, t, r_s) for k, t, r_s in new_signals(results, sent, with_setup=True)]
+    if "contest" in allowed:
+        price_of = {r["symbol"]: r for r in results if "error" not in r}
+        for sym, s in contest_live(frames_by_sym, ct, now):
+            contest_signals.append(dict(s, symbol=sym, created=str(s.get("created", now))))
+            k = f"contest|{s['version']}|{sym}|{s['direction']}|{s['entry']}"
+            if k not in sent and sym in price_of:
+                picks.append((k, format_signal(price_of[sym], s), (sym, s)))
     if "B" in allowed:
         for rb in b_results:
             for s in rb.get("setups", []):
@@ -230,7 +292,8 @@ def scan_once():
                     picks.append((k, format_signal(rb, s), (rb["symbol"], s)))
 
     if j.get("gate") != allowed and (j.get("gate") is not None or bt is not None):
-        names = ", ".join(STRATEGY_NAMES[a[0]] for a in allowed) or "none"
+        names = ", ".join("Contest winner " + ct["chosen"] if a == "contest" else STRATEGY_NAMES[a[0]]
+                          for a in allowed) or "none"
         send(f"ℹ️ Prop Scout alert settings changed.\nAlerts now come from: {names}.\nWhy: {why}.")
     j["gate"], j["gate_why"] = allowed, why
 
@@ -250,7 +313,9 @@ def scan_once():
                    "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
                    "track_record": journal.summary(j),
                    "backtest": backtest_brief(bt),
-                   "refine": refine_brief()}, f, indent=1, default=str)
+                   "refine": refine_brief(),
+                   "contest": contest_brief(ct),
+                   "contest_signals": contest_signals}, f, indent=1, default=str)
     stamp = datetime.now().strftime("%H:%M")
     errors = [r["error"] for r in results if "error" in r]
     print(f"[{stamp}] scanned {len(results)} markets, sent {delivered} new signal(s), "

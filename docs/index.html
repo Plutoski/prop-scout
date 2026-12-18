@@ -371,10 +371,11 @@ const px = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? "–"
   (Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v));
 const icon = (id, size = 14) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const isStrict = s => s.strategy === "B" || (s.score >= 7 && ((s.score_parts || {}).sweep || 0) >= 2);
-const STRAT = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX"};
-const stag = s => `<span class="stag ${s.strategy === "B" ? "B" : ""}">${esc(STRAT[s.strategy || "A"])}</span>`;
+const STRAT = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX", C: "Strategy C · Seiden"};
+const stag = s => `<span class="stag ${s.strategy === "A" || !s.strategy ? "" : "B"}">${esc(s.version ? "Contest winner " + s.version : STRAT[s.strategy || "A"])}</span>`;
 let ALLOWED = ["A_strict"];
-const isAlerted = s => s.strategy === "B" ? ALLOWED.includes("B") : ALLOWED.includes("A_strict");
+const isAlerted = s => s.version ? ALLOWED.includes("contest")
+  : s.strategy === "B" ? ALLOWED.includes("B") : ALLOWED.includes("A_strict");
 const R = v => v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
 const PCT = v => v === null || v === undefined ? "–" : `${Math.round(v * 100)}%`;
 const localTime = s => { const d = new Date(String(s || "").replace(" ", "T"));
@@ -388,6 +389,8 @@ function sideTag(dir, mini){
 }
 function meter(score){ return `<div class="meter" aria-hidden="true">${Array.from({length:8},(_,i)=>`<i class="${i<score?"on":""}"></i>`).join("")}</div>`; }
 function checks(s){
+  if (s.version) return [`Contest winner`, `Exit ${s.version.split("/")[1]}`, s.version.endsWith("ldn_ny") ? "London/NY hours" : "All hours"]
+    .map(l => `<span class="chk ok">${icon("check",12)}<span>${esc(l)}</span></span>`).join("");
   if (s.strategy === "B") return ["1H trend + BOS", "A+ zone", "Zone tapped", "15m shift", "FVG + sweep"]
     .map(l => `<span class="chk ok">${icon("check",12)}<span>${l}</span><span class="sr">passed</span></span>`).join("");
   const p = s.score_parts || {};
@@ -401,13 +404,13 @@ function rrBar(rr){
 }
 
 function signalCard(r, s, i){
-  const B = s.strategy === "B";
-  const grade = B ? "A+ (all 8 steps)" : `Score ${s.score}/8`;
+  const B = s.strategy === "B", C = s.strategy === "C";
+  const grade = B ? "A+ (all 8 steps)" : C ? `Seiden ${(+s.score).toFixed(1)}/10` : `Score ${s.score}/8`;
   const text = `${s.direction} ${r.symbol} (${STRAT[s.strategy || "A"]})\nEntry ${px(s.entry)}\nStop ${px(s.stop)}\nTarget ${px(s.target)} (RR ${s.rr} after costs)\n${grade}`;
   return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, ${esc(grade)}">
     <div class="sig-top">${sideTag(s.direction)}
       <div class="who"><div class="sym">${esc(r.symbol)}</div><div class="cls">${stag(s)}</div></div>
-      <div class="score">${B ? `<div class="big">A+</div>` : `<div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}`}</div></div>
+      <div class="score">${B ? `<div class="big">A+</div>` : C ? `<div class="big num">${esc((+s.score).toFixed(1))}<span>/10</span></div>` : `<div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}`}</div></div>
     <div class="levels">
       <div class="lvl"><div class="k">Entry</div><div class="v num">${px(s.entry)}</div></div>
       <div class="lvl stop"><div class="k">Stop</div><div class="v num">${px(s.stop)}</div></div>
@@ -522,6 +525,31 @@ function quarterBars(bq){
   const lbls = qs.map(([q]) => `<span>${esc(q.replace("-", " "))}</span>`).join("");
   return `<div class="sub">Total result by quarter (does the edge last?)</div><div class="qbars" role="img" aria-label="Total result per quarter: ${esc(qs.map(([q, s]) => q + " " + R(s.total_r)).join(", "))}">${bars}</div><div class="qlbl">${lbls}</div>`;
 }
+const EXIT_NAME = {E1: "own target", E2: "nearest 1H liquidity", E3: "1R, wider stop", E4: "half off at 1R"};
+const STRAT_NAME = {A: "Varis", B: "Jaybe FX", C: "Seiden"};
+function contestCard(){
+  const c = DATA.contest;
+  if (!c) return "";
+  const vname = n => { const [s, e, t] = n.split("/"); return `${STRAT_NAME[s]} · ${EXIT_NAME[e]} · ${t === "ldn_ny" ? "London/NY" : "all hours"}`; };
+  const rows = Object.entries(c.versions || {}).sort((a, b) => ((b[1] || {}).avg_r ?? -9) - ((a[1] || {}).avg_r ?? -9))
+    .map(([n, p]) => { p = p || {}; return `<tr${n === c.chosen ? ' style="background:rgba(56,189,248,.08)"' : ""}><td>${esc(vname(n))}${n === c.chosen ? " ★" : ""}</td>
+      <td class="num">${p.trades || 0}</td><td class="num">${PCT(p.win_rate)}</td><td class="num ${sign(p.avg_r)}">${R(p.avg_r)}</td></tr>`; }).join("");
+  const td = c.test_detail || {}, ts = td.summary || {}, ck = c.checks || {};
+  const CHECK = {trades: `100+ trades`, win_rate: `Win rate ≥ ${Math.round((c.win_goal || .55) * 100)}%`, both_halves: "Profitable in 2021–22 and 2023–24",
+    beats_random: "Beats random entries by 0.05R+", without_top5: "Profitable without its best 5% of trades", costs_x1_5: "Profitable with costs 1.5× higher"};
+  const checkList = Object.keys(CHECK).map(k => `<span class="chk ${ck[k] ? "ok" : ""}">${icon(ck[k] ? "check" : "info", 12)}<span>${CHECK[k]}</span><span class="sr">${ck[k] ? "passed" : "failed"}</span></span>`).join("");
+  const per = c.periods || {};
+  return `<article class="trc" style="grid-column:1/-1"><h3>Contest: Varis vs Jaybe FX vs Seiden
+      <span class="verdict ${c.passes ? "yes" : "no"}">${c.passes ? "Winner passed: alerts on" : c.chosen ? "Winner did not pass" : "No winner"}</span></h3>
+    <p>24 versions, all set before any result was seen. Picked on ${esc((per.pick || [])[0] || "")} to ${esc((per.pick || [])[1] || "")}; judged on ${esc((per.test || [])[0] || "")} to ${esc((per.test || [])[1] || "")}, data the rules were never tuned on.${c.win_rate_goal_met === false && c.chosen ? " No version reached the 55% win rate in the picking period, so the best average was picked." : ""}</p>
+    ${c.chosen ? `<div class="sub">Winner on the picking period</div><p style="margin-top:0;color:var(--fg-2)">${esc(vname(c.chosen))}</p>
+    <div class="sub">On the untouched years (2021–2024)</div>
+    <div class="stats">${statBox("Trades", ts.trades ?? 0)}${statBox("Win rate", PCT(ts.win_rate))}${statBox("Avg per trade", R(ts.avg_r), sign(ts.avg_r))}
+      ${statBox("2021–22", R(td.avg_2021_22), sign(td.avg_2021_22))}${statBox("2023–24", R(td.avg_2023_24), sign(td.avg_2023_24))}${statBox("Random entries", R(td.random_avg), sign(td.random_avg))}</div>
+    <div class="checks" style="margin-top:var(--s3)">${checkList}</div>` : `<p>${esc(c.why || "")}</p>`}
+    <div class="sub">All 24 versions on the picking period</div>
+    <table class="mt"><thead><tr><th>Version</th><th>Trades</th><th>Win rate</th><th>Avg</th></tr></thead><tbody>${rows}</tbody></table></article>`;
+}
 function refineCard(){
   const f = DATA.refine;
   if (!f) return "";
@@ -543,7 +571,7 @@ function trackRecord(){
   $("#trDesc").textContent = bt
     ? `Backtest ${dayMonthYear(bt.data_from)} to ${dayMonthYear(bt.data_to)}${bt.source === "long" ? " (free history: FXCM forex, Binance crypto, PAX Gold for gold)" : ""}${bt.markets ? ", markets: " + bt.markets.join(", ") : ""}. Then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
-  $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
+  $("#tr").innerHTML = contestCard() + trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
 }
 
 function syncURL(){
@@ -566,6 +594,7 @@ function render(){
   const strict = [], all = [];
   res.forEach(r => { if (!r.error) r.setups.forEach(s => { all.push(s); if (isStrict(s)) strict.push({r, s}); }); });
   (DATA.jaybe || []).forEach(b => { if (!b.error) (b.setups || []).forEach(s => { all.push(s); strict.push({r: b, s}); }); });
+  (DATA.contest_signals || []).forEach(s => { const r = res.find(x => x.symbol === s.symbol); if (r && !r.error) strict.push({r, s}); });
   strict.sort((a, b) => isAlerted(b.s) - isAlerted(a.s) || b.s.score - a.s.score || b.s.rr - a.s.rr);
   const sentCount = strict.filter(x => isAlerted(x.s)).length;
   $("#strictDesc").textContent = ALLOWED.length

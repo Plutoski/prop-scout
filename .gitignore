@@ -8,3 +8,5 @@ docs/latest.json
 docs/jobs/jobs.json
 journal.json
 backtest.json
+contest.json
+refine.json

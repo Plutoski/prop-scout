@@ -38,6 +38,7 @@ jobs:
           python test_notify.py
           python test_outcomes.py
           python test_jaybe.py
+          python test_seiden.py
 
       - name: Get saved data (data branch)
         run: |
@@ -47,6 +48,7 @@ jobs:
           cp /tmp/data/journal.json journal.json 2>/dev/null || true
           cp /tmp/data/backtest.json backtest.json 2>/dev/null || true
           cp /tmp/data/refine.json refine.json 2>/dev/null || true
+          cp /tmp/data/contest.json contest.json 2>/dev/null || true
 
       - name: Telegram test message (only when ticked)
         if: ${{ inputs.test_telegram }}
