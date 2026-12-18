@@ -213,6 +213,38 @@
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XAUUSD",
+   "direction": "SELL",
+   "entry": 3684.69995,
+   "stop": 3694.71006,
+   "target": 3662.8999,
+   "rr": 2.07,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 09:30:48.224387+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XAGUSD",
+   "direction": "SELL",
+   "entry": 42.84,
+   "stop": 42.95,
+   "target": 42.505,
+   "rr": 2.07,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 09:30:48.224387+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
