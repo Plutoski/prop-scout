@@ -4,8 +4,10 @@ history.py - long price history (about 2 years) for the backtest.
 Yahoo only gives 60 days of 15-minute candles. That is about 15 trades per strategy,
 far too few to judge anything. These free sources go back years:
 
-  * Dukascopy (Swiss bank) 1-minute candles: EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD.
-    Spot prices (live Prop Scout uses Yahoo futures for gold/silver, slightly higher).
+  * FXCM public candle files, 1-minute BID candles: EURUSD, GBPUSD, AUDUSD (fast).
+  * Dukascopy (Swiss bank) 1-minute BID candles: XAUUSD, XAGUSD. Spot prices (live
+    Prop Scout uses Yahoo futures for gold/silver, slightly higher). Dukascopy is slow
+    and refuses fast requests from GitHub, so it is asked politely, two at a time.
   * Binance public data, 15-minute candles: BTCUSDT, ETHUSDT.
 
 Everything is turned into the same 15m / 1H / 1D candles the strategies use.
@@ -28,8 +30,8 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
-DUKAS = {"EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "AUDUSD": "AUDUSD",
-         "XAUUSD": "XAUUSD", "XAGUSD": "XAGUSD"}
+FXCM = {"EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "AUDUSD": "AUDUSD"}
+DUKAS = {"XAUUSD": "XAUUSD", "XAGUSD": "XAGUSD"}
 BINANCE = {"BTCUSD": "BTCUSDT", "ETHUSD": "ETHUSDT"}
 UA = {"User-Agent": "Mozilla/5.0 (prop-scout backtest)"}
 YEARS = 2
@@ -74,15 +76,59 @@ def _dukas_day(sym, day):
     return df[df["Volume"] > 0]                            # weekend / closed-market filler
 
 
-def dukascopy_1m(sym, start, end, workers=4):
+def dukascopy_1m(sym, start, end, workers=2):
     days = pd.date_range(start.tz_convert(None).normalize(), end.tz_convert(None).normalize(), freq="1D")
     days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
+    done = {"n": 0}
+
+    def one(d):
+        p = _dukas_day(DUKAS[sym], d.to_pydatetime())
+        done["n"] += 1
+        if done["n"] % 50 == 0:
+            print(f"  {sym}: {done['n']}/{len(days)} days downloaded, {len(FAILED)} failed", flush=True)
+        return p
     with ThreadPoolExecutor(workers) as ex:
-        parts = [p for p in ex.map(lambda d: _dukas_day(DUKAS[sym], d.to_pydatetime()), days)
-                 if p is not None and len(p)]
+        parts = [p for p in ex.map(one, days) if p is not None and len(p)]
     if not parts:
         return pd.DataFrame()
     return pd.concat(parts).sort_index()
+
+
+# ---------------------------------------------------------------- FXCM
+def _fxcm_week(url):
+    raw = _get(url)
+    if not raw:
+        return None
+    df = pd.read_csv(io.BytesIO(raw), compression="gzip")
+    df.columns = [c.strip() for c in df.columns]
+    t = df["DateTime"].astype(str)
+    try:
+        idx = pd.to_datetime(t, format="%m/%d/%Y %H:%M:%S.%f", utc=True)
+    except ValueError:
+        idx = pd.to_datetime(t, utc=True, format="mixed")
+    return pd.DataFrame({"Open": df["BidOpen"].values, "High": df["BidHigh"].values,
+                         "Low": df["BidLow"].values, "Close": df["BidClose"].values},
+                        index=idx.values).tz_localize("UTC")
+
+
+def fxcm_1m(sym, start, end, workers=8):
+    import datetime as dt
+    urls = []
+    for year in range(start.year, end.year + 1):
+        for week in range(1, 54):
+            try:
+                monday = pd.Timestamp(dt.date.fromisocalendar(year, week, 1), tz="UTC")
+            except ValueError:
+                continue
+            if start - pd.Timedelta(days=8) <= monday <= end + pd.Timedelta(days=1):
+                urls.append(f"https://candledata.fxcorporate.com/m1/{FXCM[sym]}/{year}/{week}.csv.gz")
+    with ThreadPoolExecutor(workers) as ex:
+        parts = [p for p in ex.map(_fxcm_week, urls) if p is not None and len(p)]
+    if not parts:
+        return pd.DataFrame()
+    df = pd.concat(parts).sort_index()
+    df = df[~df.index.duplicated()]
+    return df[(df.index >= start) & (df.index <= end)]
 
 
 # ---------------------------------------------------------------- Binance
@@ -158,7 +204,9 @@ def frames(sym, years=YEARS, end=None):
     """(d1, h1, m15) for about `years` years, all in UTC, oldest first."""
     end = end or pd.Timestamp.now(tz="UTC")
     start = end - pd.Timedelta(days=int(365 * years) + 15)
-    if sym in DUKAS:
+    if sym in FXCM:
+        m15 = resample(fxcm_1m(sym, start, end), "15min")
+    elif sym in DUKAS:
         m1 = dukascopy_1m(sym, start, end)
         ref = yahoo_reference(sym)
         m1, scale = fix_scale(m1, ref)
@@ -226,7 +274,7 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["probe"]:
         probe()
     if sys.argv[1:2] == ["check"]:
-        for sym in list(DUKAS) + list(BINANCE):
+        for sym in list(FXCM) + list(BINANCE) + list(DUKAS):
             t0 = time.time()
             d1, h1, m15 = frames(sym, years=0.05)
             if m15.empty:
