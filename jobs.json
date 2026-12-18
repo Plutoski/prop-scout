@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-18T12:58:54+00:00",
+ "scanned_at": "2026-12-18T22:09:00+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -25,6 +25,33 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Entry-Level Remote Job - Generative AI Content Reviewer",
+   "company": "Rise Data Labs",
+   "url": "https://himalayas.app/companies/rise-data-labs/jobs/entry-level-remote-job-generative-ai-content-reviewer?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-18T19:31:53+00:00",
+   "tags": [
+    "Entry-level",
+    "AI-Training-Data-Reviewer",
+    "Image-Evaluation",
+    "Data-Annotator",
+    "Content-Reviewer",
+    "AI-Quality-Assurance-Specialist"
+   ],
+   "group": "AI training",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'ai content' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-18T22:09:00+00:00"
+  },
+  {
    "title": "Freelance Writer",
    "company": "IAPWE",
    "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
@@ -37,14 +64,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 13,
+   "age_days": 14,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 13 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 14 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -60,14 +87,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 15,
+   "age_days": 16,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 15 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 16 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -82,14 +109,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 16,
+   "age_days": 17,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 16 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 17 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -104,14 +131,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 10,
+   "age_days": 11,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'editor' in the title; remote worldwide; no entry-level signs; posted 10 days ago",
+   "why": "'editor' in the title; remote worldwide; no entry-level signs; posted 11 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
