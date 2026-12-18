@@ -554,7 +554,9 @@
    "created": "2026-12-18 14:45:40.102304+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -568,6 +570,24 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 14:45:40.102304+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry": 1.27871,
+   "stop": 1.27934,
+   "target": 1.27288,
+   "rr": 7.42,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-18 15:00:50.103980+00:00",
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null
