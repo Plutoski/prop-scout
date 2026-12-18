@@ -1,0 +1,192 @@
+{
+ "scanned_at": "2026-12-18T01:27:44+00:00",
+ "sources": [
+  {
+   "source": "Remotive",
+   "fetched": 96,
+   "error": null
+  },
+  {
+   "source": "RemoteOK",
+   "fetched": 100,
+   "error": null
+  },
+  {
+   "source": "We Work Remotely",
+   "fetched": 100,
+   "error": null
+  },
+  {
+   "source": "Himalayas",
+   "fetched": 200,
+   "error": null
+  }
+ ],
+ "strong_score": 6,
+ "jobs": [
+  {
+   "title": "Freelance Writer",
+   "company": "IAPWE",
+   "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
+   "source": "Remotive",
+   "location": "Worldwide",
+   "posted": "2026-12-04T16:53:08+00:00",
+   "tags": [
+    "Writing",
+    "freelance"
+   ],
+   "group": "Generalist",
+   "score": 6,
+   "age_days": 13,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 0
+   },
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 13 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "Freelance Copywriter",
+   "company": "Coalition Technologies",
+   "url": "https://remotive.com/remote-jobs/writing/freelance-copywriter-1749306",
+   "source": "Remotive",
+   "location": "Worldwide",
+   "posted": "2026-12-02T20:02:27+00:00",
+   "tags": [
+    "Writing",
+    "freelance"
+   ],
+   "group": "Generalist",
+   "score": 6,
+   "age_days": 15,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 0
+   },
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 15 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "Community Specialist (Support & Social Media) - Remote",
+   "company": "Meowtel",
+   "url": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-01T19:47:17+00:00",
+   "tags": [
+    "Customer Support"
+   ],
+   "group": "Generalist",
+   "score": 6,
+   "age_days": 16,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 0
+   },
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 16 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "AI Drama Video Editor - $2.5K\u2013$3K/mo Base + % of Ad Spend + Uncapped Bonuses (Full-Time, Remote)",
+   "company": "Lunavia",
+   "url": "https://weworkremotely.com/remote-jobs/lunavia-ai-drama-video-editor-2-5k-3k-mo-base-of-ad-spend-uncapped?utm_source=rss&utm_medium=feed&utm_campaign=remote-sales-and-marketing-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-07T14:11:25+00:00",
+   "tags": [
+    "Sales and Marketing"
+   ],
+   "group": "Generalist",
+   "score": 5,
+   "age_days": 10,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 0,
+    "fresh": 0
+   },
+   "why": "'editor' in the title; remote worldwide; no entry-level signs; posted 10 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "Copy Writer",
+   "company": "Contra",
+   "url": "https://weworkremotely.com/remote-jobs/contra-copy-writer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-01T23:45:59+00:00",
+   "tags": [
+    "All Other Remote"
+   ],
+   "group": "Generalist",
+   "score": 5,
+   "age_days": 16,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 0,
+    "fresh": 0
+   },
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 16 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "Content writer",
+   "company": "Contra",
+   "url": "https://weworkremotely.com/remote-jobs/contra-content-writer-2?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-01T23:44:56+00:00",
+   "tags": [
+    "All Other Remote"
+   ],
+   "group": "Generalist",
+   "score": 5,
+   "age_days": 16,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 0,
+    "fresh": 0
+   },
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 16 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  },
+  {
+   "title": "Shipping Receiving and Inventory Clerks",
+   "company": "Turing Enterprise Inc.",
+   "url": "https://remoteOK.com/remote-jobs/remote-shipping-receiving-and-inventory-clerks-turing-enterprise-inc-1138875",
+   "source": "RemoteOK",
+   "location": "Remote",
+   "posted": "2026-12-11T16:00:22+00:00",
+   "tags": [
+    "design",
+    "education",
+    "coordinator",
+    "testing",
+    "web dev",
+    "exec",
+    "ops",
+    "full time",
+    "digital nomad"
+   ],
+   "group": "Annotation",
+   "score": 4,
+   "age_days": 6,
+   "score_parts": {
+    "role": 1,
+    "location": 1,
+    "level": 1,
+    "fresh": 1
+   },
+   "why": "'annotat' in the description; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
+   "first_seen": "2026-12-18T01:26:00+00:00"
+  }
+ ]
+}
