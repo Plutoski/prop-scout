@@ -1,5 +1,8 @@
 # Prop Scout and Job Scout
 
+**Live site:** https://prop-scout-docs.vercel.app/ (Job Scout: https://prop-scout-docs.vercel.app/jobs/).
+Backup address: https://plutoski.github.io/prop-scout/
+
 Two agents that run for free on GitHub Actions. Both find and report. Neither one acts for you:
 Prop Scout never places trades, and Job Scout never applies for jobs.
 
@@ -59,7 +62,7 @@ Finds remote AI training, data annotation and generalist jobs open worldwide or 
 
 - **Sources.** Remotive, RemoteOK, We Work Remotely and Himalayas. One broken board does not stop the others.
 - **Schedule.** `.github/workflows/jobs.yml` runs every 6 hours.
-- **Website.** https://plutoski.github.io/prop-scout/jobs/ (and the Vercel copy) reads `jobs.json` from the `data` branch.
+- **Website.** https://prop-scout-docs.vercel.app/jobs/ (backup: https://plutoski.github.io/prop-scout/jobs/) reads `jobs.json` from the `data` branch.
 - **Score out of 8.** Role fit 3, open worldwide 2, entry-level signs 1, freshness 2. Each job shows a one-line reason.
 - **Your profile** is `jobs/job_profile.py`. Edit its word lists to change what it finds.
 - **Tests** are in `jobs/test_jobs.py` and run before every scan.

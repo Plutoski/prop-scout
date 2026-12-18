@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "docs", "jobs", "jobs.json")
 SEEN = os.path.join(HERE, "seen.json")
-UA = "Mozilla/5.0 (compatible; JobScout/1.0; +https://plutoski.github.io/prop-scout/jobs/)"
+UA = "Mozilla/5.0 (compatible; JobScout/1.0; +https://prop-scout-docs.vercel.app/jobs/)"
 
 
 # ------------------------------------------------------------------ helpers

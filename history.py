@@ -71,7 +71,7 @@ def _dukas_day(sym, day):
 
 
 def dukascopy_1m(sym, start, end, workers=12):
-    days = pd.date_range(start.normalize(), end.normalize(), freq="1D")
+    days = pd.date_range(start.tz_convert(None).normalize(), end.tz_convert(None).normalize(), freq="1D")
     days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
     with ThreadPoolExecutor(workers) as ex:
         parts = [p for p in ex.map(lambda d: _dukas_day(DUKAS[sym], d.to_pydatetime()), days)
