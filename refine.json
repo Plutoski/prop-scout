@@ -1,32 +1,40 @@
 {
- "generated": "2026-12-18T09:40:41+00:00",
+ "generated": "2026-12-18T10:06:48+00:00",
  "markets": [
+  "ADAUSD",
   "AUDUSD",
+  "BNBUSD",
+  "BTCUSD",
+  "DOGEUSD",
+  "ETHUSD",
   "EURUSD",
-  "GBPUSD"
+  "GBPUSD",
+  "SOLUSD",
+  "XAUUSD",
+  "XRPUSD"
  ],
- "data_from": "2024-12-03 09:30:00+00:00",
- "data_to": "2026-12-11 21:45:00+00:00",
+ "data_from": "2024-12-01 00:00:00+00:00",
+ "data_to": "2026-12-17 23:45:00+00:00",
  "dev_until": "2026-04-01",
  "costs_are_estimates": true,
  "trend_dev": {
-  "trades": 455,
-  "win_rate": 0.345,
-  "avg_r": -0.047,
-  "total_r": -21.59,
-  "worst_drawdown_r": -45.86,
-  "worst_losing_streak": 10,
-  "t_stat": -0.71,
+  "trades": 901,
+  "win_rate": 0.336,
+  "avg_r": -0.058,
+  "total_r": -52.6,
+  "worst_drawdown_r": -80.91,
+  "worst_losing_streak": 14,
+  "t_stat": -1.23,
   "signals_not_filled": 0
  },
  "trend_holdout": {
-  "trades": 169,
-  "win_rate": 0.308,
-  "avg_r": -0.176,
-  "total_r": -29.8,
-  "worst_drawdown_r": -33.97,
-  "worst_losing_streak": 22,
-  "t_stat": -1.65,
+  "trades": 514,
+  "win_rate": 0.356,
+  "avg_r": -0.017,
+  "total_r": -8.63,
+  "worst_drawdown_r": -49.98,
+  "worst_losing_streak": 18,
+  "t_stat": -0.26,
   "signals_not_filled": 0
  },
  "versions": {
@@ -38,26 +46,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 59,
-    "win_rate": 0.203,
-    "avg_r": -0.069,
-    "total_r": -4.1,
-    "worst_drawdown_r": -25.52,
-    "worst_losing_streak": 18,
-    "t_stat": -0.2,
+    "trades": 247,
+    "win_rate": 0.13,
+    "avg_r": -0.423,
+    "total_r": -104.36,
+    "worst_drawdown_r": -117.67,
+    "worst_losing_streak": 38,
+    "t_stat": -2.93,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 18,
-    "win_rate": 0.167,
-    "avg_r": -0.324,
-    "total_r": -5.83,
-    "worst_drawdown_r": -8.61,
-    "worst_losing_streak": 7,
-    "t_stat": -0.64,
+    "trades": 140,
+    "win_rate": 0.207,
+    "avg_r": 0.041,
+    "total_r": 5.7,
+    "worst_drawdown_r": -23.47,
+    "worst_losing_streak": 14,
+    "t_stat": 0.19,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.363
+   "random_holdout_avg_r": 0.019
   },
   "zone10/4h/all/jaybe": {
    "config": {
@@ -67,26 +75,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 59,
-    "win_rate": 0.492,
-    "avg_r": -0.101,
-    "total_r": -5.93,
-    "worst_drawdown_r": -18.29,
-    "worst_losing_streak": 10,
-    "t_stat": -0.52,
+    "trades": 247,
+    "win_rate": 0.474,
+    "avg_r": -0.261,
+    "total_r": -64.5,
+    "worst_drawdown_r": -72.29,
+    "worst_losing_streak": 8,
+    "t_stat": -3.21,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 18,
-    "win_rate": 0.389,
-    "avg_r": -0.521,
-    "total_r": -9.38,
-    "worst_drawdown_r": -9.38,
-    "worst_losing_streak": 6,
-    "t_stat": -2.14,
+    "trades": 140,
+    "win_rate": 0.457,
+    "avg_r": -0.193,
+    "total_r": -27.03,
+    "worst_drawdown_r": -29.06,
+    "worst_losing_streak": 12,
+    "t_stat": -1.62,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.363
+   "random_holdout_avg_r": 0.019
   },
   "zone10/4h/ldn_ny/hold": {
    "config": {
@@ -96,26 +104,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 38,
-    "win_rate": 0.158,
-    "avg_r": -0.472,
-    "total_r": -17.94,
-    "worst_drawdown_r": -23.33,
-    "worst_losing_streak": 16,
-    "t_stat": -1.66,
+    "trades": 176,
+    "win_rate": 0.102,
+    "avg_r": -0.635,
+    "total_r": -111.71,
+    "worst_drawdown_r": -112.86,
+    "worst_losing_streak": 46,
+    "t_stat": -4.98,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 13,
-    "win_rate": 0.154,
-    "avg_r": -0.518,
-    "total_r": -6.74,
-    "worst_drawdown_r": -7.17,
-    "worst_losing_streak": 6,
-    "t_stat": -1.09,
+    "trades": 95,
+    "win_rate": 0.158,
+    "avg_r": -0.24,
+    "total_r": -22.81,
+    "worst_drawdown_r": -25.98,
+    "worst_losing_streak": 18,
+    "t_stat": -1.0,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.41
+   "random_holdout_avg_r": -0.053
   },
   "zone10/4h/ldn_ny/jaybe": {
    "config": {
@@ -125,26 +133,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 38,
-    "win_rate": 0.474,
-    "avg_r": -0.357,
-    "total_r": -13.57,
-    "worst_drawdown_r": -17.43,
-    "worst_losing_streak": 5,
-    "t_stat": -2.29,
+    "trades": 176,
+    "win_rate": 0.443,
+    "avg_r": -0.4,
+    "total_r": -70.41,
+    "worst_drawdown_r": -71.25,
+    "worst_losing_streak": 8,
+    "t_stat": -5.36,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 13,
-    "win_rate": 0.538,
-    "avg_r": -0.24,
-    "total_r": -3.11,
-    "worst_drawdown_r": -4.17,
-    "worst_losing_streak": 3,
-    "t_stat": -0.79,
+    "trades": 95,
+    "win_rate": 0.474,
+    "avg_r": -0.231,
+    "total_r": -21.97,
+    "worst_drawdown_r": -23.61,
+    "worst_losing_streak": 9,
+    "t_stat": -1.71,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.41
+   "random_holdout_avg_r": -0.053
   },
   "zone10/liq1h/all/hold": {
    "config": {
@@ -154,26 +162,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 29,
-    "win_rate": 0.207,
-    "avg_r": -0.025,
-    "total_r": -0.74,
-    "worst_drawdown_r": -14.26,
-    "worst_losing_streak": 12,
-    "t_stat": -0.05,
+    "trades": 118,
+    "win_rate": 0.186,
+    "avg_r": -0.174,
+    "total_r": -20.49,
+    "worst_drawdown_r": -25.79,
+    "worst_losing_streak": 17,
+    "t_stat": -0.82,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 7,
-    "win_rate": 0.286,
-    "avg_r": 0.003,
-    "total_r": 0.02,
-    "worst_drawdown_r": -4.64,
-    "worst_losing_streak": 4,
-    "t_stat": 0.0,
+    "trades": 81,
+    "win_rate": 0.198,
+    "avg_r": -0.032,
+    "total_r": -2.63,
+    "worst_drawdown_r": -26.34,
+    "worst_losing_streak": 20,
+    "t_stat": -0.11,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.408
+   "random_holdout_avg_r": -0.037
   },
   "zone10/liq1h/all/jaybe": {
    "config": {
@@ -183,26 +191,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 29,
+    "trades": 118,
     "win_rate": 0.517,
-    "avg_r": -0.06,
-    "total_r": -1.73,
-    "worst_drawdown_r": -9.54,
-    "worst_losing_streak": 4,
-    "t_stat": -0.22,
+    "avg_r": -0.11,
+    "total_r": -13.03,
+    "worst_drawdown_r": -21.25,
+    "worst_losing_streak": 6,
+    "t_stat": -0.9,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 7,
-    "win_rate": 0.571,
-    "avg_r": -0.115,
-    "total_r": -0.81,
-    "worst_drawdown_r": -3.01,
-    "worst_losing_streak": 2,
-    "t_stat": -0.26,
+    "trades": 81,
+    "win_rate": 0.457,
+    "avg_r": -0.197,
+    "total_r": -15.92,
+    "worst_drawdown_r": -19.72,
+    "worst_losing_streak": 4,
+    "t_stat": -1.27,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.408
+   "random_holdout_avg_r": -0.037
   },
   "zone10/liq1h/ldn_ny/hold": {
    "config": {
@@ -212,26 +220,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 21,
-    "win_rate": 0.095,
-    "avg_r": -0.729,
-    "total_r": -15.3,
-    "worst_drawdown_r": -15.3,
-    "worst_losing_streak": 8,
-    "t_stat": -2.33,
+    "trades": 82,
+    "win_rate": 0.11,
+    "avg_r": -0.591,
+    "total_r": -48.42,
+    "worst_drawdown_r": -48.42,
+    "worst_losing_streak": 22,
+    "t_stat": -3.1,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 5,
+    "trades": 50,
     "win_rate": 0.2,
-    "avg_r": -0.362,
-    "total_r": -1.81,
-    "worst_drawdown_r": -4.82,
-    "worst_losing_streak": 4,
-    "t_stat": -0.43,
+    "avg_r": -0.059,
+    "total_r": -2.97,
+    "worst_drawdown_r": -18.45,
+    "worst_losing_streak": 14,
+    "t_stat": -0.17,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.449
+   "random_holdout_avg_r": -0.03
   },
   "zone10/liq1h/ldn_ny/jaybe": {
    "config": {
@@ -241,26 +249,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 21,
-    "win_rate": 0.429,
-    "avg_r": -0.529,
-    "total_r": -11.1,
-    "worst_drawdown_r": -11.9,
+    "trades": 82,
+    "win_rate": 0.439,
+    "avg_r": -0.412,
+    "total_r": -33.77,
+    "worst_drawdown_r": -34.19,
     "worst_losing_streak": 4,
-    "t_stat": -3.08,
+    "t_stat": -3.79,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 5,
-    "win_rate": 0.6,
-    "avg_r": 0.009,
-    "total_r": 0.05,
-    "worst_drawdown_r": -2.16,
-    "worst_losing_streak": 1,
-    "t_stat": 0.02,
+    "trades": 50,
+    "win_rate": 0.52,
+    "avg_r": -0.074,
+    "total_r": -3.71,
+    "worst_drawdown_r": -11.54,
+    "worst_losing_streak": 5,
+    "t_stat": -0.39,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.449
+   "random_holdout_avg_r": -0.03
   },
   "zone10/r3/all/hold": {
    "config": {
@@ -270,26 +278,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 68,
-    "win_rate": 0.25,
-    "avg_r": -0.174,
-    "total_r": -11.82,
-    "worst_drawdown_r": -27.78,
-    "worst_losing_streak": 15,
-    "t_stat": -0.82,
+    "trades": 233,
+    "win_rate": 0.24,
+    "avg_r": -0.206,
+    "total_r": -48.02,
+    "worst_drawdown_r": -58.7,
+    "worst_losing_streak": 18,
+    "t_stat": -1.83,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 17,
-    "win_rate": 0.176,
-    "avg_r": -0.512,
-    "total_r": -8.71,
-    "worst_drawdown_r": -8.71,
-    "worst_losing_streak": 6,
-    "t_stat": -1.35,
+    "trades": 130,
+    "win_rate": 0.277,
+    "avg_r": -0.076,
+    "total_r": -9.85,
+    "worst_drawdown_r": -22.08,
+    "worst_losing_streak": 13,
+    "t_stat": -0.48,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.374
+   "random_holdout_avg_r": -0.161
   },
   "zone10/r3/all/jaybe": {
    "config": {
@@ -299,26 +307,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 68,
-    "win_rate": 0.574,
-    "avg_r": -0.005,
-    "total_r": -0.33,
-    "worst_drawdown_r": -14.91,
-    "worst_losing_streak": 4,
-    "t_stat": -0.03,
+    "trades": 233,
+    "win_rate": 0.524,
+    "avg_r": -0.125,
+    "total_r": -29.02,
+    "worst_drawdown_r": -42.34,
+    "worst_losing_streak": 8,
+    "t_stat": -1.69,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 17,
-    "win_rate": 0.588,
-    "avg_r": -0.248,
-    "total_r": -4.21,
-    "worst_drawdown_r": -5.06,
-    "worst_losing_streak": 3,
-    "t_stat": -1.13,
+    "trades": 130,
+    "win_rate": 0.485,
+    "avg_r": -0.191,
+    "total_r": -24.85,
+    "worst_drawdown_r": -27.21,
+    "worst_losing_streak": 9,
+    "t_stat": -1.91,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.374
+   "random_holdout_avg_r": -0.161
   },
   "zone10/r3/ldn_ny/hold": {
    "config": {
@@ -328,26 +336,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 43,
-    "win_rate": 0.233,
-    "avg_r": -0.235,
-    "total_r": -10.09,
-    "worst_drawdown_r": -21.99,
-    "worst_losing_streak": 18,
-    "t_stat": -0.89,
+    "trades": 165,
+    "win_rate": 0.188,
+    "avg_r": -0.414,
+    "total_r": -68.28,
+    "worst_drawdown_r": -75.17,
+    "worst_losing_streak": 20,
+    "t_stat": -3.39,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 7,
-    "win_rate": 0.286,
-    "avg_r": -0.062,
-    "total_r": -0.43,
-    "worst_drawdown_r": -3.51,
-    "worst_losing_streak": 3,
-    "t_stat": -0.08,
+    "trades": 86,
+    "win_rate": 0.279,
+    "avg_r": -0.065,
+    "total_r": -5.55,
+    "worst_drawdown_r": -15.84,
+    "worst_losing_streak": 12,
+    "t_stat": -0.33,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.273
+   "random_holdout_avg_r": -0.149
   },
   "zone10/r3/ldn_ny/jaybe": {
    "config": {
@@ -357,26 +365,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 43,
-    "win_rate": 0.628,
-    "avg_r": 0.021,
-    "total_r": 0.91,
-    "worst_drawdown_r": -10.02,
-    "worst_losing_streak": 6,
-    "t_stat": 0.13,
+    "trades": 165,
+    "win_rate": 0.473,
+    "avg_r": -0.284,
+    "total_r": -46.78,
+    "worst_drawdown_r": -48.88,
+    "worst_losing_streak": 13,
+    "t_stat": -3.51,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 7,
-    "win_rate": 0.714,
-    "avg_r": 0.081,
-    "total_r": 0.57,
-    "worst_drawdown_r": -2.42,
-    "worst_losing_streak": 2,
-    "t_stat": 0.21,
+    "trades": 86,
+    "win_rate": 0.465,
+    "avg_r": -0.204,
+    "total_r": -17.55,
+    "worst_drawdown_r": -19.64,
+    "worst_losing_streak": 6,
+    "t_stat": -1.62,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.273
+   "random_holdout_avg_r": -0.149
   },
   "atr15/4h/all/hold": {
    "config": {
@@ -386,26 +394,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 48,
-    "win_rate": 0.167,
-    "avg_r": -0.247,
-    "total_r": -11.88,
-    "worst_drawdown_r": -22.09,
-    "worst_losing_streak": 16,
-    "t_stat": -0.81,
-    "signals_not_filled": 0
-   },
-   "holdout": {
-    "trades": 15,
-    "win_rate": 0.133,
-    "avg_r": -0.663,
-    "total_r": -9.95,
-    "worst_drawdown_r": -11.39,
-    "worst_losing_streak": 10,
+    "trades": 242,
+    "win_rate": 0.194,
+    "avg_r": -0.246,
+    "total_r": -59.44,
+    "worst_drawdown_r": -68.85,
+    "worst_losing_streak": 19,
     "t_stat": -2.08,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.428
+   "holdout": {
+    "trades": 155,
+    "win_rate": 0.174,
+    "avg_r": -0.379,
+    "total_r": -58.7,
+    "worst_drawdown_r": -58.71,
+    "worst_losing_streak": 22,
+    "t_stat": -2.79,
+    "signals_not_filled": 0
+   },
+   "random_holdout_avg_r": -0.085
   },
   "atr15/4h/all/jaybe": {
    "config": {
@@ -415,26 +423,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 48,
-    "win_rate": 0.375,
-    "avg_r": -0.31,
-    "total_r": -14.88,
-    "worst_drawdown_r": -19.63,
-    "worst_losing_streak": 7,
-    "t_stat": -1.79,
+    "trades": 242,
+    "win_rate": 0.421,
+    "avg_r": -0.237,
+    "total_r": -57.24,
+    "worst_drawdown_r": -61.59,
+    "worst_losing_streak": 10,
+    "t_stat": -3.13,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 15,
-    "win_rate": 0.333,
-    "avg_r": -0.547,
-    "total_r": -8.2,
-    "worst_drawdown_r": -10.26,
-    "worst_losing_streak": 9,
-    "t_stat": -2.31,
+    "trades": 155,
+    "win_rate": 0.439,
+    "avg_r": -0.245,
+    "total_r": -37.98,
+    "worst_drawdown_r": -39.36,
+    "worst_losing_streak": 10,
+    "t_stat": -2.66,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.428
+   "random_holdout_avg_r": -0.085
   },
   "atr15/4h/ldn_ny/hold": {
    "config": {
@@ -444,26 +452,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 27,
+    "trades": 167,
     "win_rate": 0.222,
-    "avg_r": -0.062,
-    "total_r": -1.66,
-    "worst_drawdown_r": -11.91,
-    "worst_losing_streak": 8,
-    "t_stat": -0.15,
+    "avg_r": -0.152,
+    "total_r": -25.32,
+    "worst_drawdown_r": -27.96,
+    "worst_losing_streak": 14,
+    "t_stat": -1.04,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 10,
-    "win_rate": 0.1,
-    "avg_r": -0.768,
-    "total_r": -7.68,
-    "worst_drawdown_r": -7.68,
-    "worst_losing_streak": 6,
-    "t_stat": -2.29,
+    "trades": 104,
+    "win_rate": 0.192,
+    "avg_r": -0.312,
+    "total_r": -32.47,
+    "worst_drawdown_r": -33.81,
+    "worst_losing_streak": 14,
+    "t_stat": -1.85,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.12
+   "random_holdout_avg_r": -0.04
   },
   "atr15/4h/ldn_ny/jaybe": {
    "config": {
@@ -473,26 +481,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 27,
-    "win_rate": 0.444,
-    "avg_r": -0.198,
-    "total_r": -5.36,
-    "worst_drawdown_r": -9.43,
+    "trades": 167,
+    "win_rate": 0.455,
+    "avg_r": -0.195,
+    "total_r": -32.58,
+    "worst_drawdown_r": -35.03,
     "worst_losing_streak": 5,
-    "t_stat": -0.91,
+    "t_stat": -2.2,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 10,
-    "win_rate": 0.4,
-    "avg_r": -0.385,
-    "total_r": -3.85,
-    "worst_drawdown_r": -5.54,
+    "trades": 104,
+    "win_rate": 0.5,
+    "avg_r": -0.114,
+    "total_r": -11.82,
+    "worst_drawdown_r": -22.49,
     "worst_losing_streak": 5,
-    "t_stat": -1.22,
+    "t_stat": -0.98,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.12
+   "random_holdout_avg_r": -0.04
   },
   "atr15/liq1h/all/hold": {
    "config": {
@@ -502,26 +510,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 21,
-    "win_rate": 0.19,
-    "avg_r": -0.256,
-    "total_r": -5.38,
-    "worst_drawdown_r": -7.59,
-    "worst_losing_streak": 6,
-    "t_stat": -0.64,
+    "trades": 86,
+    "win_rate": 0.256,
+    "avg_r": -0.098,
+    "total_r": -8.4,
+    "worst_drawdown_r": -15.7,
+    "worst_losing_streak": 14,
+    "t_stat": -0.52,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 6,
-    "win_rate": 0.0,
-    "avg_r": -1.115,
-    "total_r": -6.69,
-    "worst_drawdown_r": -6.69,
-    "worst_losing_streak": 6,
-    "t_stat": -52.35,
+    "trades": 74,
+    "win_rate": 0.149,
+    "avg_r": -0.474,
+    "total_r": -35.05,
+    "worst_drawdown_r": -37.03,
+    "worst_losing_streak": 17,
+    "t_stat": -2.6,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.047
+   "random_holdout_avg_r": -0.053
   },
   "atr15/liq1h/all/jaybe": {
    "config": {
@@ -531,26 +539,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 21,
-    "win_rate": 0.476,
-    "avg_r": -0.125,
-    "total_r": -2.63,
-    "worst_drawdown_r": -5.45,
-    "worst_losing_streak": 4,
-    "t_stat": -0.47,
+    "trades": 86,
+    "win_rate": 0.442,
+    "avg_r": -0.146,
+    "total_r": -12.57,
+    "worst_drawdown_r": -14.3,
+    "worst_losing_streak": 6,
+    "t_stat": -1.14,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 6,
-    "win_rate": 0.5,
-    "avg_r": -0.365,
-    "total_r": -2.19,
-    "worst_drawdown_r": -3.38,
-    "worst_losing_streak": 3,
-    "t_stat": -1.07,
+    "trades": 74,
+    "win_rate": 0.514,
+    "avg_r": -0.164,
+    "total_r": -12.12,
+    "worst_drawdown_r": -12.92,
+    "worst_losing_streak": 5,
+    "t_stat": -1.34,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.047
+   "random_holdout_avg_r": -0.053
   },
   "atr15/liq1h/ldn_ny/hold": {
    "config": {
@@ -560,26 +568,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 11,
-    "win_rate": 0.182,
-    "avg_r": -0.379,
-    "total_r": -4.17,
-    "worst_drawdown_r": -6.64,
-    "worst_losing_streak": 5,
-    "t_stat": -0.79,
+    "trades": 59,
+    "win_rate": 0.254,
+    "avg_r": -0.157,
+    "total_r": -9.25,
+    "worst_drawdown_r": -20.74,
+    "worst_losing_streak": 11,
+    "t_stat": -0.74,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 1,
-    "win_rate": 0.0,
-    "avg_r": -1.081,
-    "total_r": -1.08,
-    "worst_drawdown_r": -1.08,
-    "worst_losing_streak": 1,
-    "t_stat": 0.0,
+    "trades": 40,
+    "win_rate": 0.175,
+    "avg_r": -0.417,
+    "total_r": -16.68,
+    "worst_drawdown_r": -17.29,
+    "worst_losing_streak": 13,
+    "t_stat": -1.67,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.053
+   "random_holdout_avg_r": 0.027
   },
   "atr15/liq1h/ldn_ny/jaybe": {
    "config": {
@@ -589,26 +597,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 11,
-    "win_rate": 0.455,
-    "avg_r": -0.142,
-    "total_r": -1.57,
-    "worst_drawdown_r": -3.96,
-    "worst_losing_streak": 2,
-    "t_stat": -0.39,
+    "trades": 59,
+    "win_rate": 0.475,
+    "avg_r": -0.138,
+    "total_r": -8.13,
+    "worst_drawdown_r": -15.01,
+    "worst_losing_streak": 6,
+    "t_stat": -0.95,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 1,
-    "win_rate": 1.0,
-    "avg_r": 0.419,
-    "total_r": 0.42,
-    "worst_drawdown_r": 0.0,
-    "worst_losing_streak": 0,
-    "t_stat": 0.0,
+    "trades": 40,
+    "win_rate": 0.575,
+    "avg_r": 0.007,
+    "total_r": 0.29,
+    "worst_drawdown_r": -7.72,
+    "worst_losing_streak": 5,
+    "t_stat": 0.04,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.053
+   "random_holdout_avg_r": 0.027
   },
   "atr15/r3/all/hold": {
    "config": {
@@ -618,26 +626,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 123,
-    "win_rate": 0.236,
-    "avg_r": -0.164,
-    "total_r": -20.14,
-    "worst_drawdown_r": -39.27,
-    "worst_losing_streak": 20,
-    "t_stat": -1.06,
+    "trades": 431,
+    "win_rate": 0.239,
+    "avg_r": -0.149,
+    "total_r": -64.43,
+    "worst_drawdown_r": -89.95,
+    "worst_losing_streak": 23,
+    "t_stat": -1.81,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 41,
-    "win_rate": 0.122,
-    "avg_r": -0.65,
-    "total_r": -26.66,
-    "worst_drawdown_r": -26.66,
-    "worst_losing_streak": 19,
-    "t_stat": -3.17,
+    "trades": 281,
+    "win_rate": 0.235,
+    "avg_r": -0.201,
+    "total_r": -56.57,
+    "worst_drawdown_r": -56.57,
+    "worst_losing_streak": 28,
+    "t_stat": -1.99,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.115
+   "random_holdout_avg_r": -0.146
   },
   "atr15/r3/all/jaybe": {
    "config": {
@@ -647,26 +655,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 123,
-    "win_rate": 0.512,
-    "avg_r": -0.119,
-    "total_r": -14.64,
-    "worst_drawdown_r": -26.06,
-    "worst_losing_streak": 5,
-    "t_stat": -1.21,
+    "trades": 431,
+    "win_rate": 0.483,
+    "avg_r": -0.131,
+    "total_r": -56.43,
+    "worst_drawdown_r": -74.52,
+    "worst_losing_streak": 8,
+    "t_stat": -2.4,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 41,
-    "win_rate": 0.512,
-    "avg_r": -0.223,
-    "total_r": -9.16,
-    "worst_drawdown_r": -10.39,
-    "worst_losing_streak": 7,
-    "t_stat": -1.44,
+    "trades": 281,
+    "win_rate": 0.505,
+    "avg_r": -0.157,
+    "total_r": -44.02,
+    "worst_drawdown_r": -44.71,
+    "worst_losing_streak": 6,
+    "t_stat": -2.43,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.115
+   "random_holdout_avg_r": -0.146
   },
   "atr15/r3/ldn_ny/hold": {
    "config": {
@@ -676,26 +684,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 75,
-    "win_rate": 0.227,
-    "avg_r": -0.187,
-    "total_r": -14.0,
-    "worst_drawdown_r": -25.63,
-    "worst_losing_streak": 11,
-    "t_stat": -0.96,
+    "trades": 305,
+    "win_rate": 0.252,
+    "avg_r": -0.093,
+    "total_r": -28.28,
+    "worst_drawdown_r": -45.96,
+    "worst_losing_streak": 15,
+    "t_stat": -0.93,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 21,
-    "win_rate": 0.19,
-    "avg_r": -0.361,
-    "total_r": -7.59,
-    "worst_drawdown_r": -12.07,
-    "worst_losing_streak": 11,
-    "t_stat": -1.04,
+    "trades": 192,
+    "win_rate": 0.245,
+    "avg_r": -0.154,
+    "total_r": -29.62,
+    "worst_drawdown_r": -34.37,
+    "worst_losing_streak": 18,
+    "t_stat": -1.24,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.098
+   "random_holdout_avg_r": -0.121
   },
   "atr15/r3/ldn_ny/jaybe": {
    "config": {
@@ -705,26 +713,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 75,
-    "win_rate": 0.44,
-    "avg_r": -0.213,
-    "total_r": -16.0,
-    "worst_drawdown_r": -25.55,
-    "worst_losing_streak": 11,
-    "t_stat": -1.67,
+    "trades": 305,
+    "win_rate": 0.462,
+    "avg_r": -0.153,
+    "total_r": -46.78,
+    "worst_drawdown_r": -53.13,
+    "worst_losing_streak": 15,
+    "t_stat": -2.34,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 21,
-    "win_rate": 0.524,
-    "avg_r": -0.052,
-    "total_r": -1.09,
-    "worst_drawdown_r": -4.49,
-    "worst_losing_streak": 4,
-    "t_stat": -0.2,
+    "trades": 192,
+    "win_rate": 0.51,
+    "avg_r": -0.087,
+    "total_r": -16.62,
+    "worst_drawdown_r": -27.09,
+    "worst_losing_streak": 5,
+    "t_stat": -1.04,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.098
+   "random_holdout_avg_r": -0.121
   },
   "atr1h/4h/all/hold": {
    "config": {
@@ -734,26 +742,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 45,
-    "win_rate": 0.222,
-    "avg_r": -0.047,
-    "total_r": -2.13,
-    "worst_drawdown_r": -18.88,
-    "worst_losing_streak": 12,
-    "t_stat": -0.15,
+    "trades": 243,
+    "win_rate": 0.214,
+    "avg_r": -0.165,
+    "total_r": -40.14,
+    "worst_drawdown_r": -47.14,
+    "worst_losing_streak": 16,
+    "t_stat": -1.37,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 15,
-    "win_rate": 0.133,
-    "avg_r": -0.668,
-    "total_r": -10.01,
-    "worst_drawdown_r": -11.38,
-    "worst_losing_streak": 10,
-    "t_stat": -2.13,
+    "trades": 149,
+    "win_rate": 0.215,
+    "avg_r": -0.219,
+    "total_r": -32.67,
+    "worst_drawdown_r": -36.41,
+    "worst_losing_streak": 15,
+    "t_stat": -1.5,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.526
+   "random_holdout_avg_r": -0.05
   },
   "atr1h/4h/all/jaybe": {
    "config": {
@@ -763,26 +771,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 45,
-    "win_rate": 0.489,
-    "avg_r": -0.103,
-    "total_r": -4.65,
-    "worst_drawdown_r": -14.3,
-    "worst_losing_streak": 6,
-    "t_stat": -0.58,
+    "trades": 243,
+    "win_rate": 0.457,
+    "avg_r": -0.173,
+    "total_r": -42.04,
+    "worst_drawdown_r": -49.26,
+    "worst_losing_streak": 7,
+    "t_stat": -2.3,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 15,
-    "win_rate": 0.333,
-    "avg_r": -0.543,
-    "total_r": -8.15,
-    "worst_drawdown_r": -10.27,
-    "worst_losing_streak": 9,
-    "t_stat": -2.29,
+    "trades": 149,
+    "win_rate": 0.503,
+    "avg_r": -0.125,
+    "total_r": -18.63,
+    "worst_drawdown_r": -26.77,
+    "worst_losing_streak": 8,
+    "t_stat": -1.33,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.526
+   "random_holdout_avg_r": -0.05
   },
   "atr1h/4h/ldn_ny/hold": {
    "config": {
@@ -792,26 +800,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 28,
-    "win_rate": 0.179,
-    "avg_r": -0.154,
-    "total_r": -4.3,
-    "worst_drawdown_r": -12.97,
-    "worst_losing_streak": 9,
-    "t_stat": -0.37,
+    "trades": 176,
+    "win_rate": 0.21,
+    "avg_r": -0.199,
+    "total_r": -34.95,
+    "worst_drawdown_r": -36.89,
+    "worst_losing_streak": 15,
+    "t_stat": -1.42,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 10,
-    "win_rate": 0.1,
-    "avg_r": -0.771,
-    "total_r": -7.71,
-    "worst_drawdown_r": -7.71,
-    "worst_losing_streak": 6,
-    "t_stat": -2.29,
+    "trades": 101,
+    "win_rate": 0.208,
+    "avg_r": -0.256,
+    "total_r": -25.85,
+    "worst_drawdown_r": -31.93,
+    "worst_losing_streak": 13,
+    "t_stat": -1.48,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.234
+   "random_holdout_avg_r": -0.059
   },
   "atr1h/4h/ldn_ny/jaybe": {
    "config": {
@@ -821,26 +829,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 28,
-    "win_rate": 0.536,
-    "avg_r": -0.105,
-    "total_r": -2.94,
-    "worst_drawdown_r": -7.57,
-    "worst_losing_streak": 4,
-    "t_stat": -0.51,
+    "trades": 176,
+    "win_rate": 0.472,
+    "avg_r": -0.174,
+    "total_r": -30.66,
+    "worst_drawdown_r": -36.26,
+    "worst_losing_streak": 6,
+    "t_stat": -2.05,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 10,
-    "win_rate": 0.4,
-    "avg_r": -0.388,
-    "total_r": -3.88,
-    "worst_drawdown_r": -5.58,
+    "trades": 101,
+    "win_rate": 0.545,
+    "avg_r": -0.05,
+    "total_r": -5.01,
+    "worst_drawdown_r": -17.71,
     "worst_losing_streak": 5,
-    "t_stat": -1.22,
+    "t_stat": -0.43,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.234
+   "random_holdout_avg_r": -0.059
   },
   "atr1h/liq1h/all/hold": {
    "config": {
@@ -850,26 +858,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 17,
-    "win_rate": 0.118,
-    "avg_r": -0.595,
-    "total_r": -10.11,
-    "worst_drawdown_r": -10.86,
-    "worst_losing_streak": 10,
-    "t_stat": -1.75,
+    "trades": 84,
+    "win_rate": 0.226,
+    "avg_r": -0.225,
+    "total_r": -18.89,
+    "worst_drawdown_r": -23.99,
+    "worst_losing_streak": 13,
+    "t_stat": -1.27,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 4,
-    "win_rate": 0.0,
-    "avg_r": -1.111,
-    "total_r": -4.45,
-    "worst_drawdown_r": -4.45,
-    "worst_losing_streak": 4,
-    "t_stat": -33.7,
+    "trades": 68,
+    "win_rate": 0.176,
+    "avg_r": -0.322,
+    "total_r": -21.88,
+    "worst_drawdown_r": -30.7,
+    "worst_losing_streak": 14,
+    "t_stat": -1.51,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.074
+   "random_holdout_avg_r": -0.123
   },
   "atr1h/liq1h/all/jaybe": {
    "config": {
@@ -879,26 +887,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 17,
-    "win_rate": 0.471,
-    "avg_r": -0.27,
-    "total_r": -4.58,
-    "worst_drawdown_r": -7.56,
-    "worst_losing_streak": 4,
-    "t_stat": -1.11,
+    "trades": 84,
+    "win_rate": 0.405,
+    "avg_r": -0.231,
+    "total_r": -19.37,
+    "worst_drawdown_r": -21.09,
+    "worst_losing_streak": 6,
+    "t_stat": -1.84,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 4,
-    "win_rate": 0.0,
-    "avg_r": -1.111,
-    "total_r": -4.45,
-    "worst_drawdown_r": -4.45,
-    "worst_losing_streak": 4,
-    "t_stat": -33.7,
+    "trades": 68,
+    "win_rate": 0.515,
+    "avg_r": -0.133,
+    "total_r": -9.03,
+    "worst_drawdown_r": -11.3,
+    "worst_losing_streak": 6,
+    "t_stat": -0.99,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": 0.074
+   "random_holdout_avg_r": -0.123
   },
   "atr1h/liq1h/ldn_ny/hold": {
    "config": {
@@ -908,19 +916,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 12,
-    "win_rate": 0.0,
-    "avg_r": -1.095,
-    "total_r": -13.14,
-    "worst_drawdown_r": -13.14,
-    "worst_losing_streak": 12,
-    "t_stat": -81.52,
+    "trades": 66,
+    "win_rate": 0.197,
+    "avg_r": -0.338,
+    "total_r": -22.31,
+    "worst_drawdown_r": -28.78,
+    "worst_losing_streak": 10,
+    "t_stat": -1.78,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 0
+    "trades": 38,
+    "win_rate": 0.211,
+    "avg_r": -0.208,
+    "total_r": -7.91,
+    "worst_drawdown_r": -16.67,
+    "worst_losing_streak": 14,
+    "t_stat": -0.7,
+    "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.25
+   "random_holdout_avg_r": -0.076
   },
   "atr1h/liq1h/ldn_ny/jaybe": {
    "config": {
@@ -930,19 +945,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 12,
-    "win_rate": 0.417,
-    "avg_r": -0.47,
-    "total_r": -5.64,
-    "worst_drawdown_r": -6.94,
-    "worst_losing_streak": 4,
-    "t_stat": -2.06,
+    "trades": 66,
+    "win_rate": 0.424,
+    "avg_r": -0.242,
+    "total_r": -15.97,
+    "worst_drawdown_r": -21.51,
+    "worst_losing_streak": 10,
+    "t_stat": -1.79,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 0
+    "trades": 38,
+    "win_rate": 0.579,
+    "avg_r": -0.026,
+    "total_r": -1.0,
+    "worst_drawdown_r": -8.53,
+    "worst_losing_streak": 5,
+    "t_stat": -0.15,
+    "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.25
+   "random_holdout_avg_r": -0.076
   },
   "atr1h/r3/all/hold": {
    "config": {
@@ -952,26 +974,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 121,
-    "win_rate": 0.231,
-    "avg_r": -0.178,
-    "total_r": -21.59,
-    "worst_drawdown_r": -33.87,
-    "worst_losing_streak": 24,
-    "t_stat": -1.15,
+    "trades": 425,
+    "win_rate": 0.261,
+    "avg_r": -0.058,
+    "total_r": -24.54,
+    "worst_drawdown_r": -55.48,
+    "worst_losing_streak": 22,
+    "t_stat": -0.67,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 41,
-    "win_rate": 0.122,
-    "avg_r": -0.649,
-    "total_r": -26.6,
-    "worst_drawdown_r": -26.6,
-    "worst_losing_streak": 14,
-    "t_stat": -3.15,
+    "trades": 273,
+    "win_rate": 0.245,
+    "avg_r": -0.147,
+    "total_r": -40.03,
+    "worst_drawdown_r": -44.26,
+    "worst_losing_streak": 16,
+    "t_stat": -1.4,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.049
+   "random_holdout_avg_r": -0.096
   },
   "atr1h/r3/all/jaybe": {
    "config": {
@@ -981,26 +1003,26 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 121,
-    "win_rate": 0.579,
-    "avg_r": 0.024,
-    "total_r": 2.91,
-    "worst_drawdown_r": -16.17,
-    "worst_losing_streak": 5,
-    "t_stat": 0.24,
+    "trades": 425,
+    "win_rate": 0.522,
+    "avg_r": -0.026,
+    "total_r": -11.04,
+    "worst_drawdown_r": -39.33,
+    "worst_losing_streak": 7,
+    "t_stat": -0.46,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 41,
-    "win_rate": 0.463,
-    "avg_r": -0.295,
-    "total_r": -12.1,
-    "worst_drawdown_r": -12.98,
-    "worst_losing_streak": 7,
-    "t_stat": -1.88,
+    "trades": 273,
+    "win_rate": 0.516,
+    "avg_r": -0.139,
+    "total_r": -38.03,
+    "worst_drawdown_r": -41.64,
+    "worst_losing_streak": 6,
+    "t_stat": -2.15,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.049
+   "random_holdout_avg_r": -0.096
   },
   "atr1h/r3/ldn_ny/hold": {
    "config": {
@@ -1010,26 +1032,26 @@
     "manage": "hold"
    },
    "dev": {
-    "trades": 70,
-    "win_rate": 0.257,
-    "avg_r": -0.073,
-    "total_r": -5.1,
-    "worst_drawdown_r": -16.23,
-    "worst_losing_streak": 11,
-    "t_stat": -0.35,
+    "trades": 299,
+    "win_rate": 0.271,
+    "avg_r": -0.017,
+    "total_r": -5.13,
+    "worst_drawdown_r": -28.74,
+    "worst_losing_streak": 14,
+    "t_stat": -0.17,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 22,
-    "win_rate": 0.182,
-    "avg_r": -0.405,
-    "total_r": -8.91,
-    "worst_drawdown_r": -13.32,
+    "trades": 190,
+    "win_rate": 0.253,
+    "avg_r": -0.118,
+    "total_r": -22.42,
+    "worst_drawdown_r": -31.07,
     "worst_losing_streak": 12,
-    "t_stat": -1.22,
+    "t_stat": -0.93,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.048
+   "random_holdout_avg_r": -0.082
   },
   "atr1h/r3/ldn_ny/jaybe": {
    "config": {
@@ -1039,48 +1061,188 @@
     "manage": "jaybe"
    },
    "dev": {
-    "trades": 70,
-    "win_rate": 0.514,
-    "avg_r": -0.03,
-    "total_r": -2.1,
-    "worst_drawdown_r": -18.49,
+    "trades": 299,
+    "win_rate": 0.492,
+    "avg_r": -0.077,
+    "total_r": -23.13,
+    "worst_drawdown_r": -34.07,
     "worst_losing_streak": 9,
-    "t_stat": -0.21,
+    "t_stat": -1.15,
     "signals_not_filled": 0
    },
    "holdout": {
-    "trades": 22,
-    "win_rate": 0.5,
-    "avg_r": -0.178,
-    "total_r": -3.91,
-    "worst_drawdown_r": -4.73,
-    "worst_losing_streak": 4,
-    "t_stat": -0.77,
+    "trades": 190,
+    "win_rate": 0.505,
+    "avg_r": -0.102,
+    "total_r": -19.42,
+    "worst_drawdown_r": -26.24,
+    "worst_losing_streak": 5,
+    "t_stat": -1.23,
     "signals_not_filled": 0
    },
-   "random_holdout_avg_r": -0.048
+   "random_holdout_avg_r": -0.082
   }
  },
  "dev_ranking": [
   {
+   "version": "atr1h/r3/ldn_ny/hold",
+   "dev_avg_r": -0.017,
+   "dev_trades": 299
+  },
+  {
    "version": "atr1h/r3/all/jaybe",
-   "dev_avg_r": 0.024,
-   "dev_trades": 121
-  },
-  {
-   "version": "atr15/r3/all/jaybe",
-   "dev_avg_r": -0.119,
-   "dev_trades": 123
-  },
-  {
-   "version": "atr15/r3/all/hold",
-   "dev_avg_r": -0.164,
-   "dev_trades": 123
+   "dev_avg_r": -0.026,
+   "dev_trades": 425
   },
   {
    "version": "atr1h/r3/all/hold",
-   "dev_avg_r": -0.178,
-   "dev_trades": 121
+   "dev_avg_r": -0.058,
+   "dev_trades": 425
+  },
+  {
+   "version": "atr1h/r3/ldn_ny/jaybe",
+   "dev_avg_r": -0.077,
+   "dev_trades": 299
+  },
+  {
+   "version": "atr15/r3/ldn_ny/hold",
+   "dev_avg_r": -0.093,
+   "dev_trades": 305
+  },
+  {
+   "version": "atr15/liq1h/all/hold",
+   "dev_avg_r": -0.098,
+   "dev_trades": 86
+  },
+  {
+   "version": "zone10/liq1h/all/jaybe",
+   "dev_avg_r": -0.11,
+   "dev_trades": 118
+  },
+  {
+   "version": "zone10/r3/all/jaybe",
+   "dev_avg_r": -0.125,
+   "dev_trades": 233
+  },
+  {
+   "version": "atr15/r3/all/jaybe",
+   "dev_avg_r": -0.131,
+   "dev_trades": 431
+  },
+  {
+   "version": "atr15/liq1h/all/jaybe",
+   "dev_avg_r": -0.146,
+   "dev_trades": 86
+  },
+  {
+   "version": "atr15/r3/all/hold",
+   "dev_avg_r": -0.149,
+   "dev_trades": 431
+  },
+  {
+   "version": "atr15/4h/ldn_ny/hold",
+   "dev_avg_r": -0.152,
+   "dev_trades": 167
+  },
+  {
+   "version": "atr15/r3/ldn_ny/jaybe",
+   "dev_avg_r": -0.153,
+   "dev_trades": 305
+  },
+  {
+   "version": "atr1h/4h/all/hold",
+   "dev_avg_r": -0.165,
+   "dev_trades": 243
+  },
+  {
+   "version": "atr1h/4h/all/jaybe",
+   "dev_avg_r": -0.173,
+   "dev_trades": 243
+  },
+  {
+   "version": "zone10/liq1h/all/hold",
+   "dev_avg_r": -0.174,
+   "dev_trades": 118
+  },
+  {
+   "version": "atr1h/4h/ldn_ny/jaybe",
+   "dev_avg_r": -0.174,
+   "dev_trades": 176
+  },
+  {
+   "version": "atr15/4h/ldn_ny/jaybe",
+   "dev_avg_r": -0.195,
+   "dev_trades": 167
+  },
+  {
+   "version": "atr1h/4h/ldn_ny/hold",
+   "dev_avg_r": -0.199,
+   "dev_trades": 176
+  },
+  {
+   "version": "zone10/r3/all/hold",
+   "dev_avg_r": -0.206,
+   "dev_trades": 233
+  },
+  {
+   "version": "atr1h/liq1h/all/hold",
+   "dev_avg_r": -0.225,
+   "dev_trades": 84
+  },
+  {
+   "version": "atr1h/liq1h/all/jaybe",
+   "dev_avg_r": -0.231,
+   "dev_trades": 84
+  },
+  {
+   "version": "atr15/4h/all/jaybe",
+   "dev_avg_r": -0.237,
+   "dev_trades": 242
+  },
+  {
+   "version": "atr15/4h/all/hold",
+   "dev_avg_r": -0.246,
+   "dev_trades": 242
+  },
+  {
+   "version": "zone10/4h/all/jaybe",
+   "dev_avg_r": -0.261,
+   "dev_trades": 247
+  },
+  {
+   "version": "zone10/r3/ldn_ny/jaybe",
+   "dev_avg_r": -0.284,
+   "dev_trades": 165
+  },
+  {
+   "version": "zone10/4h/ldn_ny/jaybe",
+   "dev_avg_r": -0.4,
+   "dev_trades": 176
+  },
+  {
+   "version": "zone10/liq1h/ldn_ny/jaybe",
+   "dev_avg_r": -0.412,
+   "dev_trades": 82
+  },
+  {
+   "version": "zone10/r3/ldn_ny/hold",
+   "dev_avg_r": -0.414,
+   "dev_trades": 165
+  },
+  {
+   "version": "zone10/4h/all/hold",
+   "dev_avg_r": -0.423,
+   "dev_trades": 247
+  },
+  {
+   "version": "zone10/liq1h/ldn_ny/hold",
+   "dev_avg_r": -0.591,
+   "dev_trades": 82
+  },
+  {
+   "version": "zone10/4h/ldn_ny/hold",
+   "dev_avg_r": -0.635,
+   "dev_trades": 176
   }
  ],
  "today_rules": {
@@ -1092,56 +1254,56 @@
    "manage": "hold"
   },
   "dev": {
-   "trades": 59,
-   "win_rate": 0.203,
-   "avg_r": -0.069,
-   "total_r": -4.1,
-   "worst_drawdown_r": -25.52,
-   "worst_losing_streak": 18,
-   "t_stat": -0.2,
+   "trades": 247,
+   "win_rate": 0.13,
+   "avg_r": -0.423,
+   "total_r": -104.36,
+   "worst_drawdown_r": -117.67,
+   "worst_losing_streak": 38,
+   "t_stat": -2.93,
    "signals_not_filled": 0
   },
   "holdout": {
-   "trades": 18,
-   "win_rate": 0.167,
-   "avg_r": -0.324,
-   "total_r": -5.83,
-   "worst_drawdown_r": -8.61,
-   "worst_losing_streak": 7,
-   "t_stat": -0.64,
+   "trades": 140,
+   "win_rate": 0.207,
+   "avg_r": 0.041,
+   "total_r": 5.7,
+   "worst_drawdown_r": -23.47,
+   "worst_losing_streak": 14,
+   "t_stat": 0.19,
    "signals_not_filled": 0
   },
-  "random_holdout_avg_r": -0.363
+  "random_holdout_avg_r": 0.019
  },
  "chosen": {
-  "version": "atr1h/r3/all/jaybe",
+  "version": "atr1h/r3/ldn_ny/hold",
   "config": {
    "stop": "atr1h",
    "target": "r3",
-   "session": "all",
-   "manage": "jaybe"
+   "session": "ldn_ny",
+   "manage": "hold"
   },
   "dev": {
-   "trades": 121,
-   "win_rate": 0.579,
-   "avg_r": 0.024,
-   "total_r": 2.91,
-   "worst_drawdown_r": -16.17,
-   "worst_losing_streak": 5,
-   "t_stat": 0.24,
+   "trades": 299,
+   "win_rate": 0.271,
+   "avg_r": -0.017,
+   "total_r": -5.13,
+   "worst_drawdown_r": -28.74,
+   "worst_losing_streak": 14,
+   "t_stat": -0.17,
    "signals_not_filled": 0
   },
   "holdout": {
-   "trades": 41,
-   "win_rate": 0.463,
-   "avg_r": -0.295,
-   "total_r": -12.1,
-   "worst_drawdown_r": -12.98,
-   "worst_losing_streak": 7,
-   "t_stat": -1.88,
+   "trades": 190,
+   "win_rate": 0.253,
+   "avg_r": -0.118,
+   "total_r": -22.42,
+   "worst_drawdown_r": -31.07,
+   "worst_losing_streak": 12,
+   "t_stat": -0.93,
    "signals_not_filled": 0
   },
-  "random_holdout_avg_r": -0.049
+  "random_holdout_avg_r": -0.082
  },
  "verdict": {
   "passes": false,
