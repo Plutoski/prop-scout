@@ -81,12 +81,36 @@ def _dukas_day(sym, day):
     return df[df["Volume"] > 0]                            # weekend / closed-market filler
 
 
+DUKAS_BUDGET_MIN = 75      # give up on Dukascopy after this long, rather than stall the backtest
+
+
 def dukascopy_1m(sym, start, end, workers=1):
     days = pd.date_range(start.tz_convert(None).normalize(), end.tz_convert(None).normalize(), freq="1D")
     days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
+    # Quick health check: if Dukascopy refuses 3 sample days, stop now instead of
+    # retrying hundreds of files for hours.
+    sample = [days[len(days) // 4], days[len(days) // 2], days[-10]]
+    ok = 0
+    for d in sample:
+        url = (f"https://datafeed.dukascopy.com/datafeed/{DUKAS[sym]}/{d.year}/"
+               f"{d.month - 1:02d}/{d.day:02d}/BID_candles_min_1.bi5")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
+                r.read()
+                ok += 1
+        except Exception:
+            pass
+    if ok == 0:
+        print(f"  {sym}: Dukascopy refused all 3 sample days, giving up", flush=True)
+        FAILED.extend(["dukascopy-unreachable"] * len(days))
+        return pd.DataFrame()
+    deadline = time.time() + DUKAS_BUDGET_MIN * 60
     done = {"n": 0}
 
     def one(d):
+        if time.time() > deadline:
+            FAILED.append(f"deadline:{d.date()}")
+            return None
         p = _dukas_day(DUKAS[sym], d.to_pydatetime())
         done["n"] += 1
         if done["n"] % 50 == 0:
