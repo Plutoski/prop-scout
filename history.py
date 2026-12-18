@@ -5,9 +5,13 @@ Yahoo only gives 60 days of 15-minute candles. That is about 15 trades per strat
 far too few to judge anything. These free sources go back years:
 
   * FXCM public candle files, 1-minute BID candles: EURUSD, GBPUSD, AUDUSD (fast).
-  * Dukascopy (Swiss bank) 1-minute BID candles: XAUUSD, XAGUSD. Spot prices (live
-    Prop Scout uses Yahoo futures for gold/silver, slightly higher). Dukascopy is slow
-    and refuses fast requests from GitHub, so it is asked politely, two at a time.
+  * Gold: Binance PAXGUSDT 15-minute candles. PAX Gold is a token backed 1:1 by a
+    troy ounce of gold, so it tracks the gold price closely. It trades at weekends
+    when gold doesn't, so those candles are removed. Close enough to test zones and
+    structure, not an exact copy of your broker's gold price.
+  * Silver: Dukascopy (Swiss bank) 1-minute BID candles. Dukascopy often refuses
+    GitHub's machines (HTTP 503), so silver is asked politely, one day at a time, and
+    left out of the backtest if more than 5% of its files can't be downloaded.
   * Binance public data, 15-minute candles: BTCUSDT, ETHUSDT.
 
 Everything is turned into the same 15m / 1H / 1D candles the strategies use.
@@ -31,8 +35,9 @@ import numpy as np
 import pandas as pd
 
 FXCM = {"EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "AUDUSD": "AUDUSD"}
-DUKAS = {"XAUUSD": "XAUUSD", "XAGUSD": "XAGUSD"}
-BINANCE = {"BTCUSD": "BTCUSDT", "ETHUSD": "ETHUSDT"}
+DUKAS = {"XAGUSD": "XAGUSD"}
+BINANCE = {"BTCUSD": "BTCUSDT", "ETHUSD": "ETHUSDT", "XAUUSD": "PAXGUSDT"}
+METAL_HOURS_ONLY = ("XAUUSD",)        # drop weekend candles of the gold token
 UA = {"User-Agent": "Mozilla/5.0 (prop-scout backtest)"}
 YEARS = 2
 
@@ -76,7 +81,7 @@ def _dukas_day(sym, day):
     return df[df["Volume"] > 0]                            # weekend / closed-market filler
 
 
-def dukascopy_1m(sym, start, end, workers=2):
+def dukascopy_1m(sym, start, end, workers=1):
     days = pd.date_range(start.tz_convert(None).normalize(), end.tz_convert(None).normalize(), freq="1D")
     days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
     done = {"n": 0}
@@ -217,6 +222,10 @@ def frames(sym, years=YEARS, end=None):
         m15 = resample(m1, "15min")
     else:
         m15 = binance_15m(sym, start, end)
+        if sym in METAL_HOURS_ONLY and not m15.empty:
+            wd, hr = m15.index.weekday, m15.index.hour
+            closed = (wd == 5) | ((wd == 6) & (hr < 23)) | ((wd == 4) & (hr >= 21))
+            m15 = m15[~closed]
     if m15.empty:
         return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
     m15 = m15[["Open", "High", "Low", "Close"]]
@@ -240,6 +249,9 @@ def sanity(sym, d1, h1, m15):
         issues.append(f"{jumps} jumps of more than 20% in 15 minutes")
     if FAILED:
         issues.append(f"{len(FAILED)} files could not be downloaded (e.g. {FAILED[0]})")
+        expected = max(days * 5 / 7, 1) if sym in DUKAS else None
+        if expected and len(FAILED) / expected > 0.05:
+            issues.append("too many missing files")
     gaps = m15.index.to_series().diff() > pd.Timedelta(days=4)
     if gaps.sum():
         issues.append(f"{int(gaps.sum())} gaps longer than 4 days in the data")

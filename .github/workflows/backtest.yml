@@ -41,8 +41,8 @@ jobs:
       - name: Data download check (only in check mode)
         if: env.MODE == 'check'
         run: |
-          python history.py probe
-          timeout 600 python history.py check || echo "check stopped after 10 minutes"
+          python -u history.py probe
+          timeout 600 python -u history.py check || echo "check stopped after 10 minutes"
 
   part:
     needs: tests
@@ -61,7 +61,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Replay ${{ matrix.market }}
-        run: python backtest.py part ${{ matrix.market }} $MODE
+        run: python -u backtest.py part ${{ matrix.market }} $MODE
       - uses: actions/upload-artifact@v4
         with:
           name: part-${{ matrix.market }}
@@ -87,7 +87,7 @@ jobs:
       - name: Combine all markets, apply the 2-a-day limit and the baselines
         run: |
           ls -la part-*.json
-          python backtest.py merge part-*.json
+          python -u backtest.py merge part-*.json
       - name: Save the report to the data branch
         run: |
           git fetch --depth=1 origin data

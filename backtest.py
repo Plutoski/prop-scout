@@ -305,7 +305,7 @@ def run_part(sym, source):
         issues = hist.sanity(sym, d1, h1, m15)
         if issues:
             print(f"{sym}: DATA PROBLEMS: {'; '.join(issues)}")
-            if "no data" in issues:
+            if "no data" in issues or "too many missing files" in issues:
                 return None
     else:
         d1, h1, m15 = yahoo_history(sym)
