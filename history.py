@@ -203,6 +203,8 @@ def binance_15m(sym, start, end, workers=8):
 
 # ---------------------------------------------------------------- common
 def resample(df, rule):
+    if df.empty:
+        return pd.DataFrame()
     out = df.resample(rule, label="left", closed="left").agg(
         {"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
     return out
@@ -231,10 +233,11 @@ def yahoo_reference(sym):
         return None
 
 
-def frames(sym, years=YEARS, end=None):
-    """(d1, h1, m15) for about `years` years, all in UTC, oldest first."""
+def frames(sym, years=YEARS, end=None, start=None):
+    """(d1, h1, m15) for about `years` years (or from `start`), all in UTC, oldest first."""
     end = end or pd.Timestamp.now(tz="UTC")
-    start = end - pd.Timedelta(days=int(365 * years) + 15)
+    if start is None:
+        start = end - pd.Timedelta(days=int(365 * years) + 15)
     if sym in FXCM:
         m15 = resample(fxcm_1m(sym, start, end), "15min")
     elif sym in DUKAS:
