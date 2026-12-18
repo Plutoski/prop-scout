@@ -21,6 +21,8 @@ MARKETS = {
     "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "AUDUSD": "AUDUSD=X",
     "XAUUSD": "GC=F", "XAGUSD": "SI=F",
     "BTCUSD": "BTC-USD", "ETHUSD": "ETH-USD",
+    "SOLUSD": "SOL-USD", "XRPUSD": "XRP-USD", "BNBUSD": "BNB-USD",
+    "DOGEUSD": "DOGE-USD", "ADAUSD": "ADA-USD",
 }
 
 # ---- settings you can tune later ----
@@ -174,7 +176,7 @@ def zones_15m(m15):
     return zones
 
 
-CRYPTO = ("BTCUSD", "ETHUSD")
+CRYPTO = ("BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "BNBUSD", "DOGEUSD", "ADAUSD")
 
 
 def stale_minutes(sym, last_candle, now=None):

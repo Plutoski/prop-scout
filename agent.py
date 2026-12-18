@@ -26,7 +26,7 @@ places every trade himself.
 Rules:
 - Use scan_market for every market the question is about. If the question is general
   ("best setups right now"), scan all of: EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD,
-  BTCUSD, ETHUSD.
+  BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD.
 - Every price, level, score and ratio you write must come from a tool result.
   Never estimate, round into new levels, or invent a setup.
 - If a tool returns an error or STALE DATA for a market, say so for that market in
@@ -78,7 +78,7 @@ TOOLS = [
         "trend, 4H swing targets, last 1H liquidity sweep, fresh 15m zones, and up to "
         "3 setups that pass his rules, each scored out of 8 with a one-line why. "
         "Use it before saying anything about a market. It takes 5-10 seconds. "
-        "symbol is one of EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD, BTCUSD, ETHUSD "
+        "symbol is one of EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD, BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD "
         "(no slash). An empty 'setups' list means nothing passes his rules right now. "
         "An 'error' saying STALE DATA means the price feed is behind: report it, "
         "don't guess."),

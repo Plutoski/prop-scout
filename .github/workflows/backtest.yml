@@ -52,7 +52,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        market: [EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD, BTCUSD, ETHUSD]
+        market: [EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD, BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

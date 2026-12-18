@@ -22,6 +22,11 @@ COST = {
     "ETHUSD": 2.5,
 }
 
+# Smaller coins: cost as a share of the price (spread + commission, estimated), because
+# their prices are too far apart for one fixed number. 0.08% round trip.
+PCT_COST = {"SOLUSD": 0.0008, "XRPUSD": 0.0008, "BNBUSD": 0.0008,
+            "DOGEUSD": 0.0008, "ADAUSD": 0.0008}
+
 # one pip, for the forex stop cap (Jaybe: max 15-pip stop loss)
 PIP = {"EURUSD": 0.0001, "GBPUSD": 0.0001, "AUDUSD": 0.0001}
 FOREX = tuple(PIP)
@@ -30,29 +35,34 @@ FOREX = tuple(PIP)
 MIN_STOP_X_COST = 3.0
 
 
-def cost(symbol):
+def cost(symbol, price=None):
+    """Round-trip cost in price units. Coins in PCT_COST need the trade's price."""
+    if symbol in PCT_COST:
+        if price is None:
+            raise ValueError(f"{symbol}: cost depends on the price")
+        return PCT_COST[symbol] * abs(price)
     return COST[symbol]
 
 
 def cost_in_r(symbol, entry, stop):
     """The cost of one trade as a fraction of the risk (1R)."""
     risk = abs(entry - stop)
-    return cost(symbol) / risk if risk else float("inf")
+    return cost(symbol, entry) / risk if risk else float("inf")
 
 
 def rr_after_costs(symbol, entry, stop, target):
     """Reward-to-risk once costs are paid: (reward - cost) / (risk + cost)."""
-    c = cost(symbol)
+    c = cost(symbol, entry)
     risk, reward = abs(entry - stop), abs(target - entry)
     return (reward - c) / (risk + c) if risk + c else 0.0
 
 
 def break_even_hit_rate(symbol, entry, stop, target):
     """p = (L + c) / (W + L), in price units."""
-    c = cost(symbol)
+    c = cost(symbol, entry)
     risk, reward = abs(entry - stop), abs(target - entry)
     return (risk + c) / (reward + risk) if reward + risk else 1.0
 
 
 def stop_too_tight(symbol, entry, stop):
-    return abs(entry - stop) < MIN_STOP_X_COST * cost(symbol)
+    return abs(entry - stop) < MIN_STOP_X_COST * cost(symbol, entry)

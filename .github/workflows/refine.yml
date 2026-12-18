@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        market: [EURUSD, GBPUSD, AUDUSD, XAUUSD, BTCUSD, ETHUSD]   # silver: no reliable free history
+        market: [EURUSD, GBPUSD, AUDUSD, XAUUSD, BTCUSD, ETHUSD, SOLUSD, XRPUSD, BNBUSD, DOGEUSD, ADAUSD]   # silver: no reliable free history
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

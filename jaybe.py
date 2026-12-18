@@ -215,7 +215,7 @@ def analyze(sym, h1, m15):
                     if bull else "the 15m high before the shift did not sweep liquidity")
 
     # Step 8: limit at the FVG, stop beyond the 15m low/high, target the 15m high/low
-    c_ = costs.cost(sym)
+    c_ = costs.cost(sym, gap[1])
     if bull:
         entry, stopp = gap[1], float(ml[ext]) - c_
     else:
