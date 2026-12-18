@@ -426,10 +426,10 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 11:01:11.903627+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
-   "filled_at": null,
+   "filled_at": "2026-12-18 13:00:00+00:00",
    "closed_at": null
   },
   {
@@ -449,6 +449,22 @@
    "r_jaybe": null,
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "ADAUSD",
+   "direction": "SELL",
+   "entry": 0.12627,
+   "stop": 0.12668,
+   "target": 0.12326,
+   "rr": 5.73,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 13:15:37.407306+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
