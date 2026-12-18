@@ -1,0 +1,402 @@
+{
+ "generated": "2026-12-18T10:41:48+00:00",
+ "markets": [
+  "AUDUSD"
+ ],
+ "periods": {
+  "pick": [
+   "2024-12-01",
+   "2026-12-15"
+  ],
+  "test": [
+   "2021-01-01",
+   "2024-11-30"
+  ]
+ },
+ "costs_are_estimates": true,
+ "win_goal": 0.55,
+ "min_trades": 100,
+ "versions": {
+  "A/E1/all": {
+   "pick": {
+    "trades": 22,
+    "win_rate": 0.091,
+    "avg_r": -0.647,
+    "total_r": -14.23,
+    "worst_drawdown_r": -20.49,
+    "worst_losing_streak": 17,
+    "t_stat": -1.63,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E1/ldn_ny": {
+   "pick": {
+    "trades": 10,
+    "win_rate": 0.2,
+    "avg_r": 0.038,
+    "total_r": 0.38,
+    "worst_drawdown_r": -7.22,
+    "worst_losing_streak": 6,
+    "t_stat": 0.04,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E2/all": {
+   "pick": {
+    "trades": 16,
+    "win_rate": 0.125,
+    "avg_r": -0.618,
+    "total_r": -9.89,
+    "worst_drawdown_r": -13.38,
+    "worst_losing_streak": 11,
+    "t_stat": -1.48,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E2/ldn_ny": {
+   "pick": {
+    "trades": 9,
+    "win_rate": 0.222,
+    "avg_r": -0.13,
+    "total_r": -1.17,
+    "worst_drawdown_r": -6.0,
+    "worst_losing_streak": 5,
+    "t_stat": -0.18,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E3/all": {
+   "pick": {
+    "trades": 4,
+    "win_rate": 0.0,
+    "avg_r": -1.123,
+    "total_r": -4.49,
+    "worst_drawdown_r": -4.49,
+    "worst_losing_streak": 4,
+    "t_stat": -49.19,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E3/ldn_ny": {
+   "pick": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.055,
+    "total_r": -1.05,
+    "worst_drawdown_r": -1.05,
+    "worst_losing_streak": 1,
+    "t_stat": 0.0,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E4/all": {
+   "pick": {
+    "trades": 22,
+    "win_rate": 0.273,
+    "avg_r": -0.709,
+    "total_r": -15.6,
+    "worst_drawdown_r": -15.6,
+    "worst_losing_streak": 5,
+    "t_stat": -3.58,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "A/E4/ldn_ny": {
+   "pick": {
+    "trades": 10,
+    "win_rate": 0.3,
+    "avg_r": -0.549,
+    "total_r": -5.49,
+    "worst_drawdown_r": -6.55,
+    "worst_losing_streak": 3,
+    "t_stat": -1.46,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E1/all": {
+   "pick": {
+    "trades": 16,
+    "win_rate": 0.25,
+    "avg_r": 0.115,
+    "total_r": 1.85,
+    "worst_drawdown_r": -7.61,
+    "worst_losing_streak": 6,
+    "t_stat": 0.19,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E1/ldn_ny": {
+   "pick": {
+    "trades": 7,
+    "win_rate": 0.429,
+    "avg_r": 0.761,
+    "total_r": 5.33,
+    "worst_drawdown_r": -2.36,
+    "worst_losing_streak": 2,
+    "t_stat": 0.83,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E2/all": {
+   "pick": {
+    "trades": 4,
+    "win_rate": 0.5,
+    "avg_r": 0.386,
+    "total_r": 1.54,
+    "worst_drawdown_r": -1.15,
+    "worst_losing_streak": 1,
+    "t_stat": 0.41,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E2/ldn_ny": {
+   "pick": {
+    "trades": 3,
+    "win_rate": 0.667,
+    "avg_r": 0.879,
+    "total_r": 2.64,
+    "worst_drawdown_r": -1.15,
+    "worst_losing_streak": 1,
+    "t_stat": 0.78,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E3/all": {
+   "pick": {
+    "trades": 4,
+    "win_rate": 0.75,
+    "avg_r": 0.398,
+    "total_r": 1.59,
+    "worst_drawdown_r": -1.06,
+    "worst_losing_streak": 1,
+    "t_stat": 0.82,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E3/ldn_ny": {
+   "pick": {
+    "trades": 2,
+    "win_rate": 1.0,
+    "avg_r": 0.875,
+    "total_r": 1.75,
+    "worst_drawdown_r": 0.0,
+    "worst_losing_streak": 0,
+    "t_stat": 30.68,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E4/all": {
+   "pick": {
+    "trades": 16,
+    "win_rate": 0.5,
+    "avg_r": 0.003,
+    "total_r": 0.05,
+    "worst_drawdown_r": -4.21,
+    "worst_losing_streak": 2,
+    "t_stat": 0.01,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "B/E4/ldn_ny": {
+   "pick": {
+    "trades": 7,
+    "win_rate": 0.571,
+    "avg_r": 0.225,
+    "total_r": 1.58,
+    "worst_drawdown_r": -2.28,
+    "worst_losing_streak": 2,
+    "t_stat": 0.4,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E1/all": {
+   "pick": {
+    "trades": 103,
+    "win_rate": 0.165,
+    "avg_r": -0.041,
+    "total_r": -4.26,
+    "worst_drawdown_r": -22.48,
+    "worst_losing_streak": 14,
+    "t_stat": -0.14,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E1/ldn_ny": {
+   "pick": {
+    "trades": 50,
+    "win_rate": 0.12,
+    "avg_r": -0.247,
+    "total_r": -12.37,
+    "worst_drawdown_r": -27.27,
+    "worst_losing_streak": 14,
+    "t_stat": -0.58,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E2/all": {
+   "pick": {
+    "trades": 70,
+    "win_rate": 0.214,
+    "avg_r": -0.28,
+    "total_r": -19.63,
+    "worst_drawdown_r": -34.46,
+    "worst_losing_streak": 10,
+    "t_stat": -0.97,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E2/ldn_ny": {
+   "pick": {
+    "trades": 35,
+    "win_rate": 0.229,
+    "avg_r": -0.025,
+    "total_r": -0.88,
+    "worst_drawdown_r": -19.47,
+    "worst_losing_streak": 7,
+    "t_stat": -0.05,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E3/all": {
+   "pick": {
+    "trades": 46,
+    "win_rate": 0.413,
+    "avg_r": -0.296,
+    "total_r": -13.6,
+    "worst_drawdown_r": -14.77,
+    "worst_losing_streak": 5,
+    "t_stat": -2.01,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E3/ldn_ny": {
+   "pick": {
+    "trades": 22,
+    "win_rate": 0.273,
+    "avg_r": -0.572,
+    "total_r": -12.58,
+    "worst_drawdown_r": -13.49,
+    "worst_losing_streak": 7,
+    "t_stat": -2.94,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E4/all": {
+   "pick": {
+    "trades": 103,
+    "win_rate": 0.456,
+    "avg_r": -0.4,
+    "total_r": -41.22,
+    "worst_drawdown_r": -41.22,
+    "worst_losing_streak": 7,
+    "t_stat": -3.64,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  },
+  "C/E4/ldn_ny": {
+   "pick": {
+    "trades": 50,
+    "win_rate": 0.44,
+    "avg_r": -0.503,
+    "total_r": -25.17,
+    "worst_drawdown_r": -25.47,
+    "worst_losing_streak": 4,
+    "t_stat": -3.65,
+    "signals_not_filled": 0
+   },
+   "test": {
+    "trades": 0
+   }
+  }
+ },
+ "chosen": "C/E1/all",
+ "win_rate_goal_met": false,
+ "checks": {
+  "trades": false,
+  "win_rate": false,
+  "both_halves": false,
+  "beats_random": false,
+  "without_top5": false,
+  "costs_x1_5": false
+ },
+ "passes": false,
+ "test_detail": {
+  "summary": {
+   "trades": 0
+  },
+  "avg_2021_22": null,
+  "avg_2023_24": null,
+  "random_avg": null,
+  "without_top5": null,
+  "avg_costs_x1_5": null
+ }
+}
