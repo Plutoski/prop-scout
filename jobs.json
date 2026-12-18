@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-18T03:32:15+00:00",
+ "scanned_at": "2026-12-18T12:58:54+00:00",
  "sources": [
   {
    "source": "Remotive",
-   "fetched": 96,
+   "fetched": 104,
    "error": null
   },
   {
@@ -156,36 +156,6 @@
     "fresh": 0
    },
    "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 16 days ago",
-   "first_seen": "2026-12-18T01:26:00+00:00"
-  },
-  {
-   "title": "Shipping Receiving and Inventory Clerks",
-   "company": "Turing Enterprise Inc.",
-   "url": "https://remoteOK.com/remote-jobs/remote-shipping-receiving-and-inventory-clerks-turing-enterprise-inc-1138875",
-   "source": "RemoteOK",
-   "location": "Remote",
-   "posted": "2026-12-11T16:00:22+00:00",
-   "tags": [
-    "design",
-    "education",
-    "coordinator",
-    "testing",
-    "web dev",
-    "exec",
-    "ops",
-    "full time",
-    "digital nomad"
-   ],
-   "group": "Annotation",
-   "score": 4,
-   "age_days": 6,
-   "score_parts": {
-    "role": 1,
-    "location": 1,
-    "level": 1,
-    "fresh": 1
-   },
-   "why": "'annotat' in the description; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
