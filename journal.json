@@ -179,6 +179,22 @@
    "r_jaybe": null,
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "GBPUSD",
+   "direction": "SELL",
+   "entry": 1.28089,
+   "stop": 1.28179,
+   "target": 1.27288,
+   "rr": 7.55,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-18 07:45:24.839639+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
