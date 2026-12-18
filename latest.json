@@ -1,10 +1,10 @@
 {
- "scanned_at": "2026-12-18T03:45:33+00:00",
+ "scanned_at": "2026-12-18T04:00:31+00:00",
  "results": [
   {
    "symbol": "EURUSD",
-   "price": 1.07342,
-   "as_of": "2026-12-18 03:30:00+00:00",
+   "price": 1.07331,
+   "as_of": "2026-12-18 03:45:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1.07411,
    "4h_swing_low_below": 1.07285,
@@ -31,17 +31,17 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 3.2x average; RR 35.0",
      "zone_formed": "2026-12-15 21:30:00+00:00",
-     "distance_in_daily_ranges": 0.7
+     "distance_in_daily_ranges": 0.72
     }
    ],
    "note": ""
   },
   {
    "symbol": "GBPUSD",
-   "price": 1.27948,
-   "as_of": "2026-12-18 03:30:00+00:00",
+   "price": 1.27939,
+   "as_of": "2026-12-18 03:45:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 1.28637,
+   "4h_swing_high_above": 1.27943,
    "4h_swing_low_below": 1.27288,
    "1h_sweep": {
     "type": "swept_low",
@@ -66,7 +66,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 10.8x average; RR 13.6",
      "zone_formed": "2026-12-16 07:00:00+00:00",
-     "distance_in_daily_ranges": 0.25
+     "distance_in_daily_ranges": 0.27
     },
     {
      "direction": "SELL",
@@ -83,7 +83,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 4.3x average; RR 22.4",
      "zone_formed": "2026-12-16 02:00:00+00:00",
-     "distance_in_daily_ranges": 0.58
+     "distance_in_daily_ranges": 0.59
     },
     {
      "direction": "SELL",
@@ -100,7 +100,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 46.1",
      "zone_formed": "2026-12-15 18:45:00+00:00",
-     "distance_in_daily_ranges": 0.94
+     "distance_in_daily_ranges": 0.95
     }
    ],
    "note": ""
@@ -108,7 +108,7 @@
   {
    "symbol": "AUDUSD",
    "price": 0.64654,
-   "as_of": "2026-12-18 03:30:00+00:00",
+   "as_of": "2026-12-18 03:45:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 0.65334,
    "4h_swing_low_below": 0.64412,
@@ -176,8 +176,8 @@
   },
   {
    "symbol": "XAUUSD",
-   "price": 3696.69995,
-   "as_of": "2026-12-17 22:30:00-05:00",
+   "price": 3697.8999,
+   "as_of": "2026-12-17 22:45:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3704.19995,
    "4h_swing_low_below": 3694.5,
@@ -193,8 +193,8 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 42.97,
-   "as_of": "2026-12-17 22:30:00-05:00",
+   "price": 42.98,
+   "as_of": "2026-12-17 22:45:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.175,
    "4h_swing_low_below": 42.96,
@@ -221,15 +221,15 @@
      },
      "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 4.6x average; RR 2.3",
      "zone_formed": "2026-12-17 21:30:00-05:00",
-     "distance_in_daily_ranges": 0.16
+     "distance_in_daily_ranges": 0.15
     }
    ],
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
    "symbol": "BTCUSD",
-   "price": 44603.07031,
-   "as_of": "2026-12-18 03:45:00+00:00",
+   "price": 44693.46875,
+   "as_of": "2026-12-18 04:00:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 46093.21875,
    "4h_swing_low_below": 43633.17969,
@@ -256,7 +256,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.5x average; RR 15.6",
      "zone_formed": "2026-12-17 23:00:00+00:00",
-     "distance_in_daily_ranges": 0.31
+     "distance_in_daily_ranges": 0.29
     },
     {
      "direction": "SELL",
@@ -273,7 +273,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 37.7",
      "zone_formed": "2026-12-13 10:00:00+00:00",
-     "distance_in_daily_ranges": 1.07
+     "distance_in_daily_ranges": 1.04
     },
     {
      "direction": "SELL",
@@ -290,15 +290,15 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.4x average; RR 57.7",
      "zone_formed": "2026-12-13 08:45:00+00:00",
-     "distance_in_daily_ranges": 1.12
+     "distance_in_daily_ranges": 1.09
     }
    ],
    "note": ""
   },
   {
    "symbol": "ETHUSD",
-   "price": 1424.30005,
-   "as_of": "2026-12-18 03:45:00+00:00",
+   "price": 1426.73999,
+   "as_of": "2026-12-18 04:00:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1465.30005,
    "4h_swing_low_below": 1422.96997,
@@ -321,7 +321,7 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 4.0x average; RR 6.4",
      "zone_formed": "2026-12-17 23:00:00+00:00",
-     "distance_in_daily_ranges": 0.44
+     "distance_in_daily_ranges": 0.42
     }
    ],
    "note": ""
