@@ -575,7 +575,7 @@ function edgeCard(){
   if (!e) return `<article class="trc" style="grid-column:1/-1"><h3>Edge Search <span class="verdict">No verdict yet</span></h3>
     <p>20 strategy versions with published evidence behind them (trend following, crypto momentum, a mean-reversion control) are being tested: picked on 2021–2026, then judged once on the years before 2021.</p></article>`;
   const fin = e.final || {}, names = Object.keys(fin), passed = (e.eligible || []).length;
-  const head = e.stage !== "final" ? `<span class="verdict">Picking done · final test pending</span>`
+  const head = e.stage !== "final" ? ((e.forwarded || []).length ? `<span class="verdict">Picking done · final test pending</span>` : `<span class="verdict no">Nothing passed picking: alerts off</span>`)
     : passed ? `<span class="verdict yes">${passed} passed: alerts on</span>` : `<span class="verdict no">Nothing passed: alerts off</span>`;
   const byName = Object.fromEntries((e.versions || []).map(v => [v.name, v]));
   const rows = [...(e.versions || [])].sort((a, b) => (b.t_daily ?? -99) - (a.t_daily ?? -99)).map(v => `<tr${(e.forwarded || []).includes(v.name) ? ' style="background:rgba(56,189,248,.08)"' : ""}>
@@ -593,7 +593,7 @@ function edgeCard(){
   return `<article class="trc" style="grid-column:1/-1"><h3>Edge Search ${head}</h3>
     <p>20 versions with published evidence behind them, fixed before any result was seen. Picked on 2021–2026 (daily-result t-stat, Deflated Sharpe ≥ ${e.dsr_min ?? 0.95} counting all ${e.n_trials ?? "–"} versions ever tried, overfitting check PBO ≤ ${e.pbo_max ?? 0.1}), then judged once on the years before 2021. Gold has little old data (gold token from late 2019); Solana is left out of the final test (history starts Aug 2020).</p>
     <div class="stats">${statBox("Versions", (e.versions || []).length)}${statBox("Passed picking", (e.versions || []).filter(v => v.candidate).length)}${statBox("Overfitting (PBO)", e.pbo == null ? "–" : PCT(e.pbo))}${statBox("Sent to final test", (e.forwarded || []).length)}${statBox("Final passes", passed)}</div>
-    ${noForward && e.stage === "final" ? "<p>No version passed every picking check, so nothing was sent to the final test.</p>" : ""}
+    ${!(e.forwarded || []).length ? `<p>No version passed every picking check${e.pbo != null && e.pbo > (e.pbo_max ?? 0.1) ? `, and the overfitting check failed (PBO ${PCT(e.pbo)} > ${PCT(e.pbo_max ?? 0.1)})` : ""}, so nothing was sent to the final test. The years before 2021 stay untouched.</p>` : ""}
     ${finals}
     <div class="sub">All versions on 2021–2026 (★ = sent to the final test)</div>
     <div class="tw"><table class="mt"><thead><tr><th>Version</th><th>Trades</th><th>Win rate</th><th>Avg</th><th>Worst run</th><th>t (daily)</th><th>All checks</th></tr></thead><tbody>${rows}</tbody></table></div></article>`;
