@@ -90,6 +90,18 @@ def test_journal_scores_a_finished_trade():
     assert e["status"] == "win" and e["r_hold"] > 1.8, e
 
 
+def test_malformed_or_killed_contest_sends_nothing():
+    import journal
+    j = {"entries": []}
+    for bad in ("x", [], {"passes": True, "chosen": "C/E3"}, {"passes": "yes", "chosen": "C/E3/all"},
+                {"passes": True, "chosen": "Z/E9/all"}):
+        assert notify.allowed_strategies({"alerts_from": []}, j, bad)[0] == []
+    losers = [{"strategy": "c", "symbol": "EURUSD", "direction": "BUY", "entry": i, "stop": 0,
+               "alerted": True, "r_hold": -1.1, "r_jaybe": -1.1} for i in range(journal.KILL_AFTER)]
+    assert notify.allowed_strategies({"alerts_from": []}, {"entries": losers},
+                                     {"passes": True, "chosen": "C/E3/all"})[0] == []
+
+
 def test_no_contest_keeps_alerts_paused():
     j = {"entries": []}
     assert notify.allowed_strategies({"alerts_from": []}, j, None)[0] == []
@@ -109,8 +121,11 @@ def test_passed_contest_alerts_chosen_version():
     real = seiden.analyze
     seiden.analyze = lambda *a, **k: {"setups": [fake]}
     try:
-        assert notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 03:00", tz="UTC")) == []
-        got = notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 10:00", tz="UTC"))
+        seen = {}
+        assert notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 03:00", tz="UTC"), seen) == []
+        # first seen out of session: still not sent later (matches the backtest)
+        assert notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 10:00", tz="UTC"), seen) == []
+        got = notify.contest_live(frames, ct, pd.Timestamp("2026-12-18 10:00", tz="UTC"), {})
     finally:
         seiden.analyze = real
     assert len(got) == 1 and got[0][1]["version"] == "C/E3/ldn_ny"

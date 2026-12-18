@@ -35,7 +35,8 @@ import scanner
 import seiden
 
 PERIODS = {
-    "pick": (pd.Timestamp("2024-12-01", tz="UTC"), pd.Timestamp("2026-12-16", tz="UTC")),
+    # ends 10 Dec so every trade has 8 days of later candles to finish (run on 18 Dec)
+    "pick": (pd.Timestamp("2024-12-01", tz="UTC"), pd.Timestamp("2026-12-11", tz="UTC")),
     "test": (pd.Timestamp("2021-01-01", tz="UTC"), pd.Timestamp("2024-12-01", tz="UTC")),
 }
 FETCH = {"pick": pd.Timestamp("2024-01-01", tz="UTC"), "test": pd.Timestamp("2020-01-01", tz="UTC")}
@@ -87,6 +88,7 @@ def apply_exit(setup, exit_, ctx):
     if costs.stop_too_tight(s["symbol"], entry, st):
         return None
     s["management"] = "jaybe" if exit_ == "E4" else "hold"
+    s["break_even_win_rate"] = round(costs.break_even_hit_rate(s["symbol"], entry, st, t), 3)
     return s
 
 
@@ -105,8 +107,8 @@ def collect(sym, d1, h1, m15, period):
     p0, p1 = PERIODS[period]
     start = max(p0, m15.index[0] + pd.Timedelta(days=bt.WARMUP_DAYS))
     seen, raw = set(), []
-    for open_ts in m15.index[(m15.index >= start) & (m15.index < p1)]:
-        t = open_ts + pd.Timedelta(minutes=15)
+    for open_ts in m15.index[(m15.index >= start) & (m15.index < p1 - pd.Timedelta(minutes=15))]:
+        t = open_ts + pd.Timedelta(minutes=15)                 # always < p1
         m = bt.closed_before(m15, t, pd.Timedelta(minutes=15), keep=pd.Timedelta(days=scanner.M15_DAYS + 1))
         h = bt.closed_before(h1, t, pd.Timedelta(hours=1), keep=bt.H1_KEEP)
         d = bt.closed_before(d1, t, pd.Timedelta(days=1), keep=pd.Timedelta(days=370))
@@ -152,7 +154,7 @@ def part(sym, d1, h1, m15, period):
         finally:
             costs.COST_MULT = 1.0
         rng = random.Random(f"{sym}-{period}-{vname(v)}")
-        rnd = [bt.compact(bt.resolve_all(bt.random_fakes(setups, m15u, rng), m15u, "hold"))
+        rnd = [bt.compact(bt.resolve_all(bt.random_fakes(setups, m15u, rng), m15u, mgmt))
                for _ in range(RANDOM_RUNS)] if period == "test" else []
         out["versions"][vname(v)] = {"rows": rows, "rows_cost15": rows15, "random": rnd}
     print(f"{sym} {period}: done in {time.time() - t0:.0f}s", flush=True)
@@ -177,12 +179,16 @@ def without_top(rows, share=0.05):
     return float(np.mean(rest)) if rest else None
 
 
-def merge(parts):
+EXPECTED_MARKETS = sorted(m for m in scanner.MARKETS if m != "XAGUSD")
+
+
+def merge(parts, expected=None):
     names = [vname(v) for v in VERSIONS]
-    table = {}
-    for n in names:
-        table[n] = {"pick": outcomes.summarize(_rows(parts, "pick", n)),
-                    "test": outcomes.summarize(_rows(parts, "test", n))}
+    table = {n: {"pick": outcomes.summarize(_rows(parts, "pick", n))} for n in names}
+    expected = sorted(expected if expected is not None else EXPECTED_MARKETS)
+    have = {per: sorted({p["symbol"] for p in parts if p["period"] == per and p.get("versions")})
+            for per in ("pick", "test")}
+    missing = sorted(set(expected) - set(have["pick"]) | set(expected) - set(have["test"]))
 
     def eligible(n, need_goal):
         p = table[n]["pick"]
@@ -206,6 +212,7 @@ def merge(parts):
 
     test = _rows(parts, "test", chosen)
     t = outcomes.summarize(test)
+    table[chosen]["test"] = t                 # only the chosen version is ever judged
     first = [r for r in test if pd.Timestamp(r["created"]) < HALF_SPLIT]
     second = [r for r in test if pd.Timestamp(r["created"]) >= HALF_SPLIT]
     rnd_avgs = []
@@ -229,7 +236,11 @@ def merge(parts):
         "without_top5": top is not None and top > 0,
         "costs_x1_5": c15 is not None and c15 > 0,
     }
-    report.update({"checks": checks, "passes": all(checks.values()),
+    if missing:
+        report["why"] = (f"missing results for {', '.join(missing)}, so it cannot pass "
+                         f"(every market must be in both periods)")
+    report["missing_markets"] = missing
+    report.update({"checks": checks, "passes": all(checks.values()) and not missing,
                    "test_detail": {"summary": t, "avg_2021_22": h1a, "avg_2023_24": h2a,
                                    "random_avg": rnd, "without_top5": top, "avg_costs_x1_5": c15}})
     print(f"Chosen on picking period: {chosen} (win-rate goal met: {bool(goal)}) "

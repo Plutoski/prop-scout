@@ -90,7 +90,7 @@ That makes 3 strategies × 4 exits × 2 = **24 versions**, all fixed before any 
 
 ### Choosing and judging
 
-- **Picking period:** 1 Dec 2024 – 15 Dec 2026. The version with the best average result after costs
+- **Picking period:** 1 Dec 2024 – 10 Dec 2026 (ends 8 days before the run so every trade can finish; changed from 15 Dec after review). The version with the best average result after costs
   that also has a win rate of 55% or more and at least 100 trades is picked. If none reaches 55%,
   the best average result with 100+ trades is picked and the report says the win-rate goal was
   missed.

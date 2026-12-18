@@ -93,7 +93,7 @@ GOOD_TEST = rows(130, "2021-01-05", 0.15, win=0.62) + rows(130, "2023-02-01", 0.
 def test_pick_highest_avg_with_55pct():
     pick = {"C/E3/all": rows(150, "2025-01-02", 0.2, win=0.6),
             "A/E1/all": rows(150, "2025-01-02", 0.6, win=0.3)}
-    r = c.merge(make_parts(pick, {"C/E3/all": GOOD_TEST}))
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {"C/E3/all": GOOD_TEST}))
     assert r["chosen"] == "C/E3/all" and r["win_rate_goal_met"]
     assert r["passes"], r["checks"]
 
@@ -101,7 +101,7 @@ def test_pick_highest_avg_with_55pct():
 def test_fallback_pick():
     pick = {"C/E3/all": rows(150, "2025-01-02", 0.0, win=0.45),
             "A/E1/all": rows(150, "2025-01-02", 0.4, win=0.3)}
-    r = c.merge(make_parts(pick, {}))
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {}))
     assert r["chosen"] == "A/E1/all" and not r["win_rate_goal_met"]
 
 
@@ -113,23 +113,43 @@ def test_each_check_can_fail():
         "both_halves": rows(130, "2021-01-05", 0.4, win=0.65) + rows(130, "2023-02-01", -0.35, win=0.6),
     }
     for check, test_rows in cases.items():
-        r = c.merge(make_parts(pick, {"C/E3/all": test_rows}))
+        r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {"C/E3/all": test_rows}))
         assert not r["checks"][check] and not r["passes"], (check, r["checks"])
-    r = c.merge(make_parts(pick, {"C/E3/all": GOOD_TEST}, rnd=0.5))
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {"C/E3/all": GOOD_TEST}, rnd=0.5))
     assert not r["checks"]["beats_random"] and not r["passes"]
     lucky = rows(130, "2021-01-05", -0.05, seed=3) + rows(130, "2023-02-01", -0.05, seed=4)
     lucky[0][2], lucky[1][2], lucky[2][2] = 40.0, 40.0, 40.0          # 3 huge wins carry it
-    r = c.merge(make_parts(pick, {"C/E3/all": lucky}))
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {"C/E3/all": lucky}))
     assert not r["checks"]["without_top5"]
-    r = c.merge(make_parts(pick, {"C/E3/all": GOOD_TEST},
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {"C/E3/all": GOOD_TEST},
                            test15={"C/E3/all": rows(130, "2021-01-05", -0.2, win=0.6)
                                    + rows(130, "2023-02-01", -0.2, win=0.6, seed=2)}))
     assert not r["checks"]["costs_x1_5"] and not r["passes"]
 
 
+def test_missing_market_cannot_pass():
+    pick = {"C/E3/all": rows(150, "2025-01-02", 0.2, win=0.6)}
+    r = c.merge(expected=["EURUSD", "GBPUSD"], parts=make_parts(pick, {"C/E3/all": GOOD_TEST}))
+    assert all(r["checks"].values()) and not r["passes"] and "GBPUSD" in r["why"]
+
+
+def test_only_chosen_is_judged():
+    pick = {"C/E3/all": rows(150, "2025-01-02", 0.2, win=0.6),
+            "A/E1/all": rows(150, "2025-01-02", -0.3, win=0.3)}
+    r = c.merge(expected=["EURUSD"], parts=make_parts(pick, {"C/E3/all": GOOD_TEST, "A/E1/all": GOOD_TEST}))
+    assert "test" in r["versions"]["C/E3/all"] and "test" not in r["versions"]["A/E1/all"]
+
+
+def test_e3_sell_geometry_and_break_even():
+    sell = dict(BUY, direction="SELL", entry=1.1000, stop=1.1011, target=1.0960, zone_far=1.1010)
+    s = c.apply_exit(sell, "E3", CTX)
+    assert abs(s["stop"] - 1.1015) < 1e-9 and abs(s["target"] - 1.0985) < 1e-9
+    assert 0.5 < s["break_even_win_rate"] < 0.6
+
+
 def test_merge_empty_version():
     pick = {"C/E3/all": rows(150, "2025-01-02", 0.2, win=0.6)}
-    r = c.merge(make_parts(pick, {}))
+    r = c.merge(expected=['EURUSD'], parts=make_parts(pick, {}))
     assert r["versions"]["B/E1/all"]["pick"]["trades"] == 0
     assert r["chosen"] == "C/E3/all"
 

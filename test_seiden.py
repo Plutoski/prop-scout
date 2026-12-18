@@ -17,6 +17,10 @@ def test_score_table():
     assert seiden.score(z, None, 0.5, 2.1)["total"] == 4.75
 
 
+def test_no_opposing_zone_scores_no_room():
+    assert seiden.score(Z, "up", 0.2, None)["parts"]["room"] == 0
+
+
 def test_wrong_third_scores_zero_curve():
     assert seiden.score(Z, "up", 0.9, 3.2)["parts"]["curve"] == 0
     assert seiden.score(dict(Z, kind="supply"), "down", 0.1, 3.2)["parts"]["curve"] == 0

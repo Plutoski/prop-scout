@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Win-rate goal: **55%**. Minimum trades: **100** in the picking period and in the test period.
-- Picking period: **1 Dec 2024 – 15 Dec 2026**. Test period: **1 Jan 2021 – 30 Nov 2024**. Fetch from **1 Jan 2020** for warm-up.
+- Picking period: **1 Dec 2024 – 10 Dec 2026** (was 15 Dec; changed so open trades can finish). Test period: **1 Jan 2021 – 30 Nov 2024**. Fetch from **1 Jan 2020** for warm-up.
 - Pass checks (test period, all required): ≥100 trades; win rate ≥ 0.55; avg R > 0 in **2021–22** and in **2023–24**; avg R ≥ random-entry avg R **+ 0.05**; avg R > 0 with the best **5%** of trades removed; avg R > 0 with costs **× 1.5**.
 - Seiden threshold: score **≥ 8 of 10**. Curve window: last **60** daily candles. Base: **1–6** candles.
 - E3 stop buffer: **0.5 × 1H ATR(14)** beyond the zone's far edge. Session filter: **07:00–17:00 UTC**.

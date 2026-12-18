@@ -13,7 +13,8 @@ not public):
   Trend          4H structure with the trade (2), ranging (1), against (0)    0-2
   Curve          demand in the lower third / supply in the upper third of
                  the last 60 days' daily range (1.5), middle third (0.5)      0-1.5
-  Profit zone    room to the nearest opposing zone >= 3x risk (1.5), >= 2x (0.75) 0-1.5
+  Profit zone    room to the nearest opposing zone >= 3x risk (1.5), >= 2x (0.75);
+                 no opposing zone found = 0 (no proven room)                  0-1.5
 
 Only zones scoring 8 or more are traded. Entry: limit at the near edge ("proximal").
 Stop: beyond the far edge ("distal") plus the cost. Own target: the nearest opposing
@@ -58,7 +59,7 @@ def zones(m15):
         height = abs(proximal - distal)
         if height <= 0:
             continue
-        # price must leave: 2x the zone's height within 3 candles
+        # price must leave: 2x the zone's height by the 3rd candle after the move
         away = (max(h[i:i + 4]) - proximal) if up else (proximal - min(l[i:i + 4]))
         if away < scanner.DEPART_X * height:
             continue
@@ -92,7 +93,7 @@ def score(z, trend_4h, curve_pos, room_r):
         parts["curve"] = 1.5 if curve_pos <= 1 / 3 else 0.5 if curve_pos <= 2 / 3 else 0
     else:
         parts["curve"] = 1.5 if curve_pos >= 2 / 3 else 0.5 if curve_pos >= 1 / 3 else 0
-    parts["room"] = (1.5 if room_r is None or room_r >= 3 else 0.75 if room_r >= 2 else 0)
+    parts["room"] = (0 if room_r is None else 1.5 if room_r >= 3 else 0.75 if room_r >= 2 else 0)
     return {"total": float(sum(parts.values())), "parts": parts}
 
 
@@ -112,7 +113,10 @@ def analyze(sym, d1, h1, m15):
     price = float(m15["Close"].iloc[-1])
     recent = d1.tail(CURVE_DAYS)
     lo, hi = float(recent["Low"].min()), float(recent["High"].max())
-    curve = (price - lo) / (hi - lo) if hi > lo else 0.5
+
+    def curve_of(level):                       # where the ZONE sits in the 60-day range
+        return (level - lo) / (hi - lo) if hi > lo else 0.5
+    curve = curve_of(price)
     adr = float((d1["High"] - d1["Low"]).tail(14).mean())
     trend = trend_4h(h1)
     zs = zones(m15)
@@ -133,7 +137,7 @@ def analyze(sym, d1, h1, m15):
                ((demand and x["proximal"] > entry) or (not demand and x["proximal"] < entry))]
         target = (min(opp) if demand else max(opp)) if opp else None
         room = abs(target - entry) / risk if target is not None else None
-        sc = score(z, trend, curve, room)
+        sc = score(z, trend, curve_of(z["proximal"]), room)
         if sc["total"] < MIN_SCORE:
             continue
         kept += 1

@@ -139,12 +139,29 @@ def load_contest():
         return None
 
 
+def valid_contest(ct):
+    """A contest result we can trust enough to act on."""
+    if not isinstance(ct, dict) or ct.get("passes") is not True or not isinstance(ct.get("chosen"), str):
+        return False
+    p = ct["chosen"].split("/")
+    return (len(p) == 3 and p[0] in ("A", "B", "C") and p[1] in ("E1", "E2", "E3", "E4")
+            and p[2] in ("all", "ldn_ny"))
+
+
+def contest_field(ct):
+    return "r_jaybe" if ct["chosen"].split("/")[1] == "E4" else "r_hold"
+
+
 def allowed_strategies(bt, j, ct=None):
     """Which strategies may send Telegram alerts, and why (plain words).
-    A contest winner that passed all six checks replaces everything else."""
-    if ct and ct.get("passes") and ct.get("chosen"):
-        return ["contest"], (f"contest winner {ct['chosen']} passed all six checks on "
-                             f"2021-2024 data it was never tuned on")
+    A contest winner that passed all six checks replaces everything else, until the
+    day-one rule (journal.killed) stops it."""
+    if valid_contest(ct):
+        if not journal.killed(j, "c", contest_field(ct)):
+            return ["contest"], (f"contest winner {ct['chosen']} passed all six checks on "
+                                 f"2021-2024 data it was never tuned on")
+        return [], (f"contest winner {ct['chosen']} stopped by the day-one rule (live average "
+                    f"below 0 after {journal.KILL_AFTER} alerts)")
     if bt is None:
         allowed, why = ["A_strict"], "no backtest yet, so strict Strategy A alerts are sent as before"
     else:
@@ -198,29 +215,39 @@ def refine_brief():
             "trend_holdout": r.get("trend_holdout"), "verdict": r.get("verdict")}
 
 
-def contest_live(frames_by_sym, ct, now):
-    """Live setups for the contest winner: its strategy's signals with its exit and
-    session rules. Returns [(symbol, setup)]."""
+def contest_live(frames_by_sym, ct, now, first_seen):
+    """Live setups for the contest winner, built exactly like the backtest: closed
+    candles only, its strategy's signals, its exit, and its session rule applied to
+    the FIRST time each zone signalled (first_seen is updated in place).
+    Returns [(symbol, setup)]."""
     strat, exit_, session = ct["chosen"].split("/")
-    if not contest.in_session(now, session):
-        return []
     out = []
     for sym, (d1, h1, m15) in frames_by_sym.items():
-        if strat == "A":
-            raw = [x for x in scanner.analyze(sym, d1, h1, m15)["setups"] if contest.is_strict_a(x)]
-        elif strat == "B":
-            raw = jaybe.analyze(sym, h1, m15)["setups"]
-        else:
-            raw = seiden.analyze(sym, d1, h1, m15)["setups"]
-        if not raw:
-            continue
-        ctx = contest.exit_context(h1, float(m15["Close"].iloc[-1]))
-        for x in raw:
-            e = contest.apply_exit(dict(x, symbol=sym), exit_, ctx)
-            if e:
-                e["version"] = ct["chosen"]
-                e["rr"] = round(costs.rr_after_costs(sym, e["entry"], e["stop"], e["target"]), 2)
-                out.append((sym, e))
+        try:
+            m15c, h1c = m15.iloc[:-1], h1.iloc[:-1]        # drop the candle still forming
+            if len(m15c) < 100 or len(h1c) < 100:
+                continue
+            if strat == "A":
+                raw = [x for x in scanner.analyze(sym, d1, h1c, m15c)["setups"] if contest.is_strict_a(x)]
+            elif strat == "B":
+                raw = jaybe.analyze(sym, h1c, m15c)["setups"]
+            else:
+                raw = seiden.analyze(sym, d1, h1c, m15c)["setups"]
+            if not raw:
+                continue
+            ctx = contest.exit_context(h1c, float(m15c["Close"].iloc[-1]))
+            for x in raw:
+                key = f"{strat}|{sym}|{x['direction']}|{x['zone_formed']}"
+                first = first_seen.setdefault(key, now.isoformat())
+                if not contest.in_session(first, session):
+                    continue
+                e = contest.apply_exit(dict(x, symbol=sym), exit_, ctx)
+                if e:
+                    e["version"] = ct["chosen"]
+                    e["rr"] = round(costs.rr_after_costs(sym, e["entry"], e["stop"], e["target"]), 2)
+                    out.append((sym, e))
+        except Exception as err:                # one market must not stop the scan
+            print(f"contest_live {sym}: skipped ({err})")
     return out
 
 
@@ -272,6 +299,10 @@ def scan_once():
     bt = load_backtest()
     ct = load_contest()
     allowed, why = allowed_strategies(bt, j, ct)
+    first_seen = j.setdefault("contest_first_seen", {})
+    cutoff = (now - pd.Timedelta(days=3)).isoformat()
+    for k in [k for k, v in first_seen.items() if v < cutoff]:
+        del first_seen[k]
     sent = load_sent()
     picks = []
     contest_signals = []
@@ -279,8 +310,10 @@ def scan_once():
         picks += [(k, t, r_s) for k, t, r_s in new_signals(results, sent, with_setup=True)]
     if "contest" in allowed:
         price_of = {r["symbol"]: r for r in results if "error" not in r}
-        for sym, s in contest_live(frames_by_sym, ct, now):
-            contest_signals.append(dict(s, symbol=sym, created=str(s.get("created", now))))
+        for sym, s in contest_live(frames_by_sym, ct, now, first_seen):
+            s = dict(s, strategy_label=s["strategy"])
+            journal.add(j, sym, dict(s, strategy="c"), now, True, alerted=False)
+            contest_signals.append(dict(s, symbol=sym))
             k = f"contest|{s['version']}|{sym}|{s['direction']}|{s['entry']}"
             if k not in sent and sym in price_of:
                 picks.append((k, format_signal(price_of[sym], s), (sym, s)))
@@ -301,7 +334,7 @@ def scan_once():
     for key, text, (sym, s) in picks:
         if send(text):                    # only remember setups that really arrived
             sent[key] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            journal.mark_alerted(j, sym, s)
+            journal.mark_alerted(j, sym, dict(s, strategy="c") if s.get("version") else s)
             delivered += 1
     journal.save(j)
     with open(SENT_FILE, "w") as f:

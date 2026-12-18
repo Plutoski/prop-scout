@@ -81,7 +81,7 @@ def update(j, m15_by_sym):
 def summary(j):
     """Per strategy: all setups, strict ones, and the ones actually alerted."""
     out = {}
-    for strat in ("A", "B"):
+    for strat in ("A", "B", "c"):        # c = the contest winner
         es = [e for e in j["entries"] if e["strategy"] == strat]
         for name, group in (("all", es), ("strict", [e for e in es if e["strict"]]),
                             ("alerted", [e for e in es if e["alerted"]])):
@@ -94,8 +94,8 @@ def summary(j):
     return out
 
 
-def killed(j, strategy):
+def killed(j, strategy, field="r_hold"):
     """True if this strategy's live alerts have failed the day-one rule."""
-    done = [e["r_hold"] for e in j["entries"]
-            if e["strategy"] == strategy and e["alerted"] and e["r_hold"] is not None]
+    done = [e[field] for e in j["entries"]
+            if e["strategy"] == strategy and e["alerted"] and e.get(field) is not None]
     return len(done) >= KILL_AFTER and sum(done) / len(done) < 0
