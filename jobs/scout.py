@@ -143,10 +143,12 @@ def score_job(j, now=None):
         return None
     if has(title, P.OTHER_LANGUAGES):
         return None
-    open_to_you = has(loc + " " + body[:600], P.OPEN_TO_YOU)
+    open_to_you = [w for w in has(loc + " " + body[:600], P.OPEN_TO_YOU)
+                   if w != "africa" or re.search(r"(?<!south )africa", loc + " " + body[:600])]
     worldwide = has(loc, P.WORLDWIDE_WORDS) or not loc.strip() or loc.strip() in ("remote", "anywhere")
-    restricted = has(loc + " " + title, P.RESTRICTED_WORDS)
-    if restricted and not (worldwide or open_to_you):
+    if has(title, P.RESTRICTED_WORDS):
+        return None                       # "US ONLY" in the title beats "Anywhere" in the location
+    if has(loc, P.RESTRICTED_WORDS) and not (worldwide or open_to_you):
         return None
     if not (worldwide or open_to_you):
         # a named place that isn't worldwide/Africa/EMEA (e.g. "USA", "Germany", "Americas")
@@ -165,7 +167,7 @@ def score_job(j, now=None):
             break
     if not group:
         for g, words in P.ROLE_GROUPS.items():
-            b = has(body, words)
+            b = has(body, [w for w in words if w in P.DESCRIPTION_OK])
             if b:
                 group, role_pts, hit = g, 1, b[0]
                 break

@@ -84,6 +84,28 @@ def test_parsers_read_each_source():
     assert scout.from_himalayas(hima)[0]["location"] == "Worldwide"
 
 
+def test_us_only_in_title_beats_anywhere_location():
+    # real We Work Remotely posts from the first run
+    assert scout.score_job(mk("Intuit TurboTax, Customer Support Representative (US-REMOTE)",
+                              location="Anywhere in the World"), NOW) is None
+    assert scout.score_job(mk("US ONLY! REMOTE- Customer Service! $16+/hour",
+                              location="Anywhere in the World"), NOW) is None
+    assert scout.score_job(mk("Native Australian English Speakers - Remote Freelance Projects",
+                              location="Worldwide"), NOW) is None
+
+
+def test_south_africa_is_not_open_to_nigeria():
+    assert scout.score_job(mk("Legal File Management Assistant",
+                              location="Brazil, South Africa, United States"), NOW) is None
+
+
+def test_generic_word_in_description_does_not_match():
+    # real first-run false matches: a trader and a clerk whose text mentioned "researcher" / "llm"
+    assert scout.score_job(mk("DeFi Trader", description="work with our researcher team"), NOW) is None
+    assert scout.score_job(mk("Shipping Receiving and Inventory Clerks", location="Remote",
+                              description="LLM company warehouse"), NOW) is None
+
+
 def test_same_job_on_two_boards_is_one_job():
     a = mk("AI Trainer"); b = dict(a); b["source"] = "Other"
     assert scout.key(a) == scout.key(b)

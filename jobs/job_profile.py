@@ -43,13 +43,21 @@ OTHER_LANGUAGES = [
 
 # ---- Location: remote worldwide. Regions you can work from count as a match ----
 WORLDWIDE_WORDS = ["worldwide", "anywhere", "global", "international", "remote (any", "all countries"]
-OPEN_TO_YOU = ["nigeria", "africa", "emea", "lagos"]
+OPEN_TO_YOU = ["nigeria", "africa", "emea", "lagos"]   # "south africa" alone does not count
 # phrases that mean "only people in this place" (dropped unless it also says worldwide/Africa)
 RESTRICTED_WORDS = [
     "usa only", "us only", "u.s. only", "united states only", "us-based", "us based",
     "must be located in the us", "must reside in the us", "uk only", "eu only", "europe only",
     "canada only", "australia only", "north america only", "latam only", "india only",
+    "us-remote", "us remote", "(us)", "[us]", "us citizens", "uk-based", "uk based",
+    "native australian", "native american english", "native british", "native canadian",
+    "native us ", "native uk ",
 ]
+
+# Words in the description alone only count for these AI-data roles (a job that just
+# mentions "writer" or "llm" somewhere in its text is usually something else)
+DESCRIPTION_OK = ["ai trainer", "ai training", "rlhf", "annotat", "data label", "labeling",
+                  "labelling", "ai evaluator", "model evaluat", "rater", "ai tutor"]
 
 # ---- Good signs for your level ----
 LEVEL_WORDS = ["entry level", "entry-level", "junior", "no experience", "part-time", "part time",
