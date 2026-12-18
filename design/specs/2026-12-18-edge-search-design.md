@@ -148,6 +148,18 @@ stays.
 - **Funding family:** same bars as everyone else; stated up front that it may not reach 50
   final-period trades and so may not qualify.
 
+## Public use (user, 18 Dec: "the best that I can ship for public use")
+
+The site and alerts will be used by the public, so:
+- Every page and every alert carries a short plain notice: research tool, not financial
+  advice, past results do not guarantee future results, costs are estimates, the user decides
+  and places every trade.
+- Win chances are always labelled as estimates from past data with their source (model /
+  table / plain win rate) and the number of past trades behind them.
+- Failed strategies are shown as failed, never hidden. No profit claims beyond the measured
+  numbers.
+- No referral links or calls to sign up anywhere in the scanner pages.
+
 ## Left to the builder
 
 Exact indicator settings within the stated grids, max-hold per timeframe, traits list for the
