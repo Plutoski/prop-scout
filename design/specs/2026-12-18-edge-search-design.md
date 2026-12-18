@@ -42,6 +42,15 @@ Agreed in conversation:
   judgement after changing rules.
 - A result that depends on one market, one year, or a handful of huge trades.
 
+## Revision after deep research (18 Dec 2026)
+
+Evidence report: `reports/Evidence based trading edges.md`. User chose: drop 15m, keep 1h.
+The families and gates below are narrowed to 20 versions (trend, crypto long-only trend,
+crypto momentum, mean-reversion control); funding and zone families are removed; stronger
+luck checks (Deflated Sharpe, PBO, block bootstrap, Holm), an "inconclusive" verdict, and a
+fairer win-chance calibration test are added. Exact rules: Revision 1 in
+`design/plans/2026-12-18-edge-search.md`, which overrides this section's older details.
+
 ## Strategy families (fixed before any result is seen)
 
 Each family has a small, pre-set parameter grid (at most 3 settings per family per

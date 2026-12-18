@@ -10,6 +10,28 @@
 
 **Spec:** `design/specs/2026-12-18-edge-search-design.md`
 
+## Revision 1 — after deep research (18 Dec 2026). THIS SECTION OVERRIDES ANY LINE BELOW THAT CONFLICTS.
+
+Source: `reports/Evidence based trading edges.md` (15 changes). User decision: **drop 15m, keep 1h.**
+
+- **Timeframes:** `1h`, `4h`, `1d` (15m removed). 1h is kept by user choice; evidence for 1h is weak, so it counts fully in the trial total.
+- **Versions (20, fixed now, before any result):**
+  - `trend/{1h,4h,1d}/{20,55,ens}` (9). `ens` = enter when ≥2 of the N=20/55/100 channels break on the same bar; exit `trail_donchian:` midpoint of the 55 channel (N//2 = 27). Stop 2×ATR(20). Long and short.
+  - `trend_long/1d/{55,ens}` (2): crypto only, BUY signals only.
+  - `xmom/1d/{7,14,21}` (3): crypto only; rank 7 coins by L-day return; long top 2, short bottom 2; rebalance and hold 7 bars; stop 3×ATR(20). Run all 7 weekday offsets; a version's result = average across offsets, and it must be positive in ≥5 of 7 offsets.
+  - `meanrev/{1h,4h,1d}/{5,10}` (6): RSI(2) < X & close > SMA200 → BUY; RSI(2) > 100−X & close < SMA200 → SELL; stop fixed 2.5×ATR(20); exit `sma:5`, max 10 bars. **Pre-registered expectation: fail** (low-prior control).
+  - Removed: funding family (log funding z-score as an info column only on crypto signals if data exists; not used in gates/model), forex+gold momentum group, `trend_zone`, `meanrev_zone`.
+- **Random baselines:** long-short versions → random direction at the same times (as before) and also shuffled times; long-only versions → same number of long trades at random entry times within the same period, same stop/exit/max hold.
+- **Picking statistic:** build a calendar-day matrix of R per version (all markets pooled, 0 on flat days). Rank by the daily-series t-stat (replaces avg_r × √trades). All existing picking gates stay (≥100 trades, avg R > 0, both halves, beats random ≥0.05R, without top 5%, max DD ≤ 20R, groups). Additionally, before forwarding: **Deflated Sharpe ≥ 0.95** per forwarded version with N = total trial count, and **PBO ≤ 0.10** (CSCV, S = 16) across all 20 versions; if PBO fails, forward nothing.
+- **Trial count** written to `edge.json`: 20 (this run) + 24 (A/B/C contest) + 36 (Varis refine) + 2 (2-year backtest) = **82**. DSR uses N = 82.
+- **Final stage:** stationary block bootstrap over calendar days (mean block 10 days; replications 5000, check p stable across seeds 0 and 1), Holm over the ≤3 forwarded versions at α = 0.05. **MinTRL check:** if pre-2021 data is shorter than MinTRL computed from the picking Sharpe × 0.5, or < 50 trades → verdict `inconclusive` (alerts stay off, site says so). Verdicts: `pass` / `fail` / `inconclusive`.
+- **Costs in final period:** crypto before 2020-01-01 uses cost × 1.5 as base and × 2.0 as the stress test; forex/gold keep × 1.0 base and × 1.5 stress.
+- **Max hold:** 1h 120 bars, 4h 90 bars, 1d 60 bars.
+- **Win chance:** traits as before, but drop `london_ny` on 1d versions (5 traits). Fit on 2021–26 with time-ordered data only. Calibration on the final period: 5–8 equal-count bins with ≥30 trades each; a bin passes if its Wilson 95% interval contains its mean prediction; all bins must pass; Brier skill score vs plain win rate > 0 with block-bootstrap 5% lower bound > 0. Order fixed: model → table → plain; every attempt logged in `edge.json`. Estimates from < 30 trades are shrunk toward the version's base rate.
+- **Display:** "Win chance 41% (range 35–48%, 212 past trades, model) · break-even at this target 33% · expected +0.3R". Range = Wilson 95% interval using the effective sample size of the bin the trade falls in.
+- **Site:** also state that gold is barely tested before 2021 (PAXG from late 2019).
+- **Test updates:** `test_60_versions_unique` → `test_20_versions_unique`; judge tests cover daily-matrix t-stat, DSR, PBO, Holm, inconclusive; winchance tests cover Wilson-bin calibration.
+
 ## Global Constraints
 
 - Picking period 2021-01-01 to 2026-12-10 (end exclusive 2026-12-11). Final period: everything before 2021-01-01; final data is never loaded in pick mode.
