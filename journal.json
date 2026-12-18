@@ -518,6 +518,24 @@
    "created": "2026-12-18 14:28:30.517676+00:00",
    "status": "pending",
    "r_hold": null,
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.04289,
+   "stop": 0.04254,
+   "target": 0.04592,
+   "rr": 7.75,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-18 14:31:00.750565+00:00",
+   "status": "pending",
+   "r_hold": null,
    "r_jaybe": null
   }
  ],
