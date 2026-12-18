@@ -1,10 +1,10 @@
 {
- "scanned_at": "2026-12-18T19:53:26+00:00",
+ "scanned_at": "2026-12-18T20:01:16+00:00",
  "results": [
   {
    "symbol": "EURUSD",
-   "price": 1.0686,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1.06883,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1.07481,
    "4h_swing_low_below": 1.06655,
@@ -20,8 +20,8 @@
   },
   {
    "symbol": "GBPUSD",
-   "price": 1.27856,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1.27863,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1.27943,
    "4h_swing_low_below": 1.27288,
@@ -52,7 +52,7 @@
      "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 3.7x average; RR 6.6 after costs",
      "zone_formed": "2026-12-18 14:00:00+00:00",
      "zone_far": 1.28084,
-     "distance_in_daily_ranges": 0.22,
+     "distance_in_daily_ranges": 0.21,
      "tp1": 1.27908,
      "entry_zone": [
       1.28,
@@ -79,7 +79,7 @@
      "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 3.9x average; RR 7.6 after costs",
      "zone_formed": "2026-12-18 07:15:00+00:00",
      "zone_far": 1.28171,
-     "distance_in_daily_ranges": 0.35,
+     "distance_in_daily_ranges": 0.34,
      "tp1": 1.27999,
      "entry_zone": [
       1.28089,
@@ -106,7 +106,7 @@
      "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 4.3x average; RR 17.0 after costs",
      "zone_formed": "2026-12-16 02:00:00+00:00",
      "zone_far": 1.28366,
-     "distance_in_daily_ranges": 0.7,
+     "distance_in_daily_ranges": 0.69,
      "tp1": 1.28278,
      "entry_zone": [
       1.28324,
@@ -187,8 +187,8 @@
   },
   {
    "symbol": "XAUUSD",
-   "price": 3671.6001,
-   "as_of": "2026-12-18 14:30:00-05:00",
+   "price": 3671.5,
+   "as_of": "2026-12-18 14:45:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3676.69995,
    "4h_swing_low_below": 3662.8999,
@@ -204,26 +204,26 @@
      "strategy": "A",
      "direction": "SELL",
      "entry": 3684.69995,
-     "stop": 3694.71006,
+     "stop": 3691.19012,
      "target": 3662.8999,
-     "rr": 2.07,
-     "rr_gross": 2.18,
-     "break_even_win_rate": 0.326,
-     "score": 3,
+     "rr": 3.14,
+     "rr_gross": 3.36,
+     "break_even_win_rate": 0.242,
+     "score": 4,
      "score_parts": {
       "trend": 2,
       "sweep": 0,
       "zone": 1,
-      "rr": 0
+      "rr": 1
      },
-     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 2.1 after costs",
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 3.1 after costs",
      "zone_formed": "2026-12-18 03:45:00-05:00",
-     "zone_far": 3693.80005,
+     "zone_far": 3690.6001,
      "distance_in_daily_ranges": 0.13,
-     "tp1": 3674.68984,
+     "tp1": 3678.20978,
      "entry_zone": [
       3684.69995,
-      3693.80005
+      3690.6001
      ],
      "time_limit_hours": 48
     }
@@ -232,8 +232,8 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 43.035,
-   "as_of": "2026-12-18 14:30:00-05:00",
+   "price": 43.06,
+   "as_of": "2026-12-18 14:45:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.175,
    "4h_swing_low_below": 42.96,
@@ -249,15 +249,15 @@
   },
   {
    "symbol": "BTCUSD",
-   "price": 45477.67188,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 45689.55078,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 46089.25,
-   "4h_swing_low_below": 43638.19922,
+   "4h_swing_high_above": 46093.21875,
+   "4h_swing_low_below": 45638.80859,
    "1h_sweep": {
-    "type": "swept_high",
-    "level": 45803.96094,
-    "time": "2026-12-18 19:00:00+00:00"
+    "type": "swept_low",
+    "level": 45070.46094,
+    "time": "2026-12-18 16:00:00+00:00"
    },
    "fresh_15m_zones": 4,
    "zones_dropped": "of the fresh 15m zones: 1 against the daily trend, 1 stop too tight for trading costs",
@@ -266,53 +266,53 @@
      "strategy": "A",
      "direction": "SELL",
      "entry": 48193.39844,
-     "stop": 48315.6875,
-     "target": 43638.19922,
-     "rr": 29.71,
-     "rr_gross": 37.25,
-     "break_even_win_rate": 0.033,
-     "score": 6,
+     "stop": 48314.26953,
+     "target": 45638.80859,
+     "rr": 16.73,
+     "rr_gross": 21.13,
+     "break_even_win_rate": 0.056,
+     "score": 4,
      "score_parts": {
       "trend": 2,
-      "sweep": 2,
+      "sweep": 0,
       "zone": 1,
       "rr": 1
      },
-     "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 2.0x average; RR 29.7 after costs",
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 16.7 after costs",
      "zone_formed": "2026-12-13 10:00:00+00:00",
-     "zone_far": 48304.57031,
-     "distance_in_daily_ranges": 0.97,
-     "tp1": 48071.10938,
+     "zone_far": 48303.28125,
+     "distance_in_daily_ranges": 0.9,
+     "tp1": 48072.52735,
      "entry_zone": [
       48193.39844,
-      48304.57031
+      48303.28125
      ],
      "time_limit_hours": 48
     },
     {
      "strategy": "A",
      "direction": "SELL",
-     "entry": 49499.85156,
-     "stop": 49884.91602,
-     "target": 43638.19922,
-     "rr": 14.05,
-     "rr_gross": 15.22,
-     "break_even_win_rate": 0.066,
-     "score": 6,
+     "entry": 49501.53125,
+     "stop": 49888.15977,
+     "target": 45638.80859,
+     "rr": 9.2,
+     "rr_gross": 9.99,
+     "break_even_win_rate": 0.098,
+     "score": 4,
      "score_parts": {
       "trend": 2,
-      "sweep": 2,
+      "sweep": 0,
       "zone": 1,
       "rr": 1
      },
-     "why": "daily trend down; 1H liquidity swept; fresh 15m supply zone, move 2.8x average; RR 14.0 after costs",
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.7x average; RR 9.2 after costs",
      "zone_formed": "2026-12-10 01:30:00+00:00",
-     "zone_far": 49849.91016,
-     "distance_in_daily_ranges": 1.44,
-     "tp1": 49114.7871,
+     "zone_far": 49853.01172,
+     "distance_in_daily_ranges": 1.37,
+     "tp1": 49114.90273,
      "entry_zone": [
-      49499.85156,
-      49849.91016
+      49501.53125,
+      49853.01172
      ],
      "time_limit_hours": 48
     }
@@ -321,31 +321,31 @@
   },
   {
    "symbol": "ETHUSD",
-   "price": 1493.37,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1498.40002,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 1495.59998,
-   "4h_swing_low_below": 1480.22998,
+   "4h_swing_high_above": 1503.72998,
+   "4h_swing_low_below": 1477.23999,
    "1h_sweep": {
     "type": "swept_high",
-    "level": 1503.80005,
-    "time": "2026-12-18 19:00:00+00:00"
+    "level": 1503.72998,
+    "time": "2026-12-18 18:00:00+00:00"
    },
-   "fresh_15m_zones": 3,
-   "zones_dropped": "of the fresh 15m zones: 3 against the daily trend",
+   "fresh_15m_zones": 4,
+   "zones_dropped": "of the fresh 15m zones: 4 against the daily trend",
    "setups": [],
    "note": ""
   },
   {
    "symbol": "SOLUSD",
-   "price": 57.48,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 57.59,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 58.26,
-   "4h_swing_low_below": 56.87,
+   "4h_swing_high_above": 58.25,
+   "4h_swing_low_below": 56.84,
    "1h_sweep": {
     "type": "swept_low",
-    "level": 56.54,
+    "level": 56.51,
     "time": "2026-12-18 16:00:00+00:00"
    },
    "fresh_15m_zones": 4,
@@ -356,10 +356,10 @@
      "direction": "SELL",
      "entry": 58.81,
      "stop": 58.953,
-     "target": 56.87,
-     "rr": 9.96,
-     "rr_gross": 13.57,
-     "break_even_win_rate": 0.091,
+     "target": 56.84,
+     "rr": 10.12,
+     "rr_gross": 13.78,
+     "break_even_win_rate": 0.09,
      "score": 6,
      "score_parts": {
       "trend": 2,
@@ -367,10 +367,10 @@
       "zone": 3,
       "rr": 1
      },
-     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 9.1x average; RR 10.0 after costs",
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 9.7x average; RR 10.1 after costs",
      "zone_formed": "2026-12-10 22:30:00+00:00",
      "zone_far": 58.94,
-     "distance_in_daily_ranges": 0.39,
+     "distance_in_daily_ranges": 0.36,
      "tp1": 58.667,
      "entry_zone": [
       58.81,
@@ -381,12 +381,12 @@
     {
      "strategy": "A",
      "direction": "SELL",
-     "entry": 60.15,
-     "stop": 60.678,
-     "target": 56.87,
-     "rr": 5.61,
-     "rr_gross": 6.21,
-     "break_even_win_rate": 0.151,
+     "entry": 60.14,
+     "stop": 60.668,
+     "target": 56.84,
+     "rr": 5.64,
+     "rr_gross": 6.25,
+     "break_even_win_rate": 0.15,
      "score": 6,
      "score_parts": {
       "trend": 2,
@@ -396,12 +396,12 @@
      },
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 6.4x average; RR 5.6 after costs",
      "zone_formed": "2026-12-10 14:45:00+00:00",
-     "zone_far": 60.63,
-     "distance_in_daily_ranges": 0.79,
-     "tp1": 59.622,
+     "zone_far": 60.62,
+     "distance_in_daily_ranges": 0.75,
+     "tp1": 59.612,
      "entry_zone": [
-      60.15,
-      60.63
+      60.14,
+      60.62
      ],
      "time_limit_hours": 48
     }
@@ -410,11 +410,11 @@
   },
   {
    "symbol": "XRPUSD",
-   "price": 0.769,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.7718,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 0.7852,
-   "4h_swing_low_below": 0.7601,
+   "4h_swing_high_above": 0.7854,
+   "4h_swing_low_below": 0.7717,
    "1h_sweep": {
     "type": "swept_low",
     "level": 0.7545,
@@ -427,15 +427,15 @@
   },
   {
    "symbol": "BNBUSD",
-   "price": 442.42001,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 443.89001,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 446.60001,
    "4h_swing_low_below": 436.34,
    "1h_sweep": {
     "type": "swept_low",
-    "level": 434.60999,
-    "time": "2026-12-18 15:00:00+00:00"
+    "level": 430.82001,
+    "time": "2026-12-18 14:00:00+00:00"
    },
    "fresh_15m_zones": 4,
    "zones_dropped": "of the fresh 15m zones: 2 against the daily trend, 1 stop too tight for trading costs",
@@ -459,7 +459,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.9x average; RR 10.4 after costs",
      "zone_formed": "2026-12-09 17:15:00+00:00",
      "zone_far": 462.73001,
-     "distance_in_daily_ranges": 0.91,
+     "distance_in_daily_ranges": 0.84,
      "tp1": 458.99201,
      "entry_zone": [
       460.95001,
@@ -472,8 +472,8 @@
   },
   {
    "symbol": "DOGEUSD",
-   "price": 0.04737,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.0475,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "range",
    "4h_swing_high_above": 0.04794,
    "4h_swing_low_below": 0.04722,
@@ -485,33 +485,6 @@
    "fresh_15m_zones": 3,
    "zones_dropped": "of the fresh 15m zones: 1 too far from price",
    "setups": [
-    {
-     "strategy": "A",
-     "direction": "BUY",
-     "entry": 0.04439,
-     "stop": 0.04424,
-     "target": 0.04794,
-     "rr": 18.54,
-     "rr_gross": 23.05,
-     "break_even_win_rate": 0.051,
-     "score": 7,
-     "score_parts": {
-      "trend": 1,
-      "sweep": 2,
-      "zone": 3,
-      "rr": 1
-     },
-     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 6.0x average; RR 18.5 after costs",
-     "zone_formed": "2026-12-17 01:30:00+00:00",
-     "zone_far": 0.04425,
-     "distance_in_daily_ranges": 1.12,
-     "tp1": 0.04454,
-     "entry_zone": [
-      0.04425,
-      0.04439
-     ],
-     "time_limit_hours": 48
-    },
     {
      "strategy": "A",
      "direction": "BUY",
@@ -531,11 +504,38 @@
      "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 5.0x average; RR 8.0 after costs",
      "zone_formed": "2026-12-18 14:15:00+00:00",
      "zone_far": 0.04525,
-     "distance_in_daily_ranges": 0.71,
+     "distance_in_daily_ranges": 0.76,
      "tp1": 0.04575,
      "entry_zone": [
       0.04525,
       0.04549
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.04439,
+     "stop": 0.04424,
+     "target": 0.04794,
+     "rr": 18.54,
+     "rr_gross": 23.05,
+     "break_even_win_rate": 0.051,
+     "score": 6,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 5.9x average; RR 18.5 after costs",
+     "zone_formed": "2026-12-17 01:30:00+00:00",
+     "zone_far": 0.04425,
+     "distance_in_daily_ranges": 1.17,
+     "tp1": 0.04454,
+     "entry_zone": [
+      0.04425,
+      0.04439
      ],
      "time_limit_hours": 48
     }
@@ -544,14 +544,14 @@
   },
   {
    "symbol": "ADAUSD",
-   "price": 0.12959,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.12999,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 0.13112,
+   "4h_swing_high_above": 0.13119,
    "4h_swing_low_below": 0.12793,
    "1h_sweep": {
     "type": "swept_high",
-    "level": 0.13043,
+    "level": 0.13046,
     "time": "2026-12-18 18:00:00+00:00"
    },
    "fresh_15m_zones": 3,
@@ -573,8 +573,8 @@
     "bos_at": "2026-12-18 14:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 1.0686,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1.06883,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -589,8 +589,8 @@
     "bos_at": "2026-12-18 14:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 1.27856,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1.27863,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -621,8 +621,8 @@
     "bos_at": "2026-12-18 04:00:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 3671.6001,
-   "as_of": "2026-12-18 14:30:00-05:00",
+   "price": 3671.5,
+   "as_of": "2026-12-18 14:45:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
@@ -632,8 +632,8 @@
    "step": 4,
    "trend_1h": "down",
    "reason": "the move that broke structure was not impulsive",
-   "price": 43.035,
-   "as_of": "2026-12-18 14:30:00-05:00",
+   "price": 43.06,
+   "as_of": "2026-12-18 14:45:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
@@ -648,8 +648,8 @@
     "bos_at": "2026-12-18 15:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 45477.67188,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 45689.55078,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -659,13 +659,13 @@
    "step": 5,
    "trend_1h": "up",
    "zone_1h": {
-    "top": 1319.79004,
-    "bottom": 1303.0,
+    "top": 1320.28003,
+    "bottom": 1303.25,
     "bos_at": "2026-12-18 16:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 1493.37,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 1498.40002,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -676,12 +676,12 @@
    "trend_1h": "up",
    "zone_1h": {
     "top": 55.16,
-    "bottom": 54.62,
+    "bottom": 54.61,
     "bos_at": "2026-12-18 15:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 57.48,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 57.59,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -691,13 +691,13 @@
    "step": 5,
    "trend_1h": "up",
    "zone_1h": {
-    "top": 0.7245,
-    "bottom": 0.7148,
-    "bos_at": "2026-12-17 20:00:00+00:00"
+    "top": 0.7244,
+    "bottom": 0.7149,
+    "bos_at": "2026-12-17 19:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.769,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.7718,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -712,8 +712,8 @@
     "bos_at": "2026-12-17 14:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 442.42001,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 443.89001,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -728,8 +728,8 @@
     "bos_at": "2026-12-17 23:00:00+00:00"
    },
    "reason": "price tapped the 1H zone; waiting for a 15m market structure shift",
-   "price": 0.04737,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.0475,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   },
   {
@@ -739,13 +739,13 @@
    "step": 5,
    "trend_1h": "up",
    "zone_1h": {
-    "top": 0.11944,
-    "bottom": 0.11643,
+    "top": 0.11943,
+    "bottom": 0.11651,
     "bos_at": "2026-12-17 10:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.12959,
-   "as_of": "2026-12-18 19:45:00+00:00",
+   "price": 0.12999,
+   "as_of": "2026-12-18 20:00:00+00:00",
    "note": ""
   }
  ],
