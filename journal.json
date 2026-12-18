@@ -723,5 +723,6 @@
  ],
  "gate": [],
  "gate_why": "no Edge Search version has passed the final test yet, so alerts are off",
- "contest_first_seen": {}
+ "contest_first_seen": {},
+ "tg_offset": 921622778
 }
