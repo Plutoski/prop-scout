@@ -14,7 +14,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -30,7 +32,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -46,7 +50,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -62,7 +68,9 @@
    "created": "2026-12-18 04:17:54.206805+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -132,7 +140,9 @@
    "created": "2026-12-18 04:30:33.262077+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -148,7 +158,9 @@
    "created": "2026-12-18 04:30:33.262077+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -164,7 +176,9 @@
    "created": "2026-12-18 04:30:33.262077+00:00",
    "status": "pending",
    "r_hold": null,
-   "r_jaybe": null
+   "r_jaybe": null,
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
