@@ -1,0 +1,206 @@
+"""
+history.py - long price history (about 2 years) for the backtest.
+
+Yahoo only gives 60 days of 15-minute candles. That is about 15 trades per strategy,
+far too few to judge anything. These free sources go back years:
+
+  * Dukascopy (Swiss bank) 1-minute candles: EURUSD, GBPUSD, AUDUSD, XAUUSD, XAGUSD.
+    Spot prices (live Prop Scout uses Yahoo futures for gold/silver, slightly higher).
+  * Binance public data, 15-minute candles: BTCUSDT, ETHUSDT.
+
+Everything is turned into the same 15m / 1H / 1D candles the strategies use.
+Each source is checked against Yahoo's recent price, so a wrong price scale can't
+slip through unnoticed.
+
+    python history.py check     download a few days of each market and print a sanity report
+"""
+import io
+import lzma
+import struct
+import sys
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import pandas as pd
+
+DUKAS = {"EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "AUDUSD": "AUDUSD",
+         "XAUUSD": "XAUUSD", "XAGUSD": "XAGUSD"}
+BINANCE = {"BTCUSD": "BTCUSDT", "ETHUSD": "ETHUSDT"}
+UA = {"User-Agent": "Mozilla/5.0 (prop-scout backtest)"}
+YEARS = 2
+
+
+def _get(url, tries=4):
+    for k in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return None
+            if k == tries - 1:
+                raise
+        except Exception:
+            if k == tries - 1:
+                raise
+        time.sleep(2 * (k + 1))
+
+
+# ---------------------------------------------------------------- Dukascopy
+def _dukas_day(sym, day):
+    """1-minute BID candles for one UTC day. Raw integer prices (scale fixed later)."""
+    url = (f"https://datafeed.dukascopy.com/datafeed/{sym}/{day.year}/"
+           f"{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5")
+    raw = _get(url)
+    if not raw:
+        return None
+    data = lzma.decompress(raw)
+    n = len(data) // 24
+    rows = struct.iter_unpack(">5if", data[:n * 24])     # time, open, close, low, high, volume
+    arr = np.array([r for r in rows], dtype=float)
+    if not len(arr):
+        return None
+    idx = pd.Timestamp(day, tz="UTC") + pd.to_timedelta(arr[:, 0], unit="s")
+    df = pd.DataFrame({"Open": arr[:, 1], "High": arr[:, 4], "Low": arr[:, 3],
+                       "Close": arr[:, 2], "Volume": arr[:, 5]}, index=idx)
+    return df[df["Volume"] > 0]                            # weekend / closed-market filler
+
+
+def dukascopy_1m(sym, start, end, workers=12):
+    days = pd.date_range(start.normalize(), end.normalize(), freq="1D")
+    days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
+    with ThreadPoolExecutor(workers) as ex:
+        parts = [p for p in ex.map(lambda d: _dukas_day(DUKAS[sym], d.to_pydatetime()), days)
+                 if p is not None and len(p)]
+    if not parts:
+        return pd.DataFrame()
+    return pd.concat(parts).sort_index()
+
+
+# ---------------------------------------------------------------- Binance
+def _binance_zip(url):
+    raw = _get(url)
+    if not raw:
+        return None
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        txt = z.read(z.namelist()[0]).decode()
+    df = pd.read_csv(io.StringIO(txt), header=None)
+    if not str(df.iloc[0, 0]).isdigit():                   # some files have a header row
+        df = df.iloc[1:].astype(float)
+    t = df[0].astype("int64")
+    unit = "us" if t.iloc[0] > 1e14 else "ms"              # Binance moved to microseconds in 2025
+    idx = pd.to_datetime(t, unit=unit, utc=True)
+    return pd.DataFrame({"Open": df[1].astype(float).values, "High": df[2].astype(float).values,
+                         "Low": df[3].astype(float).values, "Close": df[4].astype(float).values,
+                         "Volume": df[5].astype(float).values}, index=idx)
+
+
+def binance_15m(sym, start, end, workers=8):
+    pair = BINANCE[sym]
+    base = "https://data.binance.vision/data/spot"
+    urls = []
+    months = pd.period_range(start.tz_convert(None).to_period("M"),
+                             end.tz_convert(None).to_period("M"), freq="M")
+    this_month = pd.Timestamp.now(tz="UTC").tz_convert(None).to_period("M")
+    for m in months:
+        if m < this_month:
+            urls.append(f"{base}/monthly/klines/{pair}/15m/{pair}-15m-{m.year}-{m.month:02d}.zip")
+        else:
+            for d in pd.date_range(m.start_time, min(end.tz_convert(None), m.end_time), freq="1D"):
+                urls.append(f"{base}/daily/klines/{pair}/15m/{pair}-15m-{d:%Y-%m-%d}.zip")
+    with ThreadPoolExecutor(workers) as ex:
+        parts = [p for p in ex.map(_binance_zip, urls) if p is not None and len(p)]
+    if not parts:
+        return pd.DataFrame()
+    df = pd.concat(parts).sort_index()
+    return df[~df.index.duplicated()]
+
+
+# ---------------------------------------------------------------- common
+def resample(df, rule):
+    out = df.resample(rule, label="left", closed="left").agg(
+        {"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
+    return out
+
+
+def fix_scale(df, reference_price):
+    """Dukascopy stores prices as integers. Pick the power of ten that matches Yahoo."""
+    if reference_price is None or df.empty:
+        return df, None
+    raw = float(df["Close"].iloc[-1])
+    best = min((10.0 ** k for k in range(0, 7)),
+               key=lambda s: abs(np.log(max(raw / s, 1e-12) / reference_price)))
+    out = df.copy()
+    for c in ("Open", "High", "Low", "Close"):
+        out[c] = out[c] / best
+    return out, best
+
+
+def yahoo_reference(sym):
+    """A recent Yahoo close, only used to check the price scale."""
+    try:
+        import scanner
+        d = scanner.fetch(scanner.MARKETS[sym], "10d", "1d")
+        return float(d["Close"].iloc[-1]) if len(d) else None
+    except Exception:
+        return None
+
+
+def frames(sym, years=YEARS, end=None):
+    """(d1, h1, m15) for about `years` years, all in UTC, oldest first."""
+    end = end or pd.Timestamp.now(tz="UTC")
+    start = end - pd.Timedelta(days=int(365 * years) + 15)
+    if sym in DUKAS:
+        m1 = dukascopy_1m(sym, start, end)
+        ref = yahoo_reference(sym)
+        m1, scale = fix_scale(m1, ref)
+        if scale is None:                                   # no Yahoo: use the known scales
+            scale = 1e3 if sym in ("XAUUSD", "XAGUSD") else 1e5
+            for c in ("Open", "High", "Low", "Close"):
+                m1[c] = m1[c] / scale
+        m15 = resample(m1, "15min")
+    else:
+        m15 = binance_15m(sym, start, end)
+    if m15.empty:
+        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+    m15 = m15[["Open", "High", "Low", "Close"]]
+    return resample(m15, "1D"), resample(m15, "1h"), m15
+
+
+def sanity(sym, d1, h1, m15):
+    """Problems that would make a backtest meaningless. Empty list = fine."""
+    issues = []
+    if m15.empty:
+        return ["no data"]
+    days = (m15.index[-1] - m15.index[0]).days
+    if days < 300:
+        issues.append(f"only {days} days of data")
+    bad = ((m15["High"] < m15[["Open", "Close"]].max(axis=1)) |
+           (m15["Low"] > m15[["Open", "Close"]].min(axis=1))).mean()
+    if bad > 0.001:
+        issues.append(f"{bad:.1%} of candles have high/low outside open/close")
+    jumps = (m15["Close"].pct_change().abs() > 0.2).sum()
+    if jumps:
+        issues.append(f"{jumps} jumps of more than 20% in 15 minutes")
+    ref = yahoo_reference(sym)
+    if ref and abs(np.log(float(m15["Close"].iloc[-1]) / ref)) > 0.1:
+        issues.append(f"last price {m15['Close'].iloc[-1]:.5g} is far from Yahoo {ref:.5g}")
+    return issues
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["check"]:
+        for sym in list(DUKAS) + list(BINANCE):
+            t0 = time.time()
+            d1, h1, m15 = frames(sym, years=0.05)
+            if m15.empty:
+                print(f"{sym}: NO DATA")
+                continue
+            print(f"{sym}: {len(m15)} x 15m, {m15.index[0]} -> {m15.index[-1]}, "
+                  f"last close {m15['Close'].iloc[-1]:.5g}, Yahoo {yahoo_reference(sym)}, "
+                  f"{time.time() - t0:.0f}s")
+            print("   last 3 candles:\n" + m15.tail(3).to_string())

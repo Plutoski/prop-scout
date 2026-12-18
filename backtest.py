@@ -1,8 +1,11 @@
 """
 backtest.py - replays both strategies over the last ~60 days, one 15m candle at a time.
 
-    python backtest.py                 all markets, writes backtest.json
-    python backtest.py EURUSD XAUUSD   only some markets
+    python backtest.py                       Yahoo, last ~60 days, all markets -> backtest.json
+    python backtest.py part EURUSD long      one market, ~2 years (history.py) -> part-EURUSD.json
+    python backtest.py merge part-*.json     combine the parts -> backtest.json
+
+On GitHub the 7 markets run as 7 parallel jobs ("part"), then one job merges them.
 
 Honesty rules (kocer guide, sections 04, 05, 08, 10, 17, 20; Jaybe: backtest 100+ trades):
   * At each step the strategy only gets candles that had CLOSED by then. A test
@@ -42,7 +45,7 @@ WARMUP_DAYS = scanner.M15_DAYS
 H1_KEEP = pd.Timedelta(days=scanner.H1_DAYS)
 
 
-def history(sym):
+def yahoo_history(sym):
     t = scanner.MARKETS[sym]
     return (scanner.fetch(t, "2y", "1d"), scanner.fetch(t, "730d", "1h"),
             scanner.fetch(t, "60d", "15m"))
@@ -105,14 +108,16 @@ def future(m15, created):
     return m15.iloc[_pos(m15, pd.Timestamp(created), "left"):]
 
 
-def evaluate(setups, m15_by_sym, management):
-    res = []
+def resolve_all(setups, m15, management):
+    """Outcome of every setup in one market (no daily cap yet: that needs all markets)."""
+    out = []
     for s in setups:
-        r = outcomes.resolve(s, future(m15_by_sym[s["symbol"]], s["created"]), management)
-        res.append(dict(r, symbol=s["symbol"], created=str(s["created"]),
-                        direction=s["direction"], rr=s.get("rr"),
-                        strategy=s.get("strategy"), score=s.get("score")))
-    return cap_per_day(res)
+        r = outcomes.resolve(s, future(m15, s["created"]), management)
+        out.append({"status": r["status"], "r": r.get("r"), "filled_at": r.get("filled_at"),
+                    "closed_at": r.get("closed_at"), "created": str(s["created"]),
+                    "symbol": s["symbol"], "direction": s["direction"],
+                    "rr": s.get("rr"), "score": s.get("score")})
+    return out
 
 
 def cap_per_day(results):
@@ -130,107 +135,125 @@ def cap_per_day(results):
     return out
 
 
-def random_baseline(setups, m15_by_sym, runs=RANDOM_RUNS, seed=7):
-    """Same moments and same stop/target sizes, random direction, entry at the price."""
-    rng = random.Random(seed)
-    avgs = []
-    for _ in range(runs):
-        fake = []
-        for s in setups:
-            m = m15_by_sym[s["symbol"]]
-            i = _pos(m, pd.Timestamp(s["created"]), "left")
-            if i == 0:
-                continue
-            price = float(m["Close"].iloc[i - 1])
-            risk = abs(s["entry"] - s["stop"])
-            reward = abs(s["target"] - s["entry"])
-            up = rng.random() < 0.5
-            fake.append({"symbol": s["symbol"], "direction": "BUY" if up else "SELL",
-                         "entry": price, "stop": price - risk if up else price + risk,
-                         "target": price + reward if up else price - reward,
-                         "created": s["created"]})
-        summ = outcomes.summarize(evaluate(fake, m15_by_sym, "hold"))
-        if summ["trades"]:
-            avgs.append(summ["avg_r"])
-    return {"runs": len(avgs), "avg_r": round(float(np.mean(avgs)), 3) if avgs else None,
-            "avg_r_best_5pct": round(float(np.percentile(avgs, 95)), 3) if avgs else None}
-
-
-def trend_rule_baseline(trend_days_by_sym, m15_by_sym):
+def random_fakes(setups, m15, rng):
+    """Same moments and same stop/target sizes as the real setups, random direction,
+    entry at the price of that moment."""
     fake = []
-    for sym, days in trend_days_by_sym.items():
-        for day, d in days.items():
-            if d["trend"] not in ("up", "down"):
-                continue
-            up = d["trend"] == "up"
-            risk = d["adr"] / 4
-            p = d["price"]
-            fake.append({"symbol": sym, "direction": "BUY" if up else "SELL", "entry": p,
-                         "stop": p - risk if up else p + risk,
-                         "target": p + 2 * risk if up else p - 2 * risk,
-                         "created": d["created"]})
-    return outcomes.summarize(evaluate(fake, m15_by_sym, "hold"))
+    for s in setups:
+        i = _pos(m15, pd.Timestamp(s["created"]), "left")
+        if i == 0:
+            continue
+        price = float(m15["Close"].iloc[i - 1])
+        risk = abs(s["entry"] - s["stop"])
+        reward = abs(s["target"] - s["entry"])
+        up = rng.random() < 0.5
+        fake.append({"symbol": s["symbol"], "direction": "BUY" if up else "SELL",
+                     "entry": price, "stop": price - risk if up else price + risk,
+                     "target": price + reward if up else price - reward,
+                     "created": s["created"]})
+    return fake
 
 
-def split(results):
-    def is_dev(r):
-        return DEV_FROM <= pd.Timestamp(r["created"]) < DEV_TO
-    fair = [r for r in results if not is_dev(r)]
-    dev = [r for r in results if is_dev(r)]
-    return fair, dev
+def trend_fakes(sym, trend_days):
+    """Every day at 08:00 UTC: trade the daily trend, stop = a quarter of the average
+    daily range, target 2R."""
+    fake = []
+    for d in trend_days.values():
+        if d["trend"] not in ("up", "down"):
+            continue
+        up = d["trend"] == "up"
+        risk, p = d["adr"] / 4, d["price"]
+        fake.append({"symbol": sym, "direction": "BUY" if up else "SELL", "entry": p,
+                     "stop": p - risk if up else p + risk,
+                     "target": p + 2 * risk if up else p - 2 * risk, "created": d["created"]})
+    return fake
 
 
 def is_strict(s):
     return s["score"] >= 7 and s.get("score_parts", {}).get("sweep", 0) >= 2
 
 
-def run(markets):
-    t0 = time.time()
-    all_a, all_b, trend_days, m15_by_sym, data_from, data_to = [], [], {}, {}, None, None
-    for sym in markets:
-        d1, h1, m15 = history(sym)
-        if m15.empty or h1.empty or d1.empty:
-            print(f"{sym}: no data, skipped")
-            continue
-        m15_by_sym[sym] = utc(m15)
-        a, b, td = replay(sym, d1, h1, m15)
-        all_a += a
-        all_b += b
-        trend_days[sym] = td
-        first, last = utc(m15).index[0], utc(m15).index[-1]
-        data_from = min(data_from or first, first)
-        data_to = max(data_to or last, last)
-        print(f"{sym}: {len(a)} Strategy A setups, {len(b)} Strategy B setups "
-              f"({time.time() - t0:.0f}s)")
+def is_dev(created):
+    return DEV_FROM <= pd.Timestamp(created) < DEV_TO
 
-    groups = {
-        "A_all": all_a,
-        "A_strict": [s for s in all_a if is_strict(s)],
-        "B": all_b,
-    }
+
+def compact(results):
+    """Only what the merge needs, to keep the files small."""
+    return [[r.get("created"), r.get("filled_at"), r.get("r")] for r in results]
+
+
+def part(sym, d1, h1, m15, runs=RANDOM_RUNS):
+    """Replay + outcomes for ONE market. The daily cap and the verdicts come in merge()."""
+    d1, h1, m15 = utc(d1), utc(h1), utc(m15)
+    a, b, td = replay(sym, d1, h1, m15)
+    groups = {"A_all": a, "A_strict": [s for s in a if is_strict(s)], "B": b}
+    out = {"symbol": sym, "data_from": str(m15.index[0]), "data_to": str(m15.index[-1]),
+           "setups_found": {g: len(v) for g, v in groups.items()},
+           "trades": {}, "random": {}, "trend": None}
+    for g, setups in groups.items():
+        out["trades"][g] = {m: resolve_all(setups, m15, m) for m in ("hold", "jaybe")}
+        fair = [s for s in setups if not is_dev(s["created"])]
+        rng = random.Random(f"{sym}-{g}")
+        out["random"][g] = [compact(resolve_all(random_fakes(fair, m15, rng), m15, "hold"))
+                            for _ in range(runs)]
+    out["trend"] = compact(resolve_all(trend_fakes(sym, td), m15, "hold"))
+    return out
+
+
+def _from_compact(rows):
+    return [{"created": c, "filled_at": f, "r": r, "status": "done" if r is not None else "none"}
+            for c, f, r in rows]
+
+
+def quarter(ts):
+    t = pd.Timestamp(ts)
+    return f"{t.year}-Q{(t.month - 1) // 3 + 1}"
+
+
+def merge(parts):
+    """All markets together: daily cap, fair/dev split, baselines, verdicts."""
     report = {"generated": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
-              "data_from": str(data_from), "data_to": str(data_to),
+              "data_from": min(p["data_from"] for p in parts),
+              "data_to": max(p["data_to"] for p in parts),
+              "markets": [p["symbol"] for p in parts],
               "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
-              "dev_days_from": str(DEV_FROM.date()), "dev_days_to": str((DEV_TO - pd.Timedelta(days=1)).date()),
+              "dev_days_from": str(DEV_FROM.date()),
+              "dev_days_to": str((DEV_TO - pd.Timedelta(days=1)).date()),
               "strategies": {}}
-    trend = trend_rule_baseline(trend_days, m15_by_sym)
+    trend_all = cap_per_day(_from_compact(sum((p["trend"] for p in parts), [])))
+    trend = outcomes.summarize([r for r in trend_all if not is_dev(r["created"])])
     report["trend_rule_baseline"] = trend
-    for name, setups in groups.items():
-        entry = {"setups_found": len(setups)}
+    for g in ("A_all", "A_strict", "B"):
+        entry = {"setups_found": sum(p["setups_found"][g] for p in parts)}
         for mgmt in ("hold", "jaybe"):
-            res = evaluate(setups, m15_by_sym, mgmt)
-            fair, dev = split(res)
-            entry[mgmt] = {"fair_test": outcomes.summarize(fair),
-                           "dev_days": outcomes.summarize(dev),
-                           "by_market": {m: outcomes.summarize([r for r in fair if r["symbol"] == m])
-                                         for m in m15_by_sym}}
-            if mgmt == "hold":
+            res = cap_per_day(sum((p["trades"][g][mgmt] for p in parts), []))
+            fair = [r for r in res if not is_dev(r["created"])]
+            dev = [r for r in res if is_dev(r["created"])]
+            quarters = sorted({quarter(r["created"]) for r in fair})
+            entry[mgmt] = {
+                "fair_test": outcomes.summarize(fair),
+                "dev_days": outcomes.summarize(dev),
+                "by_market": {p["symbol"]: outcomes.summarize([r for r in fair if r["symbol"] == p["symbol"]])
+                              for p in parts},
+                "by_quarter": {q: outcomes.summarize([r for r in fair if quarter(r["created"]) == q])
+                               for q in quarters},
+            }
+            if mgmt == "hold" and g != "A_all":
                 entry["trades"] = res
-        fair_setups = [s for s in setups if not (DEV_FROM <= s["created"] < DEV_TO)]
-        entry["random_baseline"] = random_baseline(fair_setups, m15_by_sym)
+        runs = min(len(p["random"][g]) for p in parts)
+        avgs = []
+        for k in range(runs):
+            rows = cap_per_day(_from_compact(sum((p["random"][g][k] for p in parts), [])))
+            summ = outcomes.summarize(rows)
+            if summ["trades"]:
+                avgs.append(summ["avg_r"])
+        entry["random_baseline"] = {
+            "runs": len(avgs), "avg_r": round(float(np.mean(avgs)), 3) if avgs else None,
+            "avg_r_best_5pct": round(float(np.percentile(avgs, 95)), 3) if avgs else None}
+
         def avg(m):
-            a = entry[m]["fair_test"].get("avg_r")
-            return a if a is not None else float("-inf")
+            a_ = entry[m]["fair_test"].get("avg_r")
+            return a_ if a_ is not None else float("-inf")
         mgmt_best = max(("hold", "jaybe"), key=avg)
         best = entry[mgmt_best]["fair_test"].get("avg_r")
         n = entry[mgmt_best]["fair_test"].get("trades", 0)
@@ -242,24 +265,77 @@ def run(markets):
         entry["verdict"] = {
             "best_management": mgmt_best, "fair_trades": n, "avg_r": best,
             "beats_baselines": bool(beats),
-            "why": (("enough trades, positive after costs and better than both baselines"
-                     if beats else
-                     f"only {n} fair trades (need {MIN_TRADES})" if n < MIN_TRADES else
-                     "not better than the baselines after costs"))}
-        report["strategies"][name] = entry
-        v = entry["verdict"]
-        print(f"{name}: {n} fair trades, avg {best}R ({mgmt_best}), random {rnd}R, "
-              f"trend {trend.get('avg_r')}R -> {'BEATS' if beats else 'does not beat'} baselines")
-
-    # Which strategy may send Telegram alerts (strict A or B), per your choice
-    winners = [k for k in ("A_strict", "B") if report["strategies"][k]["verdict"]["beats_baselines"]]
-    report["alerts_from"] = winners
-    report["seconds"] = round(time.time() - t0)
-    with open("backtest.json", "w") as f:
-        json.dump(report, f, indent=1, default=str)
-    print(f"\nAlerts allowed from: {winners or 'none (no strategy beat the baselines)'}")
+            "why": ("enough trades, positive after costs and better than both baselines" if beats
+                    else f"only {n} fair trades (need {MIN_TRADES})" if n < MIN_TRADES
+                    else "not better than the baselines after costs")}
+        report["strategies"][g] = entry
+        print(f"{g}: {n} fair trades, avg {best}R ({mgmt_best}), random {rnd}R, "
+              f"trend {trend_avg}R -> {'BEATS' if beats else 'does not beat'} baselines")
+    report["alerts_from"] = [k for k in ("A_strict", "B")
+                             if report["strategies"][k]["verdict"]["beats_baselines"]]
+    print(f"\nAlerts allowed from: {report['alerts_from'] or 'none (no strategy beat the baselines)'}")
     return report
 
 
+def write(report, path="backtest.json"):
+    with open(path, "w") as f:
+        json.dump(report, f, indent=1, default=str)
+
+
+def run(markets, source="yahoo"):
+    """Everything in one process (fine for 60 days; GitHub splits the 2-year run)."""
+    t0 = time.time()
+    parts = []
+    for sym in markets:
+        p = run_part(sym, source)
+        if p:
+            parts.append(p)
+            print(f"{sym}: {p['setups_found']} ({time.time() - t0:.0f}s)")
+    report = merge(parts)
+    report["source"] = source
+    report["seconds"] = round(time.time() - t0)
+    write(report)
+    return report
+
+
+def run_part(sym, source):
+    if source == "long":
+        import history as hist
+        d1, h1, m15 = hist.frames(sym)
+        issues = hist.sanity(sym, d1, h1, m15)
+        if issues:
+            print(f"{sym}: DATA PROBLEMS: {'; '.join(issues)}")
+            if "no data" in issues:
+                return None
+    else:
+        d1, h1, m15 = yahoo_history(sym)
+    if m15.empty or h1.empty or d1.empty:
+        print(f"{sym}: no data, skipped")
+        return None
+    p = part(sym, d1, h1, m15)
+    p["source"] = source
+    return p
+
+
 if __name__ == "__main__":
-    run([m.upper() for m in sys.argv[1:]] or list(scanner.MARKETS))
+    args = sys.argv[1:]
+    if args[:1] == ["part"]:
+        sym, source = args[1].upper(), (args[2] if len(args) > 2 else "yahoo")
+        t0 = time.time()
+        p = run_part(sym, source)
+        if p is None:
+            raise SystemExit(f"{sym}: no usable data")
+        with open(f"part-{sym}.json", "w") as f:
+            json.dump(p, f, default=str)
+        print(f"{sym}: {p['setups_found']} in {time.time() - t0:.0f}s, "
+              f"{p['data_from']} -> {p['data_to']}")
+    elif args[:1] == ["merge"]:
+        parts = []
+        for path in args[1:]:
+            with open(path) as f:
+                parts.append(json.load(f))
+        report = merge(parts)
+        report["source"] = parts[0].get("source") if parts else None
+        write(report)
+    else:
+        run([m.upper() for m in args] or list(scanner.MARKETS))

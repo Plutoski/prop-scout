@@ -37,51 +37,57 @@ def resolve(setup, after, management="hold", expiry_hours=EXPIRY_HOURS):
     one_r = entry + risk if buy else entry - risk
     created = pd.Timestamp(setup["created"])
 
-    filled_at = None
+    # numpy arrays: the same rules, without pandas overhead (the backtest runs this a lot)
+    after = after.iloc[:4 * expiry_hours + 96 * MAX_HOLD_DAYS + 8]
+    ts = after.index
+    t_ns = ts.as_unit("ns").asi8          # index may be in us or ns: compare in ns
+    hi_a, lo_a, cl_a = after["High"].values, after["Low"].values, after["Close"].values
+    expiry_ns = (created + pd.Timedelta(hours=expiry_hours)).value
+    hold_ns = pd.Timedelta(days=MAX_HOLD_DAYS).value
+
+    filled = None
     partial = False
     cur_stop = stop
-    for ts, row in after.iterrows():
-        hi, lo = float(row["High"]), float(row["Low"])
-        if filled_at is None:
-            if (ts - created) > pd.Timedelta(hours=expiry_hours):
+    for i in range(len(t_ns)):
+        hi, lo = hi_a[i], lo_a[i]
+        if filled is None:
+            if t_ns[i] > expiry_ns:
                 return {"status": "expired", "r": None}
             reached_target = hi >= target if buy else lo <= target
             touched_entry = lo <= entry if buy else hi >= entry
             if touched_entry:
-                filled_at = ts
+                filled = i
                 hit_stop = lo <= stop if buy else hi >= stop
                 if hit_stop:
-                    return _done("loss", -1.0 - cost_r, filled_at, ts)
+                    return _done("loss", -1.0 - cost_r, ts[filled], ts[i])
                 continue
             if reached_target:
                 return {"status": "cancelled", "r": None}
             continue
 
-        if (ts - filled_at) > pd.Timedelta(days=MAX_HOLD_DAYS):
-            return _mark(setup, row, filled_at, ts, partial, cost_r)
+        if t_ns[i] - t_ns[filled] > hold_ns:
+            return _mark(setup, cl_a[i], ts[filled], ts[i], partial, cost_r)
 
         hit_stop = lo <= cur_stop if buy else hi >= cur_stop
         hit_target = hi >= target if buy else lo <= target
         if management == "jaybe" and not partial:
             hit_one_r = hi >= one_r if buy else lo <= one_r
             if hit_stop:
-                return _done("loss", -1.0 - cost_r, filled_at, ts)
+                return _done("loss", -1.0 - cost_r, ts[filled], ts[i])
             if hit_one_r:
                 partial, cur_stop = True, entry       # half off at +1R, rest at break-even
-                if hit_target and rr > 1:
-                    continue                          # can't know the order: not a win yet
             continue
         if hit_stop:
             if partial:
-                return _done("half_win", 0.5 * 1.0 - cost_r, filled_at, ts)   # half at +1R, half at entry
-            return _done("loss", -1.0 - cost_r, filled_at, ts)
+                return _done("half_win", 0.5 * 1.0 - cost_r, ts[filled], ts[i])   # half at +1R, half at entry
+            return _done("loss", -1.0 - cost_r, ts[filled], ts[i])
         if hit_target:
             gross = 0.5 * 1.0 + 0.5 * rr if partial else rr
-            return _done("win", gross - cost_r, filled_at, ts)
+            return _done("win", gross - cost_r, ts[filled], ts[i])
 
-    if filled_at is None:
+    if filled is None:
         return {"status": "pending", "r": None}
-    return {"status": "open", "r": None, "filled_at": str(filled_at)}
+    return {"status": "open", "r": None, "filled_at": str(ts[filled])}
 
 
 def _done(status, r, filled_at, closed_at):
@@ -89,11 +95,11 @@ def _done(status, r, filled_at, closed_at):
             "filled_at": str(filled_at), "closed_at": str(closed_at)}
 
 
-def _mark(setup, row, filled_at, ts, partial, cost_r):
+def _mark(setup, close, filled_at, ts, partial, cost_r):
     """Held too long: close at this candle's close."""
     buy = setup["direction"] == "BUY"
     risk = abs(setup["entry"] - setup["stop"])
-    move = (float(row["Close"]) - setup["entry"]) if buy else (setup["entry"] - float(row["Close"]))
+    move = (float(close) - setup["entry"]) if buy else (setup["entry"] - float(close))
     gross = move / risk
     if partial:
         gross = 0.5 * 1.0 + 0.5 * max(gross, 0.0)
