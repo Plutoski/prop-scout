@@ -16,6 +16,7 @@ slip through unnoticed.
 """
 import io
 import lzma
+import random
 import struct
 import sys
 import time
@@ -34,7 +35,11 @@ UA = {"User-Agent": "Mozilla/5.0 (prop-scout backtest)"}
 YEARS = 2
 
 
-def _get(url, tries=4):
+FAILED = []      # urls that still failed after every retry (reported, never hidden)
+
+
+def _get(url, tries=7):
+    """Download with patient retries: Dukascopy answers 503 when asked too fast."""
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
@@ -42,12 +47,11 @@ def _get(url, tries=4):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            if k == tries - 1:
-                raise
         except Exception:
-            if k == tries - 1:
-                raise
-        time.sleep(2 * (k + 1))
+            pass
+        time.sleep(min(60, 3 * 2 ** k) + random.random())
+    FAILED.append(url)
+    return None
 
 
 # ---------------------------------------------------------------- Dukascopy
@@ -70,7 +74,7 @@ def _dukas_day(sym, day):
     return df[df["Volume"] > 0]                            # weekend / closed-market filler
 
 
-def dukascopy_1m(sym, start, end, workers=12):
+def dukascopy_1m(sym, start, end, workers=4):
     days = pd.date_range(start.tz_convert(None).normalize(), end.tz_convert(None).normalize(), freq="1D")
     days = [d for d in days if d.weekday() != 5]          # forex is shut on Saturdays
     with ThreadPoolExecutor(workers) as ex:
@@ -186,6 +190,11 @@ def sanity(sym, d1, h1, m15):
     jumps = (m15["Close"].pct_change().abs() > 0.2).sum()
     if jumps:
         issues.append(f"{jumps} jumps of more than 20% in 15 minutes")
+    if FAILED:
+        issues.append(f"{len(FAILED)} files could not be downloaded (e.g. {FAILED[0]})")
+    gaps = m15.index.to_series().diff() > pd.Timedelta(days=4)
+    if gaps.sum():
+        issues.append(f"{int(gaps.sum())} gaps longer than 4 days in the data")
     ref = yahoo_reference(sym)
     if ref and abs(np.log(float(m15["Close"].iloc[-1]) / ref)) > 0.1:
         issues.append(f"last price {m15['Close'].iloc[-1]:.5g} is far from Yahoo {ref:.5g}")
@@ -202,5 +211,5 @@ if __name__ == "__main__":
                 continue
             print(f"{sym}: {len(m15)} x 15m, {m15.index[0]} -> {m15.index[-1]}, "
                   f"last close {m15['Close'].iloc[-1]:.5g}, Yahoo {yahoo_reference(sym)}, "
-                  f"{time.time() - t0:.0f}s")
+                  f"{time.time() - t0:.0f}s, failed downloads so far {len(FAILED)}")
             print("   last 3 candles:\n" + m15.tail(3).to_string())
