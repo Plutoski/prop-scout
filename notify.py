@@ -148,6 +148,8 @@ def backtest_brief(bt):
     out = {"generated": bt.get("generated"), "data_from": bt.get("data_from"),
            "data_to": bt.get("data_to"), "costs_are_estimates": bt.get("costs_are_estimates"),
            "trend_rule": bt.get("trend_rule_baseline"), "alerts_from": bt.get("alerts_from"),
+           "source": bt.get("source"), "markets": bt.get("markets"),
+           "dev_days_from": bt.get("dev_days_from"), "dev_days_to": bt.get("dev_days_to"),
            "strategies": {}}
     for name, e in bt.get("strategies", {}).items():
         v = e.get("verdict", {})
@@ -155,6 +157,8 @@ def backtest_brief(bt):
         out["strategies"][name] = {"setups_found": e.get("setups_found"), "verdict": v,
                                    "fair_test": e.get(m, {}).get("fair_test"),
                                    "dev_days": e.get(m, {}).get("dev_days"),
+                                   "by_market": e.get(m, {}).get("by_market"),
+                                   "by_quarter": e.get(m, {}).get("by_quarter"),
                                    "random": e.get("random_baseline")}
     return out
 

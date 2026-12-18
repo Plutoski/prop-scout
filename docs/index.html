@@ -236,6 +236,19 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 .stat .k{font-size:11px;color:var(--fg-3)} .stat .v{font-size:15px;margin-top:2px}
 .stat .v.pos{color:var(--buy)} .stat .v.neg{color:var(--sell)}
 .trc p{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}
+.mt{width:100%;border-collapse:collapse;font-size:13px}
+.mt th{font-size:11px;font-weight:600;color:var(--fg-3);text-align:right;padding:4px 6px;border-bottom:1px solid var(--border)}
+.mt th:first-child,.mt td:first-child{text-align:left}
+.mt td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--border);color:var(--fg-2)}
+.mt td.pos{color:var(--buy)} .mt td.neg{color:var(--sell)}
+.qbars{display:flex;gap:4px;height:84px;margin-top:6px}
+.qbar{flex:1;display:flex;flex-direction:column;height:100%}
+.qbar .up,.qbar .dn{height:50%;display:flex;width:100%}
+.qbar .up{align-items:flex-end;border-bottom:1px solid var(--border-strong)} .qbar .dn{align-items:flex-start}
+.qbar i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--buy)}
+.qbar .dn i{background:var(--sell);border-radius:0 0 3px 3px}
+.qlbl{display:flex;gap:4px;font-size:10px;color:var(--fg-3);margin-top:4px}
+.qlbl span{flex:1;text-align:center;white-space:nowrap;overflow:hidden}
 </style>
 </head>
 <body>
@@ -465,6 +478,8 @@ function marketCard(r, i){
   </article>`;
 }
 
+const dayMonthYear = s => { const d = new Date(String(s || "").replace(" ", "T"));
+  return isNaN(d) ? "" : d.toLocaleDateString([], {day: "numeric", month: "short", year: "numeric"}); };
 const dayMonth = s => { const d = new Date(String(s || "").replace(" ", "T"));
   return isNaN(d) ? "" : d.toLocaleDateString([], {day: "numeric", month: "short"}); };
 function statBox(k, v, cls = ""){ return `<div class="stat"><div class="k">${k}</div><div class="v num ${cls}">${v}</div></div>`; }
@@ -483,16 +498,34 @@ function trCard(key, title, liveKey){
         ${statBox("Total", R(f.total_r), sign(f.total_r))}${statBox("Worst drop", R(f.worst_drawdown_r), "neg")}${statBox("Losing streak", f.worst_losing_streak ?? "–")}</div>
       <div class="sub">Baselines on the same days</div>
       <div class="stats">${statBox("Random direction", R(rnd.avg_r), sign(rnd.avg_r))}${statBox("Trend rule", R(tr.avg_r), sign(tr.avg_r))}${statBox("Setups found", bt.setups_found ?? 0)}</div>
-      <p>${esc(v.why || "")}.</p>`;
+      <p>${esc(v.why || "")}.</p>
+      ${marketTable(bt.by_market)}
+      ${quarterBars(bt.by_quarter)}`;
   }
   body += `<div class="sub">Live paper tracking</div>
     <div class="stats">${statBox("Tracked", live.tracked ?? 0)}${statBox("Finished", lh.trades ?? 0)}${statBox("Avg per trade", R(lh.avg_r), sign(lh.avg_r))}</div>`;
   return `<article class="trc"><h3>${esc(title)} ${head}</h3>${body}</article>`;
 }
+const MKT_NAME = {XAUUSD: "Gold", XAGUSD: "Silver"};
+function marketTable(bm){
+  if (!bm) return "";
+  const rows = Object.entries(bm).map(([m, s]) => `<tr><td translate="no">${esc(m)}</td><td class="num">${s.trades || 0}</td>
+    <td class="num">${PCT(s.win_rate)}</td><td class="num ${sign(s.avg_r)}">${R(s.avg_r)}</td><td class="num ${sign(s.total_r)}">${R(s.total_r)}</td></tr>`).join("");
+  return `<div class="sub">By market</div><table class="mt"><thead><tr><th>Market</th><th>Trades</th><th>Win rate</th><th>Avg</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function quarterBars(bq){
+  if (!bq || !Object.keys(bq).length) return "";
+  const qs = Object.entries(bq), max = Math.max(...qs.map(([, s]) => Math.abs(s.total_r || 0)), 1);
+  const bars = qs.map(([q, s]) => { const v = s.total_r || 0, h = Math.max(Math.abs(v) / max * 100, v ? 4 : 0);
+    const bar = `<i style="height:${h}%"></i>`;
+    return `<div class="qbar" title="${esc(q)}: ${R(v)} over ${s.trades || 0} trades"><div class="up">${v > 0 ? bar : ""}</div><div class="dn">${v < 0 ? bar : ""}</div></div>`; }).join("");
+  const lbls = qs.map(([q]) => `<span>${esc(q.replace("-", " "))}</span>`).join("");
+  return `<div class="sub">Total result by quarter (does the edge last?)</div><div class="qbars" role="img" aria-label="Total result per quarter: ${esc(qs.map(([q, s]) => q + " " + R(s.total_r)).join(", "))}">${bars}</div><div class="qlbl">${lbls}</div>`;
+}
 function trackRecord(){
   const bt = DATA.backtest;
   $("#trDesc").textContent = bt
-    ? `Backtest ${dayMonth(bt.data_from)} to ${dayMonth(bt.data_to)}, then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
+    ? `Backtest ${dayMonthYear(bt.data_from)} to ${dayMonthYear(bt.data_to)}${bt.source === "long" ? " (free history: FXCM forex, Binance crypto, PAX Gold for gold)" : ""}${bt.markets ? ", markets: " + bt.markets.join(", ") : ""}. Then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
   $("#tr").innerHTML = trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all");
 }
