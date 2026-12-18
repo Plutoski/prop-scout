@@ -427,6 +427,22 @@
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 60.14,
+   "stop": 60.668,
+   "target": 54.67,
+   "rr": 9.41,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-18 11:02:23.323312+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null
   }
  ],
  "gate": [],
