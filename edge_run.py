@@ -231,8 +231,13 @@ def main(argv):
         for path in sorted(glob.glob(f"edge_part_*_{stage}.json")):
             with open(path) as f:
                 parts.append(json.load(f))
+        expected = set(ed.MARKETS) | {"XMOM"}
+        missing = sorted(expected - {p["symbol"] for p in parts})
         if stage == "pick":
             edge, rows = merge("pick", parts)
+            if missing:                      # never pick on a subset of markets
+                edge["forwarded"], edge["missing_parts"] = [], missing
+                rows = {}
             _write(EDGE_FILE, edge)
             _write(PICK_ROWS_FILE, rows)
             print("forwarded:", edge["forwarded"], "PBO:", edge["pbo"])
@@ -248,6 +253,11 @@ def main(argv):
             except (OSError, ValueError):
                 pick_rows = {}
             edge = add_winchance(edge, pick_rows, results)
+            if missing:                      # a verdict on a subset of markets is not a verdict
+                edge["missing_parts_final"] = missing
+                for row in (edge["final"] or {}).values():
+                    row["verdict"], row["passes"] = "inconclusive", False
+                edge["eligible"], edge["winchance"] = [], {}
             _write(EDGE_FILE, edge)
             print("verdicts:", {n: r["verdict"] for n, r in (edge["final"] or {}).items()},
                   "eligible:", edge["eligible"])
