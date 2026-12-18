@@ -33,10 +33,16 @@ def test_trend_breakout_buy_fresh_only():
     assert (s["stop_atr"] == 2.0).all()
 
 
-def test_ensemble_needs_two_channels():
+def test_trend_100_and_versions_differ():
     close = np.r_[np.full(150, 100.0), np.linspace(100, 130, 40)]
-    s = ef.signals(ef.BY_NAME["trend/1d/ens"], "EURUSD", bars_from(close))
-    assert len(s[s["direction"] == "BUY"]) == 1 and s["exit"].iloc[0] == "trail:27"
+    s = ef.signals(ef.BY_NAME["trend/1d/100"], "EURUSD", bars_from(close))
+    assert len(s[s["direction"] == "BUY"]) == 1 and s["exit"].iloc[0] == "trail:50"
+    # 55 and 100 must not be the same rule (the old "ens" was identical to 55)
+    k = np.arange(600)
+    wiggle = 100 + 0.02 * k + (5 + k / 40) * np.sin(k / 15.0)
+    a = ef.signals(ef.BY_NAME["trend/1d/55"], "EURUSD", bars_from(wiggle))
+    b = ef.signals(ef.BY_NAME["trend/1d/100"], "EURUSD", bars_from(wiggle))
+    assert len(a) and len(b) and list(a["i"]) != list(b["i"])
 
 
 def test_trend_long_crypto_buys_only():

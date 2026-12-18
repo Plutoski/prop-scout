@@ -16,8 +16,9 @@ Source: `reports/Evidence based trading edges.md` (15 changes). User decision: *
 
 - **Timeframes:** `1h`, `4h`, `1d` (15m removed). 1h is kept by user choice; evidence for 1h is weak, so it counts fully in the trial total.
 - **Versions (20, fixed now, before any result):**
-  - `trend/{1h,4h,1d}/{20,55,ens}` (9). `ens` = enter when ≥2 of the N=20/55/100 channels break on the same bar; exit `trail_donchian:` midpoint of the 55 channel (N//2 = 27). Stop 2×ATR(20). Long and short.
-  - `trend_long/1d/{55,ens}` (2): crypto only, BUY signals only.
+  - `trend/{1h,4h,1d}/{20,55,100}` (9). Exit `trail:N//2`. Stop 2×ATR(20). Long and short.
+  - `trend_long/1d/{55,100}` (2): crypto only, BUY signals only.
+  - *Correction, 18 Dec, before any result was viewed:* the first draft's `ens` (≥2 of 20/55/100 channels break) is mathematically identical to N=55 (a 55-break implies the 20-break; a 100-break implies the 55-break). It was replaced by N=100. A first pick run with the duplicate finished on GitHub; its output was not opened and is overwritten.
   - `xmom/1d/{7,14,21}` (3): crypto only; rank 7 coins by L-day return; long top 2, short bottom 2; rebalance and hold 7 bars; stop 3×ATR(20). Run all 7 weekday offsets; a version's result = average across offsets, and it must be positive in ≥5 of 7 offsets.
   - `meanrev/{1h,4h,1d}/{5,10}` (6): RSI(2) < X & close > SMA200 → BUY; RSI(2) > 100−X & close < SMA200 → SELL; stop fixed 2.5×ATR(20); exit `sma:5`, max 10 bars. **Pre-registered expectation: fail** (low-prior control).
   - Removed: funding family (log funding z-score as an info column only on crypto signals if data exists; not used in gates/model), forex+gold momentum group, `trend_zone`, `meanrev_zone`.

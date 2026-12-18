@@ -5,8 +5,14 @@ Fixed on 18 Dec 2026 BEFORE any result was seen (plan: design/plans/2026-12-18-e
 Revision 1). Do not change rules or grids after results are in; a change means a new run
 with a new, larger trial count.
 
-  trend/{1h,4h,1d}/{20,55,ens}   channel breakout, long and short, 2xATR stop, trailing exit
-  trend_long/1d/{55,ens}         crypto only, buys only
+  trend/{1h,4h,1d}/{20,55,100}   channel breakout, long and short, 2xATR stop, trailing exit
+  trend_long/1d/{55,100}         crypto only, buys only
+
+Change on 18 Dec 2026, made BEFORE any result was looked at: the planned "ens" version
+(enter when 2 of the 20/55/100 channels break) turned out to be identical to N=55 (a 55-bar
+break always includes the 20-bar break, and a 100-bar break always includes the 55), so it
+was replaced by N=100. A first pick run with the identical "ens" finished on GitHub; its
+output was never opened and is overwritten by the corrected run.
   xmom/1d/{7,14,21}              crypto only: long 2 strongest, short 2 weakest coins, weekly
   meanrev/{1h,4h,1d}/{5,10}      RSI(2) fade with the 200-bar trend. Expected to FAIL (control).
 
@@ -18,8 +24,6 @@ import pandas as pd
 import edge_data
 
 ATR_N = 20
-ENS_CHANNELS = (20, 55, 100)
-ENS_EXIT = 27                     # midpoint of the 55 channel
 XMOM_HOLD = 7
 MAX_HOLD = {"1h": 120, "4h": 90, "1d": 60}
 
@@ -28,8 +32,8 @@ def _v(family, tf, param):
     return {"name": f"{family}/{tf}/{param}", "family": family, "tf": tf, "param": param}
 
 
-VERSIONS = ([_v("trend", tf, p) for tf in ("1h", "4h", "1d") for p in (20, 55, "ens")]
-            + [_v("trend_long", "1d", p) for p in (55, "ens")]
+VERSIONS = ([_v("trend", tf, p) for tf in ("1h", "4h", "1d") for p in (20, 55, 100)]
+            + [_v("trend_long", "1d", p) for p in (55, 100)]
             + [_v("xmom", "1d", p) for p in (7, 14, 21)]
             + [_v("meanrev", tf, p) for tf in ("1h", "4h", "1d") for p in (5, 10)])
 BY_NAME = {v["name"]: v for v in VERSIONS}
@@ -110,14 +114,9 @@ def signals(version, sym, bars):
     c = df["Close"]
     parts = []
     if fam in ("trend", "trend_long"):
-        if p == "ens":
-            up = sum((c > df["High"].rolling(n).max().shift(1)).astype(int) for n in ENS_CHANNELS) >= 2
-            dn = sum((c < df["Low"].rolling(n).min().shift(1)).astype(int) for n in ENS_CHANNELS) >= 2
-            ex = f"trail:{ENS_EXIT}"
-        else:
-            up = c > df["High"].rolling(p).max().shift(1)
-            dn = c < df["Low"].rolling(p).min().shift(1)
-            ex = f"trail:{p // 2}"
+        up = c > df["High"].rolling(p).max().shift(1)
+        dn = c < df["Low"].rolling(p).min().shift(1)
+        ex = f"trail:{p // 2}"
         parts.append(_rows(df, tr, _fresh(up), "BUY", 2.0, ex))
         if fam == "trend":
             parts.append(_rows(df, tr, _fresh(dn), "SELL", 2.0, ex))
