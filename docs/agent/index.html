@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Prop Scout agent room: what the scanner sees, decides and rejects, its paper trades and risk alerts.">
+<title>Prop Scout · Agent room</title>
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+  --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--fg-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
+.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
+.top b{margin-right:auto;font-size:17px}
+.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
+.top a[aria-current]{background:var(--muted);color:var(--fg)}
+h1{font-size:28px;margin:28px 0 6px}
+.lead{color:var(--fg-2);max-width:780px;margin:0}
+.notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat .k{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-family:var(--mono);font-size:16px}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.cmp{margin-top:10px;font-size:13px;color:var(--fg-2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-height:40px}
+button{cursor:pointer}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{color:var(--fg-3);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.num{font-family:var(--mono);text-align:right}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
+.BUY{color:var(--buy)}.SELL{color:var(--sell)}
+.empty{padding:30px;text-align:center;color:var(--fg-3)}
+footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:22px 0}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.card li:last-child{border-bottom:0}
+.card li small{display:block;color:var(--fg-3);font-size:12px}
+.chan{font-family:var(--mono);color:var(--fg-3);font-size:13px;margin-right:6px}
+code{font-family:var(--mono);font-size:13px;background:var(--muted);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Prop Scout</b>
+  <a href="../">Live setups</a><a href="./" aria-current="page">Agent room</a><a href="../ledger/">Results ledger</a></div></header>
+<main class="wrap" id="main">
+  <h1>Agent room</h1>
+  <p class="lead">What the scanner saw on its last run, what it decided, what it turned down and why, and how its paper trades are doing. It never places trades: paper only.</p>
+  <p class="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
+  <div class="grid" id="grid"><div class="card">Loading…</div></div>
+  <div class="card" style="margin-bottom:40px"><h2><span class="chan">#</span>ask-the-agent (Telegram)</h2>
+    <p style="margin:0;color:var(--fg-2);font-size:14px">Send these to your Prop Scout bot. It answers within 15 minutes, only in your own chat, using the scanner's numbers:
+    <code>/status</code> <code>/ask EURUSD</code> <code>/open</code> <code>/closed</code> <code>/performance</code> <code>/help</code></p></div>
+</main>
+<script>
+const DATA_URL = location.hostname.endsWith("github.io") ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" : "/data/latest.json";
+const NAME = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX", c: "Contest winner"};
+const nm = s => s && s.startsWith("edge:") ? "Edge · " + s.slice(5) : (NAME[s] || s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R = v => v == null ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
+const LIVE = r => ["pending", "open"].includes(r.swift_status || r.status);
+const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const card = (chan, title, items, empty) => `<article class="card"><h2><span class="chan">#${chan}</span>${title}</h2>${items.length ? `<ul>${items.join("")}</ul>` : `<p style="color:var(--fg-3);margin:0">${empty}</p>`}</article>`;
+function render(d){
+  const res = d.results || [], jb = d.jaybe || [], led = d.ledger || [], edge = d.edge_signals || [];
+  const live = res.filter(r => !r.error);
+  const route = (d.alerts_from || []).join(", ") || "none: alerts are off";
+  const status = [`<li>Last scan <b>${esc((d.scanned_at || "").replace("T", " ").slice(0, 16))} UTC</b><small>Runs every 15 minutes</small></li>`,
+    `<li>Markets live: <b>${live.length} of ${res.length}</b></li>`,
+    `<li>Telegram alerts from: <b>${esc(route)}</b><small>${esc(d.alerts_why || "")}</small></li>`];
+  const incoming = [];
+  res.forEach(r => (r.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(r.symbol)} · ${esc(NAME.A)} · score ${esc(s.score)}/8<small>Entry ${esc(s.entry_zone ? s.entry_zone.join(" – ") : s.entry)} · stop ${esc(s.stop)} · TP1 ${esc(s.tp1 ?? "–")} · TP2 ${esc(s.target)} · 48h limit</small></li>`)));
+  jb.forEach(b => (b.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(b.symbol)} · ${esc(NAME.B)}<small>Entry ${esc(s.entry)} · stop ${esc(s.stop)} · TP1 ${esc(s.tp1 ?? "–")} · TP2 ${esc(s.target)}</small></li>`)));
+  edge.forEach(s => incoming.unshift(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(s.symbol)} · Edge ${esc(s.version)}<small>Win chance ${Math.round(s.win_chance * 100)}% (${Math.round(s.win_low * 100)}–${Math.round(s.win_high * 100)}%, ${esc(s.chance_n)} past trades)</small></li>`));
+  const decisions = incoming.length ? [`<li>${edge.length ? `<b>${edge.length}</b> Edge Search setup(s) sent to Telegram` : "Nothing sent to Telegram"}<small>${esc(d.alerts_why || "")}</small></li>`,
+    `<li>${incoming.length - edge.length} Strategy A/B setup(s) tracked only<small>A and B have not passed the tests, so they are paper-tracked and never alerted.</small></li>`] : [];
+  const rejected = [];
+  res.forEach(r => {
+    if (r.error) return;
+    if (!(r.setups || []).length) rejected.push(`<li>${esc(r.symbol)} · ${esc(NAME.A)}<small>${esc(r.zones_dropped || "nothing passes the rules right now")}</small></li>`);
+  });
+  jb.forEach(b => { if (!b.error && !(b.setups || []).length) rejected.push(`<li>${esc(b.symbol)} · ${esc(NAME.B)}<small>Step ${esc(b.step)} of 8: ${esc(b.reason || "")}</small></li>`); });
+  const open = led.filter(LIVE).slice(0, 15).map(r => `<li><span class="${esc(r.direction)}">${esc(r.direction)}</span> ${esc(r.symbol)} · ${esc(nm(r.strategy))}<small>${esc(r.swift_status || r.status)} · found ${esc(String(r.created).slice(0, 16))}${r.entry != null ? ` · entry ${esc(r.entry)} stop ${esc(r.stop)}` : ""}</small></li>`);
+  const closed = led.filter(r => r.r_swift != null).sort((a, b) => String(b.closed_at || b.created).localeCompare(String(a.closed_at || a.created))).slice(0, 10)
+    .map(r => `<li>${esc(r.symbol)} ${esc(r.direction)} · ${esc(nm(r.strategy))}: <b class="${cls(r.r_swift)}">${R(r.r_swift)}</b><small>random twin ${R(r.r_twin)}</small></li>`);
+  const tr = d.track_record || {}, perf = [];
+  ["A", "B"].forEach(k => { const t = tr[k + "_all"]; if (!t) return; const s = t.swift || {}, w = t.twin || {};
+    perf.push(`<li>${esc(NAME[k])}: ${s.trades || 0} finished${s.trades ? `, ${Math.round((s.win_rate || 0) * 100)}% wins, avg <b class="${cls(s.avg_r)}">${R(s.avg_r)}</b>` : ""}<small>Random twins: ${w.trades ? "avg " + R(w.avg_r) : "no finished twins yet"} · ${t.waiting || 0} waiting or open</small></li>`); });
+  perf.push(`<li><a href="../ledger/">Full results ledger →</a></li>`);
+  const risk = [];
+  res.filter(r => r.error).forEach(r => risk.push(`<li>${esc(r.error)}</li>`));
+  if (!(d.alerts_from || []).length) risk.push(`<li>Alerts are off<small>${esc(d.alerts_why || "")}</small></li>`);
+  if (/kill switch/.test(d.alerts_why || "")) risk.push(`<li>Kill switch active<small>${esc(d.alerts_why)}</small></li>`);
+  document.getElementById("grid").innerHTML = card("agent-status", "Agent status", status, "")
+    + card("incoming-signals", "Incoming signals", incoming, "No setups on the last scan.")
+    + card("decisions", "Decisions", decisions, "Nothing to decide on the last scan.")
+    + card("rejected", "Turned down, and why", rejected.slice(0, 24), "Nothing turned down.")
+    + card("open-positions", "Paper trades waiting or open", open, "None right now.")
+    + card("closed-trades", "Last finished paper trades", closed, "No finished paper trades yet.")
+    + card("performance", "Performance (TP1/TP2/48h, after est. costs)", perf, "")
+    + card("risk-alerts", "Risk alerts", risk, "No risk alerts.");
+}
+fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(render)
+  .catch(() => { document.getElementById("grid").innerHTML = `<div class="card">Couldn't load the agent room. Try again in a minute.</div>`; });
+</script>
+</body>
+</html>

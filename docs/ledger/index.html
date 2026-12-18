@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Prop Scout results ledger: every setup ever flagged, how it ended, after estimated costs, next to a random twin.">
+<title>Prop Scout · Results ledger</title>
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+  --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--fg-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
+.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
+.top b{margin-right:auto;font-size:17px}
+.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
+.top a[aria-current]{background:var(--muted);color:var(--fg)}
+h1{font-size:28px;margin:28px 0 6px}
+.lead{color:var(--fg-2);max-width:780px;margin:0}
+.notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat .k{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-family:var(--mono);font-size:16px}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.cmp{margin-top:10px;font-size:13px;color:var(--fg-2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-height:40px}
+button{cursor:pointer}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{color:var(--fg-3);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.num{font-family:var(--mono);text-align:right}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
+.BUY{color:var(--buy)}.SELL{color:var(--sell)}
+.empty{padding:30px;text-align:center;color:var(--fg-3)}
+footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Prop Scout</b>
+  <a href="../">Live setups</a><a href="../agent/">Agent room</a><a href="./" aria-current="page">Results ledger</a></div></header>
+<main class="wrap" id="main">
+  <h1>Results ledger</h1>
+  <p class="lead">Every setup Prop Scout has flagged since tracking began, written down the moment it appeared and then followed to the end with the rules shown on the signal: TP1 at 1:1 (close half, stop to entry), TP2 at the target, closed after 48 hours. Results are after estimated costs. Each setup has a <b>random twin</b>: the same levels in a coin-flip direction, scored the same way, so you can see whether a strategy beats luck. Paper trading only.</p>
+  <p class="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
+  <div class="cards" id="cards"><div class="card">Loading…</div></div>
+  <div class="bar">
+    <label>Strategy <select id="fStrat"><option value="">All</option></select></label>
+    <label>Status <select id="fStatus"><option value="">All</option><option value="done">Finished</option><option value="live">Waiting or open</option></select></label>
+    <button type="button" id="csv">Download CSV</button>
+    <span id="count" style="color:var(--fg-3);font-size:13px"></span>
+  </div>
+  <div class="tw"><table><thead><tr><th>Found (UTC)</th><th>Strategy</th><th>Market</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Status</th><th>Result</th><th>Random twin</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="11" class="empty">Loading…</td></tr></tbody></table></div>
+  <footer>Nothing here is edited by hand. The ledger is saved by the scanner to the public data branch on GitHub every 15 minutes, so every change is visible in its
+    <a href="https://github.com/Plutoski/prop-scout/commits/data/journal.json">history</a>. "Expired" = the limit order never filled within 24 hours; "cancelled" = price reached the target before filling.</footer>
+</main>
+<script>
+const DATA_URL = location.hostname.endsWith("github.io") ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" : "/data/latest.json";
+const NAME = {A: "Strategy A · Varis", B: "Strategy B · Jaybe FX", c: "Contest winner"};
+const nm = s => s && s.startsWith("edge:") ? "Edge · " + s.slice(5) : (NAME[s] || s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R = v => v == null ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
+const LIVE = r => ["pending", "open"].includes(r.swift_status || r.status);
+const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
+const tp1 = r => r.entry == null || r.stop == null ? null : +(2 * r.entry - r.stop).toPrecision(8);
+const done = r => !LIVE(r);
+let ROWS = [];
+function stats(rs){
+  const x = rs.filter(v => v != null); if (!x.length) return null;
+  const sum = x.reduce((a, b) => a + b, 0);
+  return {n: x.length, win: x.filter(v => v > 0).length / x.length, avg: sum / x.length, total: sum};
+}
+function cards(){
+  const groups = {};
+  ROWS.forEach(r => (groups[r.strategy] = groups[r.strategy] || []).push(r));
+  const keys = Object.keys(groups).sort();
+  document.getElementById("cards").innerHTML = keys.length ? keys.map(k => {
+    const g = groups[k], s = stats(g.map(r => r.r_swift)), t = stats(g.map(r => r.r_twin));
+    const live = g.filter(LIVE).length;
+    return `<article class="card"><h2>${esc(nm(k))}</h2><div class="stats">
+      <div class="stat"><div class="k">Finished</div><div class="v">${s ? s.n : 0}</div></div>
+      <div class="stat"><div class="k">Win rate</div><div class="v">${s ? Math.round(s.win * 100) + "%" : "–"}</div></div>
+      <div class="stat"><div class="k">Avg</div><div class="v ${cls(s && s.avg)}">${s ? R(s.avg) : "–"}</div></div>
+      <div class="stat"><div class="k">Total</div><div class="v ${cls(s && s.total)}">${s ? R(s.total) : "–"}</div></div>
+      <div class="stat"><div class="k">Twin avg</div><div class="v ${cls(t && t.avg)}">${t ? R(t.avg) : "–"}</div></div>
+      <div class="stat"><div class="k">Waiting/open</div><div class="v">${live}</div></div></div>
+      <p class="cmp">${s && t ? (s.avg - t.avg >= 0.05 ? "Ahead of its random twins so far." : "Not ahead of its random twins so far.") + (s.n < 30 ? " Too few trades to judge yet (30+ needed)." : "") : "No finished trades yet."}</p></article>`;
+  }).join("") : `<div class="card">No setups recorded yet.</div>`;
+  const sel = document.getElementById("fStrat");
+  if (sel.options.length === 1) keys.forEach(k => sel.add(new Option(nm(k), k)));
+}
+function filtered(){
+  const st = document.getElementById("fStrat").value, ss = document.getElementById("fStatus").value;
+  return ROWS.filter(r => (!st || r.strategy === st) && (!ss || (ss === "done") === done(r)));
+}
+function table(){
+  const rs = filtered();
+  document.getElementById("count").textContent = `${rs.length} setup${rs.length === 1 ? "" : "s"}`;
+  document.getElementById("rows").innerHTML = rs.length ? rs.map(r => `<tr>
+    <td>${esc(String(r.created || "").slice(0, 16).replace("T", " "))}</td><td><span class="tag">${esc(nm(r.strategy))}</span></td>
+    <td>${esc(r.symbol)}</td><td class="${esc(r.direction)}">${esc(r.direction)}</td>
+    <td class="num">${esc(r.entry ?? "–")}</td><td class="num">${esc(r.stop ?? "–")}</td><td class="num">${esc(tp1(r) ?? "–")}</td><td class="num">${esc(r.target ?? "–")}</td>
+    <td>${esc(r.swift_status || r.status || "pending")}</td><td class="num ${cls(r.r_swift)}">${R(r.r_swift)}</td><td class="num ${cls(r.r_twin)}">${R(r.r_twin)}</td></tr>`).join("")
+    : `<tr><td colspan="11" class="empty">Nothing matches.</td></tr>`;
+}
+function csv(){
+  const head = ["created","strategy","symbol","direction","entry","stop","tp1","target","status","result_r","random_twin_r"];
+  const lines = [head.join(",")].concat(filtered().map(r => [r.created, nm(r.strategy), r.symbol, r.direction, r.entry, r.stop, tp1(r), r.target, r.swift_status || r.status, r.r_swift, r.r_twin].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
+  a.download = "prop-scout-ledger.csv"; a.click();
+}
+document.getElementById("fStrat").onchange = table;
+document.getElementById("fStatus").onchange = table;
+document.getElementById("csv").onclick = csv;
+fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(d => { ROWS = d.ledger || []; cards(); table(); })
+  .catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="11" class="empty">Couldn't load the ledger. Try again in a minute.</td></tr>`; });
+</script>
+</body>
+</html>

@@ -81,6 +81,27 @@ def test_journal_scores_a_finished_trade():
     assert e["status"] == "win" and e["r_hold"] > 1.8, e
 
 
+def test_journal_swift_and_random_twin():
+    import journal, pandas as pd
+    t0 = pd.Timestamp("2026-12-01 00:00", tz="UTC")
+    rows = [[1.1005, 1.1006, 1.0999, 1.1002], [1.1002, 1.1011, 1.1001, 1.1009],
+            [1.1009, 1.1031, 1.1008, 1.1029], [1.1029, 1.1030, 1.0960, 1.0965]]
+    m15 = pd.DataFrame(rows, columns=["Open", "High", "Low", "Close"],
+                       index=[t0 + pd.Timedelta(minutes=15 * k) for k in range(4)])
+    j = {"entries": []}
+    s = {"strategy": "A", "direction": "BUY", "entry": 1.1, "stop": 1.099, "target": 1.103,
+         "rr": 2.8, "score": 7, "zone_far": 1.0992}
+    journal.add(j, "EURUSD", s, t0, True, False)
+    journal.update(j, {"EURUSD": m15})
+    e = j["entries"][0]
+    assert e["r_swift"] is not None and e["r_swift"] > 1 and e["zone_far"] == 1.0992
+    assert e["r_twin"] is not None
+    tw = journal.twin(e)
+    assert tw == journal.twin(e)                         # same coin every scan
+    assert abs(abs(tw["entry"] - tw["stop"]) - 0.001) < 1e-12
+    assert "twin" in journal.summary(j)["A_all"] and "swift" in journal.summary(j)["A_all"]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

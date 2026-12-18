@@ -12,9 +12,12 @@ Rules (all chosen to be conservative, so results are never flattered):
   * When one candle touches both stop and target, it counts as a loss.
   * Result is in R (1R = entry-to-stop distance), AFTER costs from costs.py.
 
-Two ways to manage an open trade:
+Three ways to manage an open trade:
   "hold"  - stop or target, nothing in between.
   "jaybe" - Jaybe FX's rule: at 1:1, close half and move the stop to break-even.
+  "swift" - the signal format shown to users since 18 Dec 2026: TP1 at 1:1 (close half,
+            stop to break-even), TP2 at the target, and the trade is closed at the
+            candle's close 48 hours after it filled if neither target nor stop was hit.
 """
 import pandas as pd
 
@@ -22,6 +25,7 @@ import costs
 
 EXPIRY_HOURS = 24
 MAX_HOLD_DAYS = 5
+SWIFT_HOLD_HOURS = 48
 
 
 def resolve(setup, after, management="hold", expiry_hours=EXPIRY_HOURS):
@@ -43,7 +47,8 @@ def resolve(setup, after, management="hold", expiry_hours=EXPIRY_HOURS):
     t_ns = ts.as_unit("ns").asi8          # index may be in us or ns: compare in ns
     hi_a, lo_a, cl_a = after["High"].values, after["Low"].values, after["Close"].values
     expiry_ns = (created + pd.Timedelta(hours=expiry_hours)).value
-    hold_ns = pd.Timedelta(days=MAX_HOLD_DAYS).value
+    hold_ns = (pd.Timedelta(hours=SWIFT_HOLD_HOURS) if management == "swift"
+               else pd.Timedelta(days=MAX_HOLD_DAYS)).value
 
     filled = None
     partial = False
@@ -70,7 +75,7 @@ def resolve(setup, after, management="hold", expiry_hours=EXPIRY_HOURS):
 
         hit_stop = lo <= cur_stop if buy else hi >= cur_stop
         hit_target = hi >= target if buy else lo <= target
-        if management == "jaybe" and not partial:
+        if management in ("jaybe", "swift") and not partial:
             hit_one_r = hi >= one_r if buy else lo <= one_r
             if hit_stop:
                 return _done("loss", -1.0 - cost_r, ts[filled], ts[i])

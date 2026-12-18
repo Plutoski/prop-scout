@@ -95,6 +95,21 @@ def test_break_even_formula():
     assert abs(costs.break_even_hit_rate("EURUSD", 1.1, 1.099, 1.102) - (0.0011 / 0.003)) < 1e-9
 
 
+def test_swift_half_at_tp1_then_breakeven():
+    r = o.resolve(buy(), candles([[1.1005, 1.1006, 1.0999, 1.1002],    # fills
+                                  [1.1002, 1.1011, 1.1001, 1.1009],    # TP1 (1R)
+                                  [1.1009, 1.1010, 1.0999, 1.1000]]), "swift")   # back to entry
+    assert r["status"] == "half_win" and abs(r["r"] - (0.5 - C)) < 1e-9, r
+
+
+def test_swift_closes_after_48_hours():
+    rows = [[1.1005, 1.1006, 1.0999, 1.1002]] + [[1.1003, 1.1004, 1.1002, 1.1003]] * 200
+    r = o.resolve(buy(), candles(rows), "swift")
+    assert r["status"] == "timeout", r
+    closed = pd.Timestamp(r["closed_at"]); filled = pd.Timestamp(r["filled_at"])
+    assert pd.Timedelta(hours=48) < closed - filled <= pd.Timedelta(hours=48, minutes=15)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

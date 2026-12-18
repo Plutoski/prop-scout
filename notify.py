@@ -27,6 +27,7 @@ import jaybe
 import journal
 import scanner
 import seiden
+import tg_commands
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
@@ -75,10 +76,15 @@ def format_signal(r, s):
     lines = [
         f"{'🔴 SELL' if s['direction'] == 'SELL' else '🟢 BUY'} {r['symbol']}  ·  {grade}",
         STRATEGY_NAMES[strat] + (f"  ·  contest winner {s['version']}" if s.get("version") else ""),
-        f"Entry  {s['entry']}  (limit order)",
+        (f"Entry zone {s['entry_zone'][0]} - {s['entry_zone'][1]}  (limit at {s['entry']})"
+         if s.get("entry_zone") else f"Entry  {s['entry']}  (limit order)"),
         f"Stop   {s['stop']}",
-        f"Target {s['target']}   (RR {s['rr']} after est. costs)",
+        (f"TP1    {s['tp1']}  (1:1, close half, move stop to entry)" if s.get("tp1") is not None else None),
+        f"TP2    {s['target']}   (RR {s['rr']} after est. costs)",
+        (f"Time limit {s['time_limit_hours']}h after fill: close if neither stop nor TP2 is hit"
+         if s.get("time_limit_hours") else None),
     ]
+    lines = [x for x in lines if x is not None]
     if s.get("break_even_win_rate") is not None:
         lines.append(f"Break-even win rate {s['break_even_win_rate']:.0%}")
     lines += [
@@ -88,7 +94,25 @@ def format_signal(r, s):
     if r.get("note"):
         lines.append(f"Note: {r['note']}")
     lines.append("Check the zone on your chart before you enter.")
+    lines.append(edge_live.NOTICE)
     return "\n".join(lines)
+
+
+def swift_levels(s):
+    """The signal format shown to users: entry zone, TP1 at 1:1 (half off, stop to
+    break-even), TP2 at the target, closed after 48 hours. Tracked the same way
+    (outcomes.py "swift")."""
+    def decimals(x):
+        t = repr(float(x))
+        return len(t.split(".")[1]) if "." in t and "e" not in t else 8
+    dp = min(max([decimals(s[k]) for k in ("entry", "stop", "target")] + [5 if abs(s["entry"]) < 10 else 2]), 8)
+    risk = s["entry"] - s["stop"]
+    s["tp1"] = round(s["entry"] + risk, dp)
+    if s.get("zone_far") is not None:
+        lo, hi = sorted((s["entry"], round(s["zone_far"], dp)))
+        s["entry_zone"] = [lo, hi]
+    s["time_limit_hours"] = 48
+    return s
 
 
 def load_sent():
@@ -230,6 +254,10 @@ def scan_once():
         results.append(r)
         b_results.append(rb)
 
+    for r in results + b_results:
+        for s_ in r.get("setups", []) or []:
+            swift_levels(s_)
+
     # Paper-track everything both strategies found (nobody trades these)
     j = journal.load()
     for r in results:
@@ -276,21 +304,24 @@ def scan_once():
             sent[key] = datetime.now(timezone.utc).isoformat(timespec="seconds")
             edge_live.record(j, s)
             delivered += 1
+    latest = {"scanned_at": now.isoformat(timespec="seconds"),
+              "results": results, "jaybe": b_results,
+              "alerts_from": allowed, "alerts_why": why,
+              "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
+              "track_record": journal.summary(j),
+              "backtest": backtest_brief(bt),
+              "refine": refine_brief(),
+              "contest": contest_brief(ct),
+              "edge": edge_live.brief(e),
+              "edge_signals": edge_signals,
+              "ledger": journal.ledger(j),
+              "notice": edge_live.NOTICE}
+    tg_commands.handle(TOKEN, CHAT_ID, json.loads(json.dumps(latest, default=str)), j, send)
     journal.save(j)
     with open(SENT_FILE, "w") as f:
         json.dump(sent, f, indent=1)
     with open(LATEST_FILE, "w") as f:
-        json.dump({"scanned_at": now.isoformat(timespec="seconds"),
-                   "results": results, "jaybe": b_results,
-                   "alerts_from": allowed, "alerts_why": why,
-                   "costs_are_estimates": costs.COSTS_ARE_ESTIMATES,
-                   "track_record": journal.summary(j),
-                   "backtest": backtest_brief(bt),
-                   "refine": refine_brief(),
-                   "contest": contest_brief(ct),
-                   "edge": edge_live.brief(e),
-                   "edge_signals": edge_signals,
-                   "notice": edge_live.NOTICE}, f, indent=1, default=str)
+        json.dump(latest, f, indent=1, default=str)
     stamp = datetime.now().strftime("%H:%M")
     errors = [r["error"] for r in results if "error" in r]
     print(f"[{stamp}] scanned {len(results)} markets, sent {delivered} new signal(s), "

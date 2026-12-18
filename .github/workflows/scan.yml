@@ -43,6 +43,7 @@ jobs:
           python test_edge_families.py
           python test_edge_winchance.py
           python test_edge_live.py
+          python test_tg_commands.py
 
       - name: Get saved data (data branch)
         run: |
