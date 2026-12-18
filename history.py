@@ -201,7 +201,30 @@ def sanity(sym, d1, h1, m15):
     return issues
 
 
+def probe():
+    """One request to each source, to see who answers GitHub's machines."""
+    urls = {
+        "dukascopy": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/10/02/BID_candles_min_1.bi5",
+        "dukascopy_tick": "https://datafeed.dukascopy.com/datafeed/EURUSD/2026/10/02/10h_ticks.bi5",
+        "binance": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/15m/BTCUSDT-15m-2026-10.zip",
+        "fxcm": "https://candledata.fxcorporate.com/m1/EURUSD/2026/40.csv.gz",
+        "fxcm_gold": "https://candledata.fxcorporate.com/m1/XAUUSD/2026/40.csv.gz",
+    }
+    for name, url in urls.items():
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                body = r.read()
+                print(f"{name}: HTTP {r.status}, {len(body)} bytes, {time.time() - t0:.1f}s")
+        except urllib.error.HTTPError as e:
+            print(f"{name}: HTTP {e.code} {e.reason}, {time.time() - t0:.1f}s")
+        except Exception as e:
+            print(f"{name}: {type(e).__name__} {e}, {time.time() - t0:.1f}s")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["probe"]:
+        probe()
     if sys.argv[1:2] == ["check"]:
         for sym in list(DUKAS) + list(BINANCE):
             t0 = time.time()

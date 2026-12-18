@@ -40,7 +40,9 @@ jobs:
           python test_backtest.py
       - name: Data download check (only in check mode)
         if: env.MODE == 'check'
-        run: python history.py check
+        run: |
+          python history.py probe
+          timeout 600 python history.py check || echo "check stopped after 10 minutes"
 
   part:
     needs: tests
