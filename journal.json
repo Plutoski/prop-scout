@@ -246,10 +246,10 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-18 09:30:48.224387+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
-   "filled_at": null,
+   "filled_at": "2026-12-18 12:15:00+00:00",
    "closed_at": null
   },
   {
