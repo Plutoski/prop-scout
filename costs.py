@@ -34,14 +34,17 @@ FOREX = tuple(PIP)
 # A stop must be at least this many times the cost, or the trade is mostly fees.
 MIN_STOP_X_COST = 3.0
 
+# Stress test: the contest re-scores with costs 1.5x higher. Always 1.0 in live use.
+COST_MULT = 1.0
+
 
 def cost(symbol, price=None):
     """Round-trip cost in price units. Coins in PCT_COST need the trade's price."""
     if symbol in PCT_COST:
         if price is None:
             raise ValueError(f"{symbol}: cost depends on the price")
-        return PCT_COST[symbol] * abs(price)
-    return COST[symbol]
+        return PCT_COST[symbol] * abs(price) * COST_MULT
+    return COST[symbol] * COST_MULT
 
 
 def cost_in_r(symbol, entry, stop):

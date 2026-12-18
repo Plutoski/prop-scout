@@ -309,6 +309,7 @@ def analyze(sym, d1, h1, m15):
             "score": score, "score_parts": {"trend": trend_pts, "sweep": sweep_pts,
                                             "zone": zone_pts, "rr": rr_pts},
             "why": "; ".join(why), "zone_formed": z["formed"],
+            "zone_far": z["bottom"] if buy else z["top"],
             "distance_in_daily_ranges": round(abs(near_edge - price) / adr, 2),
         })
 

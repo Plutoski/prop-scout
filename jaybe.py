@@ -250,6 +250,7 @@ def analyze(sym, h1, m15):
                 f"(impulse + FVG + BOS) tapped {tap_time:%d %b %H:%M}; 15m shift "
                 f"{idx[q]:%d %b %H:%M} with FVG and liquidity sweep; RR {rr:.1f} after costs"),
         "zone_formed": str(idx[q]),
+        "zone_far": float(ml[ext] if bull else mh[ext]),
         "created": str(idx[q]),
     }]
     return out

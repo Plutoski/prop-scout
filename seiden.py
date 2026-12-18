@@ -63,17 +63,14 @@ def zones(m15):
         if away < scanner.DEPART_X * height:
             continue
         # revisits after it left; a close through the far edge kills the zone
-        visits, inside, broken = 0, True, False
-        for k in range(i + 1, n):
-            touch = l[k] <= proximal if up else h[k] >= proximal
-            if (up and c[k] < distal) or (not up and c[k] > distal):
-                broken = True
-                break
-            if touch and not inside:
-                visits += 1
-            inside = touch
-        if broken:
+        # (vectorised: the backtest calls this tens of thousands of times)
+        cl, lo_, hi_ = c[i + 1:], l[i + 1:], h[i + 1:]
+        through = (cl < distal) if up else (cl > distal)
+        if through.any():
             continue
+        touch = (lo_ <= proximal) if up else (hi_ >= proximal)
+        prev = np.r_[True, touch[:-1]]                     # "inside" right after the move
+        visits = int(np.sum(touch & ~prev))
         out.append({"kind": "demand" if up else "supply", "proximal": float(proximal),
                     "distal": float(distal), "base_len": len(base),
                     "strength": round(float(move[i] / avg[i - 1]), 1), "visits": visits,
