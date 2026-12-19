@@ -58,6 +58,13 @@ def test_swift_levels():
     assert "Entry zone 1.281 - 1.2817" in text and "TP1" in text and "48h" in text and "not financial advice" in text
 
 
+def test_menu_matches_the_commands():
+    import tg_commands as t
+    assert len(t.MENU) <= 100 and all(c.islower() and len(d) <= 256 for c, d in t.MENU)
+    for c, _ in t.MENU:
+        assert not (t.answer("/" + c, {"ledger": [], "results": []}, {"entries": []}) or "").startswith("Unknown"), c
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

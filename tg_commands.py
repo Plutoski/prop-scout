@@ -37,6 +37,18 @@ HELP = ("Prop Scout agent room (paper only, replies within 15 min):\n"
         "/took ID why - you took a journal setup\n/skip ID why - you skipped it\n"
         "/result ID 1.5 - your real result in R (optional)\n/mine - your picks vs your skips\n"
         "/help - this list")
+# The bot's command menu (shown when you tap "/" or Menu in Telegram). Set by
+# .github/workflows/telegram-menu.yml with:  python tg_commands.py menu
+MENU = [("mine", "Your picks vs your skips (journal)"),
+        ("took", "I took a setup: /took ID reason"),
+        ("skip", "I skipped a setup: /skip ID reason"),
+        ("result", "My real result in R: /result ID 1.5"),
+        ("ask", "What the scanner sees: /ask EURUSD"),
+        ("open", "Setups waiting or open"),
+        ("closed", "Last 10 finished setups"),
+        ("performance", "Results vs random twins"),
+        ("status", "Alert route and last scan"),
+        ("help", "All commands")]
 NAMES = {"A": "Strategy A (Varis)", "B": "Strategy B (Jaybe FX)", "c": "Contest winner"}
 
 
@@ -228,3 +240,24 @@ def handle(token, chat_id, latest, j, send):
         if reply and send(reply):
             answered += 1
     return answered
+
+
+def set_menu(token):
+    """Tell Telegram the bot's command list (replaces any old list). Returns True on success."""
+    body = urllib.parse.urlencode({"commands": json.dumps([{"command": c, "description": d} for c, d in MENU])}).encode()
+    ctx = ssl.create_default_context(cafile=certifi.where())
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/setMyCommands", data=body,
+                                timeout=20, context=ctx) as r:
+        return json.load(r).get("ok") is True
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if sys.argv[1:2] == ["menu"]:
+        tok = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+        if not tok:
+            raise SystemExit("TELEGRAM_BOT_TOKEN secret is missing")
+        if not set_menu(tok):
+            raise SystemExit("Telegram refused the command menu")
+        print(f"Command menu set: {', '.join('/' + c for c, _ in MENU)}")
