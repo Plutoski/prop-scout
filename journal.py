@@ -133,8 +133,10 @@ LEDGER_KEYS = ("strategy", "symbol", "direction", "entry", "stop", "target", "zo
 def ledger(j):
     """Every setup ever written down, newest first, for the public ledger page.
     Entries are never edited after the fact except to record what price did next; the
-    data branch's git history shows every change."""
-    rows = [{k: e.get(k) for k in LEDGER_KEYS} for e in j.get("entries", [])]
+    data branch's git history shows every change. Each row carries its short journal ID
+    (my_journal.setup_id), used by /took and /skip."""
+    import my_journal
+    rows = [dict({k: e.get(k) for k in LEDGER_KEYS}, id=my_journal.setup_id(e)) for e in j.get("entries", [])]
     for x in j.get("edge_trades", []):
         rows.append({"strategy": "edge:" + x["version"], "symbol": x["symbol"], "direction": x["direction"],
                      "created": x["signal_time"], "status": "closed" if x.get("r") is not None else "open",

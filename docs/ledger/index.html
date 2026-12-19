@@ -65,8 +65,8 @@ footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
     <button type="button" id="csv">Download CSV</button>
     <span id="count" style="color:var(--fg-3);font-size:13px"></span>
   </div>
-  <div class="tw"><table><thead><tr><th>Found (UTC)</th><th>Strategy</th><th>Market</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Status</th><th>Result</th><th>Random twin</th></tr></thead>
-    <tbody id="rows"><tr><td colspan="11" class="empty">Loading…</td></tr></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>Found (UTC)</th><th>ID</th><th>Strategy</th><th>Market</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Status</th><th>Result</th><th>Random twin</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="12" class="empty">Loading…</td></tr></tbody></table></div>
   <footer>Nothing here is edited by hand. The ledger is saved by the scanner to the public data branch on GitHub every 15 minutes, so every change is visible in its
     <a href="https://github.com/Plutoski/prop-scout/commits/data/journal.json">history</a>. "Expired" = the limit order never filled within 24 hours; "cancelled" = price reached the target before filling.</footer>
 </main>
@@ -113,11 +113,11 @@ function table(){
   const rs = filtered();
   document.getElementById("count").textContent = `${rs.length} setup${rs.length === 1 ? "" : "s"}`;
   document.getElementById("rows").innerHTML = rs.length ? rs.map(r => `<tr>
-    <td>${esc(String(r.created || "").slice(0, 16).replace("T", " "))}</td><td><span class="tag">${esc(nm(r.strategy))}</span></td>
+    <td>${esc(String(r.created || "").slice(0, 16).replace("T", " "))}</td><td class="num">${esc(r.id || "–")}</td><td><span class="tag">${esc(nm(r.strategy))}</span></td>
     <td>${esc(r.symbol)}</td><td class="${esc(r.direction)}">${esc(r.direction)}</td>
     <td class="num">${esc(r.entry ?? "–")}</td><td class="num">${esc(r.stop ?? "–")}</td><td class="num">${esc(tp1(r) ?? "–")}</td><td class="num">${esc(r.target ?? "–")}</td>
     <td>${esc(r.swift_status || r.status || "pending")}</td><td class="num ${cls(r.r_swift)}">${R(r.r_swift)}</td><td class="num ${cls(r.r_twin)}">${R(r.r_twin)}</td></tr>`).join("")
-    : `<tr><td colspan="11" class="empty">Nothing matches.</td></tr>`;
+    : `<tr><td colspan="12" class="empty">Nothing matches.</td></tr>`;
 }
 function csv(){
   const head = ["created","strategy","symbol","direction","entry","stop","tp1","target","status","result_r","random_twin_r"];
@@ -130,7 +130,7 @@ document.getElementById("fStrat").onchange = table;
 document.getElementById("fStatus").onchange = table;
 document.getElementById("csv").onclick = csv;
 fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(d => { ROWS = d.ledger || []; cards(); table(); })
-  .catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="11" class="empty">Couldn't load the ledger. Try again in a minute.</td></tr>`; });
+  .catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="12" class="empty">Couldn't load the ledger. Try again in a minute.</td></tr>`; });
 </script>
 </body>
 </html>
