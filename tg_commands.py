@@ -11,6 +11,10 @@ Answers come straight from the scanner's numbers (no AI writing the numbers).
   /open          paper trades waiting or open
   /closed        the last 10 finished paper trades
   /performance   results per strategy vs their random twins
+  /took ID why   you took this journal setup (my_journal.py)
+  /skip ID why   you skipped it
+  /result ID 1.5 what you really made on it, in R (optional)
+  /mine          your picks vs the setups you skipped
   /help          this list
 """
 import json
@@ -20,14 +24,19 @@ import urllib.parse
 import urllib.request
 
 import certifi
+import pandas as pd
 
 import edge_live
+import my_journal
 import scanner
 
 HELP = ("Prop Scout agent room (paper only, replies within 15 min):\n"
         "/status - alert route and last scan\n/ask EURUSD - what the scanner sees on a market\n"
         "/open - paper trades waiting or open\n/closed - last 10 finished paper trades\n"
-        "/performance - results vs random twins\n/help - this list")
+        "/performance - results vs random twins\n"
+        "/took ID why - you took a journal setup\n/skip ID why - you skipped it\n"
+        "/result ID 1.5 - your real result in R (optional)\n/mine - your picks vs your skips\n"
+        "/help - this list")
 NAMES = {"A": "Strategy A (Varis)", "B": "Strategy B (Jaybe FX)", "c": "Contest winner"}
 
 
@@ -55,7 +64,7 @@ def _perf_line(label, rs, twins):
     return line
 
 
-def answer(text, latest, j):
+def answer(text, latest, j, at=None):
     """Reply text for one command (None = not a command we know)."""
     parts = (text or "").strip().split()
     if not parts or not parts[0].startswith("/"):
@@ -131,7 +140,65 @@ def answer(text, latest, j):
             lines.append(_perf_line("Edge Search", et, []))
         lines.append("Full ledger: https://prop-scout-docs.vercel.app/ledger/")
         return "\n".join(lines)
+    if cmd in ("/took", "/skip", "/result"):
+        when = pd.Timestamp(int(at), unit="s", tz="UTC") if at else None
+        return journal_reply(cmd, parts, latest, my_journal.write, when)
+    if cmd == "/mine":
+        return mine_text(latest.get("my_journal") or {})
     return "Unknown command. " + HELP
+
+
+def journal_reply(cmd, parts, latest, save, at=None):
+    """Check and save one /took, /skip or /result. `save` stores the mark (a file here,
+    a GitHub dispatch from the website function)."""
+    if len(parts) < 2:
+        return f"Send {cmd} and the setup ID from the journal message, e.g. {cmd} a3f9c1" + \
+            (" 1.5" if cmd == "/result" else " your reason")
+    sid = parts[1].lower()
+    row = next((x for x in latest.get("ledger", []) if x.get("id") == sid), None)
+    if row is None:
+        return f"I can't find setup {sid}. Copy the ID from the journal message (6 letters/digits)."
+    try:
+        mark = my_journal.clean(cmd, sid, " ".join(parts[2:]), at)
+    except ValueError as err:
+        return f"Not saved: {err}."
+    save(mark)
+    what = (f"result {mark['r']:+g}R" if cmd == "/result" else
+            "took" if cmd == "/took" else "skipped")
+    late = row.get("filled_at") and cmd != "/result"
+    return (f"Saved: {what} {row['direction']} {row['symbol']} ({sid})."
+            + (" Note: the entry had already filled, so this counts as LATE and is left out of "
+               "your score (hindsight)." if late else "")
+            + "\nSend /mine to see your picks vs your skips.")
+
+
+def _line(label, st):
+    if not st or not st.get("n"):
+        return f"{label}: none finished yet"
+    return (f"{label}: {st['n']} finished, {st['win_rate']:.0%} wins, avg {_fmt_r(st['avg_r'])}, "
+            f"total {_fmt_r(st['total_r'])}")
+
+
+def mine_text(m):
+    if not m:
+        return "No journal data yet. Reply /took or /skip to a JOURNAL SETUP message to start."
+    out = ["Your journal (scored by the same TP1/TP2/48h rules, after est. costs):",
+           _line("Setups you took", m.get("took")), _line("Setups you skipped", m.get("skipped")),
+           _line("All strict setups", m.get("all_strict_setups"))]
+    if (m.get("your_actual_results") or {}).get("n"):
+        out.append(_line("Your real results (/result)", m["your_actual_results"]))
+    out.append(f"Verdict: {m.get('verdict')}")
+    extra = []
+    if m.get("waiting"):
+        extra.append(f"{m['waiting']} picks still running")
+    if m.get("late_marks"):
+        extra.append(f"{m['late_marks']} late marks not counted")
+    if extra:
+        out.append("(" + ", ".join(extra) + ")")
+    for h in (m.get("recent") or [])[:5]:
+        out.append(f"· {h['action']} {h['direction']} {h['symbol']} ({h['id']}): {h.get('reason') or 'no reason'}")
+    out.append("Updated every 15 minutes. " + edge_live.NOTICE)
+    return "\n".join(out)
 
 
 def handle(token, chat_id, latest, j, send):
@@ -155,7 +222,7 @@ def handle(token, chat_id, latest, j, send):
         if str((msg.get("chat") or {}).get("id")) != str(chat_id):
             continue                             # only your chat
         try:
-            reply = answer(msg.get("text", ""), latest, j)
+            reply = answer(msg.get("text", ""), latest, j, at=msg.get("date"))
         except Exception as err:
             reply = f"Sorry, that command failed ({err})."
         if reply and send(reply):

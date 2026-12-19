@@ -68,7 +68,8 @@ code{font-family:var(--mono);font-size:13px;background:var(--muted);padding:1px 
   <div class="grid" id="grid"><div class="card">Loading…</div></div>
   <div class="card" style="margin-bottom:40px"><h2><span class="chan">#</span>ask-the-agent (Telegram)</h2>
     <p style="margin:0;color:var(--fg-2);font-size:14px">Send these to your Prop Scout bot. It answers within 15 minutes, only in your own chat, using the scanner's numbers:
-    <code>/status</code> <code>/ask EURUSD</code> <code>/open</code> <code>/closed</code> <code>/performance</code> <code>/help</code></p></div>
+    <code>/status</code> <code>/ask EURUSD</code> <code>/open</code> <code>/closed</code> <code>/performance</code> <code>/help</code></p>
+    <p style="margin:10px 0 0;color:var(--fg-2);font-size:14px">Your journal: reply to a JOURNAL SETUP message with <code>/took ID why</code> or <code>/skip ID why</code> before the entry fills, optionally <code>/result ID 1.5</code>, and check <code>/mine</code>.</p></div>
 </main>
 <script>
 const DATA_URL = location.hostname.endsWith("github.io") ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" : "/data/latest.json";
@@ -105,6 +106,14 @@ function render(d){
   ["A", "B"].forEach(k => { const t = tr[k + "_all"]; if (!t) return; const s = t.swift || {}, w = t.twin || {};
     perf.push(`<li>${esc(NAME[k])}: ${s.trades || 0} finished${s.trades ? `, ${Math.round((s.win_rate || 0) * 100)}% wins, avg <b class="${cls(s.avg_r)}">${R(s.avg_r)}</b>` : ""}<small>Random twins: ${w.trades ? "avg " + R(w.avg_r) : "no finished twins yet"} · ${t.waiting || 0} waiting or open</small></li>`); });
   perf.push(`<li><a href="../ledger/">Full results ledger →</a></li>`);
+  const mj = d.my_journal || {}, mine = [];
+  const ml = (label, st) => `<li>${label}: ${st && st.n ? `${st.n} finished, ${Math.round(st.win_rate * 100)}% wins, avg <b class="${cls(st.avg_r)}">${R(st.avg_r)}</b>` : "none finished yet"}</li>`;
+  if (d.my_journal) {
+    mine.push(ml("Setups you took", mj.took), ml("Setups you skipped", mj.skipped), ml("All strict setups", mj.all_strict_setups));
+    if (mj.your_actual_results && mj.your_actual_results.n) mine.push(ml("Your real results", mj.your_actual_results));
+    mine.push(`<li>Verdict: <b>${esc(mj.verdict)}</b><small>${mj.waiting || 0} picks running · ${mj.late_marks || 0} late marks not counted (sent after the entry filled)</small></li>`);
+    (mj.recent || []).slice(0, 5).forEach(h => mine.push(`<li>${esc(h.action)} <span class="${esc(h.direction)}">${esc(h.direction)}</span> ${esc(h.symbol)} · ${esc(h.id)}<small>${esc(h.reason || "no reason given")}</small></li>`));
+  }
   const risk = [];
   res.filter(r => r.error).forEach(r => risk.push(`<li>${esc(r.error)}</li>`));
   if (!(d.alerts_from || []).length) risk.push(`<li>Alerts are off<small>${esc(d.alerts_why || "")}</small></li>`);
@@ -116,6 +125,7 @@ function render(d){
     + card("open-positions", "Paper trades waiting or open", open, "None right now.")
     + card("closed-trades", "Last finished paper trades", closed, "No finished paper trades yet.")
     + card("performance", "Performance (TP1/TP2/48h, after est. costs)", perf, "")
+    + card("my-journal", "Your journal: your picks vs your skips", mine, "No journal marks yet. Reply /took or /skip to a JOURNAL SETUP message.")
     + card("risk-alerts", "Risk alerts", risk, "No risk alerts.");
 }
 fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(render)

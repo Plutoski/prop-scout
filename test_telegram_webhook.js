@@ -25,6 +25,21 @@ assert.ok(h.answer("/closed", D).includes("-1.10R") && h.answer("/closed", D).in
 assert.ok(h.answer("/performance", D).includes("random twins avg +0.40R"));
 assert.strictEqual(h.answer("hello", D), null);
 assert.ok(h.answer("/nope", D).startsWith("Unknown command"));
+// journal: /took checks the ID against the ledger; late marks are flagged; /result needs a number
+const DJ = { ledger: [{ id: "a3f9c1", strategy: "A", symbol: "EURUSD", direction: "BUY", filled_at: null },
+                      { id: "bbbbbb", strategy: "A", symbol: "GBPUSD", direction: "SELL", filled_at: "2026-12-18T10:00:00Z" }] };
+let jm = h.journalMark("/took a3f9c1 clean sweep", DJ, 1766000000);
+assert.strictEqual(jm.mark.action, "took"); assert.strictEqual(jm.mark.text, "clean sweep");
+assert.ok(jm.text.startsWith("Saved: took BUY EURUSD"));
+assert.ok(!h.journalMark("/skip 000000", DJ).mark);
+assert.ok(h.journalMark("/skip bbbbbb", DJ).text.includes("LATE"));
+assert.ok(!h.journalMark("/result a3f9c1 lots", DJ).mark);
+assert.ok(h.journalMark("/result a3f9c1 -1", DJ).text.includes("result -1R"));
+assert.ok(new Date(h.journalMark("/took a3f9c1", DJ, 4102444800).mark.at) <= new Date(), "no future times");
+assert.ok(h.mineText(null).startsWith("No journal data"));
+assert.ok(h.mineText({ took: { n: 2, win_rate: 0.5, avg_r: 0.25, total_r: 0.5 }, skipped: { n: 0 }, verdict: "too early" }).includes("Verdict: too early"));
+assert.ok(h.answer("/help", D).includes("/took ID"));
+
 assert.strictEqual(h.sha256(123), require("crypto").createHash("sha256").update("123").digest("hex"));
 
 // the handler ignores other chats and answers the owner, without any token
@@ -37,6 +52,10 @@ assert.strictEqual(h.sha256(123), require("crypto").createHash("sha256").update(
     const r = await call({ message: { chat: { id: 42 }, text: "/status" } });
     assert.strictEqual(r.method, "sendMessage"); assert.strictEqual(r.chat_id, 42);
     assert.deepStrictEqual(await call({ message: { chat: { id: 42 }, text: "hi" } }), {});
+    // without the Vercel token, a journal command explains how to connect and saves nothing
+    delete process.env.GH_JOURNAL_TOKEN;
+    const nt = await call({ message: { chat: { id: 42 }, text: "/took a3f9c1", date: 1766000000 } });
+    assert.ok(nt.text.startsWith("Not saved") || nt.text.startsWith("I can't find"));
   } finally { global.fetch = realFetch; }
   console.log("telegram.js: all tests passed");
 })();

@@ -1,0 +1,41 @@
+name: Save a journal mark
+
+# Started by the website's Telegram function when you send /took, /skip or /result
+# (docs/api/telegram.js -> GitHub "repository_dispatch"). Saves the mark as its own small file
+# in marks/ on the data branch, so it can never overwrite another save.
+# The message text is only ever read by Python from the event file, never pasted into a shell
+# command, so nothing you type can run as code.
+
+on:
+  repository_dispatch:
+    types: [journal]
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas
+      - name: Save the mark to the data branch
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          python my_journal.py save /tmp/data/marks
+          cd /tmp/data
+          git config user.name "prop-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marks
+          git diff --cached --quiet && exit 0
+          git commit -m "journal mark"
+          for i in 1 2 3 4 5; do
+            git pull --rebase --quiet origin data && git push origin HEAD:data && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

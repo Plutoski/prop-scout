@@ -25,6 +25,7 @@ import costs
 import edge_live
 import jaybe
 import journal
+import my_journal
 import scanner
 import seiden
 import tg_commands
@@ -41,6 +42,7 @@ CONTEST_FILE = os.path.join(HERE, "contest.json")
 MIN_SCORE = 7          # STRICT: only setups scoring 7/8 or more
 REQUIRE_SWEEP = True   # STRICT: the 1H liquidity sweep must have happened
 EVERY_MINUTES = 15     # how often to scan
+JOURNAL_PINGS = True   # send strict A and all B setups to your Telegram as JOURNAL setups (not signals)
 
 
 def send(text):
@@ -96,6 +98,32 @@ def format_signal(r, s):
     lines.append("Check the zone on your chart before you enter.")
     lines.append(edge_live.NOTICE)
     return "\n".join(lines)
+
+
+def format_journal_ping(r, s):
+    """A strict setup for YOUR journal. Not a proven signal: the coded rules lost money in
+    the 2-year test. You decide; replying /took or /skip measures whether your judgement adds
+    an edge (my_journal.py)."""
+    sid = my_journal.setup_id({"strategy": s.get("strategy", "A"), "symbol": r["symbol"],
+                               "direction": s["direction"], "entry": s["entry"], "stop": s["stop"]})
+    strat = s.get("strategy", "A")
+    lines = [f"📓 JOURNAL SETUP · ID {sid}",
+             f"{'🔴 SELL' if s['direction'] == 'SELL' else '🟢 BUY'} {r['symbol']}  ·  "
+             + (f"score {s['score']}/8" if strat == "A" else STRATEGY_NAMES.get(strat, strat)),
+             (f"Entry zone {s['entry_zone'][0]} - {s['entry_zone'][1]}  (limit at {s['entry']})"
+              if s.get("entry_zone") else f"Entry  {s['entry']}  (limit order)"),
+             f"Stop   {s['stop']}",
+             (f"TP1    {s['tp1']}  (1:1, close half, stop to entry)" if s.get("tp1") is not None else None),
+             f"TP2    {s['target']}  ·  48h time limit",
+             f"Why: {s.get('why', '')}",
+             f"Price now {r.get('price')} · data {r.get('as_of')}",
+             "",
+             "NOT a proven signal: the coded rules lost money in the 2-year test.",
+             "Check your chart, decide, then reply BEFORE the entry fills:",
+             f"/took {sid} your reason",
+             f"/skip {sid} your reason",
+             edge_live.NOTICE]
+    return "\n".join(x for x in lines if x is not None)
 
 
 def swift_levels(s):
@@ -260,13 +288,23 @@ def scan_once():
 
     # Paper-track everything both strategies found (nobody trades these)
     j = journal.load()
+    new_for_journal = []                 # (result, setup) seen for the first time
     for r in results:
         for s in r.get("setups", []):
-            journal.add(j, r["symbol"], s, now, strict_enough(s), alerted=False)
+            strict = strict_enough(s)
+            if journal.add(j, r["symbol"], s, now, strict, alerted=False) and strict:
+                new_for_journal.append((r, s))
     for rb in b_results:
         for s in rb.get("setups", []):
-            journal.add(j, rb["symbol"], s, now, True, alerted=False)
+            if journal.add(j, rb["symbol"], s, now, True, alerted=False):
+                new_for_journal.append((rb, s))
     journal.update(j, m15_by_sym)
+    if JOURNAL_PINGS:
+        for r, s in new_for_journal:
+            try:
+                send(format_journal_ping(r, s))
+            except Exception as err:     # a failed ping must never stop the scan
+                print(f"journal ping skipped ({err})")
 
     bt = load_backtest()
     ct = load_contest()
@@ -315,6 +353,7 @@ def scan_once():
               "edge": edge_live.brief(e),
               "edge_signals": edge_signals,
               "ledger": journal.ledger(j),
+              "my_journal": my_journal.summary(j["entries"], my_journal.load_marks()),
               "notice": edge_live.NOTICE}
     tg_commands.handle(TOKEN, CHAT_ID, json.loads(json.dumps(latest, default=str)), j, send)
     journal.save(j)

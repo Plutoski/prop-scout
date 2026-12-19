@@ -44,6 +44,7 @@ jobs:
           python test_edge_winchance.py
           python test_edge_live.py
           python test_tg_commands.py
+          python test_my_journal.py
           node test_telegram_webhook.js
 
       - name: Get saved data (data branch)
@@ -56,6 +57,7 @@ jobs:
           cp /tmp/data/refine.json refine.json 2>/dev/null || true
           cp /tmp/data/contest.json contest.json 2>/dev/null || true
           cp /tmp/data/edge.json edge.json 2>/dev/null || true
+          mkdir -p marks && cp /tmp/data/marks/*.json marks/ 2>/dev/null || true   # your journal (my_journal.py)
 
       - name: Telegram test message (only when ticked)
         if: ${{ inputs.test_telegram }}
@@ -73,10 +75,11 @@ jobs:
       - name: Save results to the data branch (main stays untouched, so Vercel doesn't redeploy)
         run: |
           cp latest.json sent.json journal.json /tmp/data/
+          mkdir -p /tmp/data/marks && cp -n marks/*.json /tmp/data/marks/ 2>/dev/null || true   # journal marks saved by the 15-min fallback
           cd /tmp/data
           git config user.name "prop-scout-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add latest.json sent.json journal.json
+          git add latest.json sent.json journal.json marks
           git diff --cached --quiet && exit 0
           git commit -m "scan $(date -u +%Y-%m-%dT%H:%MZ)"
           # Job Scout also saves here; retry so sent.json is never lost (that would re-send alerts)

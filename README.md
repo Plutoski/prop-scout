@@ -21,7 +21,8 @@ How we find out which one, if any, works (kocer, "How to Use AI to Win at Tradin
 
 - **Costs first.** `costs.py` holds the spread per market (estimates until you add Vertical Prop's).
   Risk/reward is shown after costs, and stops smaller than 3x the cost are rejected.
-- **Backtest.** `backtest.py` replays both strategies over the last ~60 days of 15-minute data, one
+- **Backtest.** `backtest.py` replays both strategies over about 2 years of 15-minute data
+  (`history.py`: FXCM, Binance, Dukascopy; every Sunday) or the last ~60 days from Yahoo, one
   candle at a time, so they only ever see closed candles (`test_backtest.py` checks this). Results are
   compared with two dumb baselines: random direction with the same stop/target sizes, and a daily trend
   rule. Max 2 trades a day. Days from 16 Dec 2026 are reported separately because they were used while
@@ -50,11 +51,39 @@ The scan and the alerts use plain rules. They do not call an AI model. The Forty
 | `journal.py` | Live paper tracking and the kill switch |
 | `notify.py` | Runs both strategies, tracks them, sends allowed alerts to Telegram |
 | `explain_zones.py` | Shows why each Strategy A zone was kept or rejected |
+| `my_journal.py` | Your journal: setups you took vs skipped (`/took`, `/skip`, `/result`, `/mine`) |
 | `agent.py` | Ask questions in plain English (needs `FORTYTWO_API_KEY`, runs locally) |
 | `guard.py` | Optional Vertical Prop limits check (3% daily, 6% static) |
 | `test_*.py` | Every bug found so far, as a test |
 
 Secrets (Settings, then Secrets and variables, then Actions): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+
+### Your trading journal (`my_journal.py`)
+
+The coded rules lost money in the 2-year test, but you trade by eye. The journal measures whether
+**your** choices add an edge the code misses.
+
+1. Each new strict Strategy A setup (and every Strategy B setup) arrives in Telegram as a
+   **📓 JOURNAL SETUP** with a 6-character ID. It is not a proven signal.
+2. Check your chart, then reply before the entry fills: `/took ID your reason` or
+   `/skip ID your reason`. Optional, after the trade: `/result ID 1.5` (what you really made, in R).
+3. `/mine` (or the "Your journal" card in the Agent room) compares the setups you took with the
+   ones you skipped, all scored by the same TP1/TP2/48h rules after costs.
+
+Honesty rules: marks sent after the entry filled are shown as "late" and don't count (hindsight).
+No verdict before 30 finished picks, and "edge" needs your picks to beat your skips by a clear
+margin, not a lucky streak. Each mark is saved as its own file in `marks/` on the data branch.
+
+Saving a mark needs ONE of these (pick one):
+
+- **Instant (recommended):** a GitHub token in Vercel. On GitHub: your photo (top right) →
+  Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new
+  token. Name it `prop-scout journal`, Repository access: Only select repositories →
+  `prop-scout`, Permissions → Repository permissions → Contents: Read and write. Generate, copy.
+  On Vercel: your `prop-scout-docs` project → Settings → Environment Variables → Key
+  `GH_JOURNAL_TOKEN`, Value: the token → Save → Deployments → ⋯ on the newest → Redeploy.
+- **No token:** Actions → "Telegram instant replies (webhook)" → Run workflow → `delete`. All bot
+  replies then come from the 15-minute scan (marks keep the time you sent them).
 
 ### Edge Search (the only route to Telegram alerts)
 

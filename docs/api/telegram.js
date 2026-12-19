@@ -7,6 +7,13 @@
 // the same data the website and the 15-minute scanner use. Paper only: it never trades.
 //
 // Same commands as tg_commands.py: /status /ask SYMBOL /open /closed /performance /help
+// plus the journal: /took ID why, /skip ID why, /result ID 1.5, /mine (my_journal.py).
+//
+// Saving a journal mark is the one thing this function can't do alone (it has no write
+// access). It asks GitHub to run .github/workflows/my-journal.yml, which saves the mark as its
+// own file on the data branch. That needs ONE Vercel environment variable, GH_JOURNAL_TOKEN:
+// a fine-grained GitHub token for this repository only, with "Contents: Read and write".
+// Without it, journal commands reply with how to set it up and nothing else changes.
 
 const crypto = require("crypto");
 
@@ -15,7 +22,11 @@ const NOTICE = "Research tool, not financial advice. Past results don't guarante
   "Trading costs are estimates. You decide and place every trade.";
 const HELP = "Prop Scout agent room (paper only):\n/status - alert route and last scan\n" +
   "/ask EURUSD - what the scanner sees on a market\n/open - paper trades waiting or open\n" +
-  "/closed - last 10 finished paper trades\n/performance - results vs random twins\n/help - this list";
+  "/closed - last 10 finished paper trades\n/performance - results vs random twins\n" +
+  "/took ID why - you took a journal setup\n/skip ID why - you skipped it\n" +
+  "/result ID 1.5 - your real result in R (optional)\n/mine - your picks vs your skips\n/help - this list";
+const REPO = "Plutoski/prop-scout";
+const ID_RE = /^[0-9a-f]{6}$/;
 const NAMES = { A: "Strategy A (Varis)", B: "Strategy B (Jaybe FX)", c: "Contest winner" };
 const ALIAS = { GOLD: "XAUUSD", SILVER: "XAGUSD", BTC: "BTCUSD", ETH: "ETHUSD", SOL: "SOLUSD", XRP: "XRPUSD",
   BNB: "BNBUSD", DOGE: "DOGEUSD", ADA: "ADAUSD", EU: "EURUSD", GU: "GBPUSD", AU: "AUDUSD" };
@@ -103,7 +114,65 @@ function answer(text, d) {
     lines.push("Full ledger: https://prop-scout-docs.vercel.app/ledger/");
     return lines.join("\n");
   }
+  if (cmd === "/mine") return mineText(d.my_journal);
   return "Unknown command. " + HELP;
+}
+
+// Check a /took, /skip or /result. Returns { mark } to save, or { text } to reply with.
+function journalMark(text, d, atSeconds) {
+  const parts = String(text || "").trim().split(/\s+/);
+  const cmd = parts[0].split("@")[0].toLowerCase();
+  if (parts.length < 2) return { text: `Send ${cmd} and the setup ID from the journal message, e.g. ${cmd} a3f9c1` +
+    (cmd === "/result" ? " 1.5" : " your reason") };
+  const id = parts[1].toLowerCase();
+  const row = (d.ledger || []).find(x => x.id === id);
+  if (!ID_RE.test(id) || !row) return { text: `I can't find setup ${id}. Copy the ID from the journal message (6 letters/digits).` };
+  const rest = parts.slice(2).join(" ").slice(0, 200);
+  const mark = { action: cmd.slice(1), id, text: rest,
+    at: new Date(Math.min(Date.now(), (atSeconds || Date.now() / 1000) * 1000)).toISOString() };
+  let what = cmd === "/took" ? "took" : "skipped";
+  if (cmd === "/result") {
+    const r = parseFloat(String(parts[2] || "").replace(/r$/i, ""));
+    if (!isFinite(r) || r < -20 || r > 50) return { text: "Not saved: send the result in R, e.g. /result a3f9c1 1.5 or /result a3f9c1 -1." };
+    what = `result ${r > 0 ? "+" : ""}${r}R`;
+  }
+  const late = row.filled_at && cmd !== "/result";
+  return { mark, text: `Saved: ${what} ${row.direction} ${row.symbol} (${id}).` +
+    (late ? " Note: the entry had already filled, so this counts as LATE and is left out of your score (hindsight)." : "") +
+    "\nSend /mine to see your picks vs your skips (updates every 15 minutes)." };
+}
+
+function statLine(label, st) {
+  if (!st || !st.n) return `${label}: none finished yet`;
+  return `${label}: ${st.n} finished, ${pct(st.win_rate)} wins, avg ${fmtR(st.avg_r)}, total ${fmtR(st.total_r)}`;
+}
+
+function mineText(m) {
+  if (!m) return "No journal data yet. Reply /took or /skip to a JOURNAL SETUP message to start.";
+  const out = ["Your journal (scored by the same TP1/TP2/48h rules, after est. costs):",
+    statLine("Setups you took", m.took), statLine("Setups you skipped", m.skipped),
+    statLine("All strict setups", m.all_strict_setups)];
+  if (m.your_actual_results && m.your_actual_results.n) out.push(statLine("Your real results (/result)", m.your_actual_results));
+  out.push(`Verdict: ${m.verdict}`);
+  const extra = [];
+  if (m.waiting) extra.push(`${m.waiting} picks still running`);
+  if (m.late_marks) extra.push(`${m.late_marks} late marks not counted`);
+  if (extra.length) out.push(`(${extra.join(", ")})`);
+  (m.recent || []).slice(0, 5).forEach(h => out.push(`· ${h.action} ${h.direction} ${h.symbol} (${h.id}): ${h.reason || "no reason"}`));
+  out.push("Updated every 15 minutes. " + NOTICE);
+  return out.join("\n");
+}
+
+async function dispatch(mark) {
+  const token = process.env.GH_JOURNAL_TOKEN;
+  if (!token) return false;
+  const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json",
+      "User-Agent": "prop-scout-telegram", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ event_type: "journal", client_payload: mark })
+  });
+  return r.status === 204;
 }
 
 async function getJson(file) {
@@ -126,8 +195,19 @@ async function handler(req, res) {
     const parts = String(msg.text || "").trim().split(/\s+/);
     if (!parts[0] || !parts[0].startsWith("/")) { res.status(200).json({}); return; }
     let text;
+    const cmd = parts[0].split("@")[0].toLowerCase();
     try {
-      text = answer(msg.text, await getJson("latest.json"));
+      const d = await getJson("latest.json");
+      if (["/took", "/skip", "/result"].includes(cmd)) {
+        const j = journalMark(msg.text, d, msg.date);
+        if (!j.mark) text = j.text;
+        else if (!process.env.GH_JOURNAL_TOKEN) text = "Not saved: the journal isn't connected yet. Add the GH_JOURNAL_TOKEN " +
+          "setting in Vercel (see the README, 'Your trading journal'), or switch instant replies off and the " +
+          "15-minute scan will save it.";
+        else text = (await dispatch(j.mark)) ? j.text : "Not saved: GitHub refused the save. Check the GH_JOURNAL_TOKEN in Vercel.";
+      } else {
+        text = answer(msg.text, d);
+      }
     } catch (err) {
       text = "Sorry, I couldn't read the latest scan right now. Try again in a minute.";
     }
@@ -141,3 +221,5 @@ async function handler(req, res) {
 module.exports = handler;
 module.exports.answer = answer;
 module.exports.sha256 = sha256;
+module.exports.journalMark = journalMark;
+module.exports.mineText = mineText;
