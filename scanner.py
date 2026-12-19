@@ -217,10 +217,29 @@ def normalize(symbol):
     return symbol.upper().replace("/", "").replace("GOLD", "XAUUSD").replace("SILVER", "XAGUSD")
 
 
-def fetch_frames(sym):
-    """Live data for one market. Returns (d1, h1, m15)."""
+BAR = {"1d": pd.Timedelta(days=1), "1h": pd.Timedelta(hours=1), "15m": pd.Timedelta(minutes=15)}
+
+
+def closed_only(df, interval, now=None):
+    """Drop the candle that is still forming. Yahoo's last row is usually unfinished;
+    the backtest (backtest.closed_before) only ever sees finished candles, so the live
+    scan must too, or live signals and backtest results are not the same strategy
+    (bug found 19 Dec in a Freqtrade-style lookahead review)."""
+    if df.empty:
+        return df
+    now = now or pd.Timestamp.now(tz="UTC")
+    end = df.index + BAR[interval]
+    end = end.tz_convert("UTC") if end.tz is not None else end.tz_localize("UTC")
+    return df[end <= now]
+
+
+def fetch_frames(sym, now=None):
+    """Live data for one market, finished candles only. Returns (d1, h1, m15)."""
     t = MARKETS[sym]
-    return fetch(t, "1y", "1d"), fetch(t, f"{H1_DAYS}d", "1h"), fetch(t, f"{M15_DAYS}d", "15m")
+    now = now or pd.Timestamp.now(tz="UTC")
+    return (closed_only(fetch(t, "1y", "1d"), "1d", now),
+            closed_only(fetch(t, f"{H1_DAYS}d", "1h"), "1h", now),
+            closed_only(fetch(t, f"{M15_DAYS}d", "15m"), "15m", now))
 
 
 def scan(symbol):

@@ -127,6 +127,20 @@ def test_no_setup_reason_comes_from_the_scanner():
     assert scanner.describe_dropped(0, {}) == "no fresh 15m zones right now"
 
 
+def test_live_scan_ignores_unfinished_candles():
+    # Bug found 19 Dec (lookahead review): Yahoo's last candle is still forming, but the
+    # backtest only sees finished candles. Live must match the backtest.
+    m15 = candles([[1, 1, 1, 1]] * 4, start="2026-12-17 10:00", freq="15min")
+    now = pd.Timestamp("2026-12-17 10:50", tz="UTC")         # the 10:45 candle is forming
+    kept = scanner.closed_only(m15, "15m", now)
+    assert str(kept.index[-1]) == "2026-12-17 10:30:00+00:00", kept.index[-1]
+    assert len(scanner.closed_only(m15, "15m", pd.Timestamp("2026-12-17 11:00", tz="UTC"))) == 4
+    # Daily candles in Yahoo's exchange time zone: today's candle is not finished yet
+    d1 = pd.DataFrame([[1, 1, 1, 1]] * 2, columns=["Open", "High", "Low", "Close"],
+                      index=pd.date_range("2026-12-16", periods=2, freq="1D", tz="Europe/London"))
+    assert len(scanner.closed_only(d1, "1d", now)) == 1
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
