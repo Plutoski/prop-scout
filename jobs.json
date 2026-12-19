@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-18T22:09:00+00:00",
+ "scanned_at": "2026-12-19T05:25:57+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -8,7 +8,7 @@
   },
   {
    "source": "RemoteOK",
-   "fetched": 100,
+   "fetched": 99,
    "error": null
   },
   {
@@ -24,33 +24,6 @@
  ],
  "strong_score": 6,
  "jobs": [
-  {
-   "title": "Entry-Level Remote Job - Generative AI Content Reviewer",
-   "company": "Rise Data Labs",
-   "url": "https://himalayas.app/companies/rise-data-labs/jobs/entry-level-remote-job-generative-ai-content-reviewer?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-18T19:31:53+00:00",
-   "tags": [
-    "Entry-level",
-    "AI-Training-Data-Reviewer",
-    "Image-Evaluation",
-    "Data-Annotator",
-    "Content-Reviewer",
-    "AI-Quality-Assurance-Specialist"
-   ],
-   "group": "AI training",
-   "score": 8,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'ai content' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-18T22:09:00+00:00"
-  },
   {
    "title": "Freelance Writer",
    "company": "IAPWE",
@@ -120,28 +93,6 @@
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
-   "title": "AI Drama Video Editor - $2.5K\u2013$3K/mo Base + % of Ad Spend + Uncapped Bonuses (Full-Time, Remote)",
-   "company": "Lunavia",
-   "url": "https://weworkremotely.com/remote-jobs/lunavia-ai-drama-video-editor-2-5k-3k-mo-base-of-ad-spend-uncapped?utm_source=rss&utm_medium=feed&utm_campaign=remote-sales-and-marketing-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-07T14:11:25+00:00",
-   "tags": [
-    "Sales and Marketing"
-   ],
-   "group": "Generalist",
-   "score": 5,
-   "age_days": 11,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 0,
-    "fresh": 0
-   },
-   "why": "'editor' in the title; remote worldwide; no entry-level signs; posted 11 days ago",
-   "first_seen": "2026-12-18T01:26:00+00:00"
-  },
-  {
    "title": "Copy Writer",
    "company": "Contra",
    "url": "https://weworkremotely.com/remote-jobs/contra-copy-writer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
@@ -153,14 +104,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 16,
+   "age_days": 17,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 16 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 17 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -175,14 +126,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 16,
+   "age_days": 17,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 16 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 17 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
