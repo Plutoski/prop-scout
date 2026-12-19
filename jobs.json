@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-19T05:25:57+00:00",
+ "scanned_at": "2026-12-19T12:28:37+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -24,6 +24,66 @@
  ],
  "strong_score": 6,
  "jobs": [
+  {
+   "title": "Medical Writer (Pharmaceutical)",
+   "company": "micro1",
+   "url": "https://himalayas.app/companies/micro1/jobs/medical-writer-pharmaceutical?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-19T10:20:20+00:00",
+   "tags": [
+    "Mid-level",
+    "Pharmaceutical-Medical-Writer",
+    "Medical-Writer",
+    "Pharmaceutical-Scientific-Writer",
+    "Medical-Affairs-Writer",
+    "Regulatory-Medical-Writer",
+    "Medical-Writing-Specialist",
+    "Clinical-Medical-Writer",
+    "Scientific-Writer"
+   ],
+   "group": "Generalist",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-19T12:28:37+00:00"
+  },
+  {
+   "title": "Healthcare Operations Specialist - Fully Remote | Upto $120/hr",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/healthcare-operations-specialist-fully-remote-upto-120-hr-5717683869?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-19T08:27:13+00:00",
+   "tags": [
+    "Senior",
+    "AI-Evaluator",
+    "Healthcare-AI-Specialist",
+    "Healthcare-Quality-Assurance",
+    "AI-Annotator",
+    "Healthcare-Operations-Specialist",
+    "Healthcare-Operations-Analyst",
+    "Operations-Specialist",
+    "AI-Training"
+   ],
+   "group": "Annotation",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'annotat' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-19T12:28:37+00:00"
+  },
   {
    "title": "Freelance Writer",
    "company": "IAPWE",
