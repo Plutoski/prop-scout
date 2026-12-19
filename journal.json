@@ -932,6 +932,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 47333.03906,
+   "stop": 47425.64961,
+   "target": 46518.76172,
+   "rr": 6.4,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-19 16:45:38.656561+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 47417.23047
   }
  ],
  "gate": [],
