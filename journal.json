@@ -794,6 +794,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.04809,
+   "stop": 0.04793,
+   "target": 0.04938,
+   "rr": 6.15,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-19 05:00:48.428364+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04794
   }
  ],
  "gate": [],
