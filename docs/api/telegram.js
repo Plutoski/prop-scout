@@ -29,7 +29,7 @@ const REPO = "Plutoski/prop-scout";
 const ID_RE = /^[0-9a-f]{6}$/;
 const NAMES = { A: "Strategy A (Varis)", B: "Strategy B (Jaybe FX)", c: "Contest winner" };
 const ALIAS = { GOLD: "XAUUSD", SILVER: "XAGUSD", BTC: "BTCUSD", ETH: "ETHUSD", SOL: "SOLUSD", XRP: "XRPUSD",
-  BNB: "BNBUSD", DOGE: "DOGEUSD", ADA: "ADAUSD", EU: "EURUSD", GU: "GBPUSD", AU: "AUDUSD" };
+  BNB: "BNBUSD", DOGE: "DOGEUSD", ADA: "ADAUSD", LTC: "LTCUSD", LINK: "LINKUSD", AVAX: "AVAXUSD", DOT: "DOTUSD", BCH: "BCHUSD", TRX: "TRXUSD", XLM: "XLMUSD", ATOM: "ATOMUSD", ETC: "ETCUSD", FIL: "FILUSD", HBAR: "HBARUSD", NEAR: "NEARUSD", TON: "TONUSD", SUI: "SUIUSD", UNI: "UNIUSD", APT: "APTUSD", ARB: "ARBUSD", EU: "EURUSD", GU: "GBPUSD", AU: "AUDUSD" };
 
 const fmtR = x => (x === null || x === undefined) ? "–" : `${x > 0 ? "+" : ""}${Number(x).toFixed(2)}R`;
 const name = s => (s && s.startsWith("edge:")) ? "Edge " + s.slice(5) : (NAMES[s] || s);
