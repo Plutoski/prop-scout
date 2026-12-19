@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-19T20:15:33+00:00",
+ "scanned_at": "2026-12-19T20:30:38+00:00",
  "results": [
   {
    "symbol": "EURUSD",
@@ -249,8 +249,8 @@
   },
   {
    "symbol": "BTCUSD",
-   "price": 46893.01953,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 46954.96094,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 47250.39062,
    "4h_swing_low_below": 46519.69141,
@@ -277,7 +277,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 3.1x average; RR 6.2 after costs",
      "zone_formed": "2026-12-19 15:45:00+00:00",
      "zone_far": 47419.67188,
-     "distance_in_daily_ranges": 0.16,
+     "distance_in_daily_ranges": 0.13,
      "tp1": 47234.97031,
      "entry_zone": [
       47331.71875,
@@ -304,7 +304,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.0x average; RR 10.9 after costs",
      "zone_formed": "2026-12-13 10:00:00+00:00",
      "zone_far": 48303.28125,
-     "distance_in_daily_ranges": 0.46,
+     "distance_in_daily_ranges": 0.44,
      "tp1": 48072.52735,
      "entry_zone": [
       48193.39844,
@@ -317,8 +317,8 @@
   },
   {
    "symbol": "ETHUSD",
-   "price": 1543.15002,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 1546.06006,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1588.0,
    "4h_swing_low_below": 1537.37,
@@ -330,8 +330,8 @@
   },
   {
    "symbol": "SOLUSD",
-   "price": 59.68,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 59.79,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 61.09,
    "4h_swing_low_below": 58.64,
@@ -343,8 +343,8 @@
   },
   {
    "symbol": "XRPUSD",
-   "price": 0.7882,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.7894,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 0.7916,
    "4h_swing_low_below": 0.7816,
@@ -353,17 +353,17 @@
     "level": 0.7916,
     "time": "2026-12-19 19:00:00+00:00"
    },
-   "fresh_15m_zones": 5,
-   "zones_dropped": "of the fresh 15m zones: 4 against the daily trend, 1 no 4H target beyond it",
+   "fresh_15m_zones": 6,
+   "zones_dropped": "of the fresh 15m zones: 4 against the daily trend, 1 no 4H target beyond it, 1 stop too tight for trading costs",
    "setups": [],
    "note": ""
   },
   {
    "symbol": "BNBUSD",
-   "price": 451.48001,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 452.14001,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 452.0,
+   "4h_swing_high_above": 453.39999,
    "4h_swing_low_below": 447.60001,
    "1h_sweep": null,
    "fresh_15m_zones": 5,
@@ -373,8 +373,8 @@
   },
   {
    "symbol": "DOGEUSD",
-   "price": 0.0496,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.04964,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "range",
    "4h_swing_high_above": 0.04987,
    "4h_swing_low_below": 0.04838,
@@ -401,7 +401,7 @@
      "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 6.0x average; RR 8.1 after costs",
      "zone_formed": "2026-12-19 00:30:00+00:00",
      "zone_far": 0.04794,
-     "distance_in_daily_ranges": 0.56,
+     "distance_in_daily_ranges": 0.57,
      "tp1": 0.04828,
      "entry_zone": [
       0.04794,
@@ -414,8 +414,8 @@
   },
   {
    "symbol": "ADAUSD",
-   "price": 0.13292,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.13323,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 0.13346,
    "4h_swing_low_below": 0.13216,
@@ -442,7 +442,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.7x average; RR 5.9 after costs",
      "zone_formed": "2026-12-19 12:00:00+00:00",
      "zone_far": 0.13567,
-     "distance_in_daily_ranges": 0.37,
+     "distance_in_daily_ranges": 0.32,
      "tp1": 0.13489,
      "entry_zone": [
       0.1353,
@@ -542,8 +542,8 @@
     "bos_at": "2026-12-19 13:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 46893.01953,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 46954.96094,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -553,8 +553,8 @@
    "step": 4,
    "trend_1h": "up",
    "reason": "the move that broke structure was not impulsive",
-   "price": 1543.15002,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 1546.06006,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -569,8 +569,8 @@
     "bos_at": "2026-12-19 03:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 59.68,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 59.79,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -585,8 +585,8 @@
     "bos_at": "2026-12-19 07:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.7882,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.7894,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -596,8 +596,8 @@
    "step": 4,
    "trend_1h": "up",
    "reason": "the move that broke structure was not impulsive",
-   "price": 451.48001,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 452.14001,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -607,8 +607,8 @@
    "step": 4,
    "trend_1h": "up",
    "reason": "the move that broke structure was not impulsive",
-   "price": 0.0496,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.04964,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   },
   {
@@ -623,8 +623,8 @@
     "bos_at": "2026-12-19 01:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.13292,
-   "as_of": "2026-12-19 20:00:00+00:00",
+   "price": 0.13323,
+   "as_of": "2026-12-19 20:15:00+00:00",
    "note": ""
   }
  ],
@@ -2252,7 +2252,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.324,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "3c1502"
   },
   {
    "strategy": "A",
@@ -2271,7 +2272,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "9cc6ed"
   },
   {
    "strategy": "A",
@@ -2290,7 +2292,8 @@
    "closed_at": "2026-12-19 13:15:00+00:00",
    "r_swift": -1.308,
    "r_twin": -1.308,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "381731"
   },
   {
    "strategy": "A",
@@ -2309,7 +2312,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.264,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "b9e001"
   },
   {
    "strategy": "A",
@@ -2328,7 +2332,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "8bf22a"
   },
   {
    "strategy": "A",
@@ -2347,7 +2352,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "c671cb"
   },
   {
    "strategy": "A",
@@ -2366,7 +2372,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "14426c"
   },
   {
    "strategy": "A",
@@ -2385,7 +2392,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.214,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "f43b90"
   },
   {
    "strategy": "A",
@@ -2404,7 +2412,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "4e23f1"
   },
   {
    "strategy": "A",
@@ -2423,7 +2432,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.27,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "a4ab8b"
   },
   {
    "strategy": "A",
@@ -2442,7 +2452,8 @@
    "closed_at": null,
    "r_swift": 0.278,
    "r_twin": 0.278,
-   "swift_status": "half_win"
+   "swift_status": "half_win",
+   "id": "97494f"
   },
   {
    "strategy": "A",
@@ -2461,7 +2472,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "a5f580"
   },
   {
    "strategy": "A",
@@ -2480,7 +2492,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "f0f6fe"
   },
   {
    "strategy": "A",
@@ -2499,7 +2512,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "afab05"
   },
   {
    "strategy": "A",
@@ -2518,7 +2532,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "93706a"
   },
   {
    "strategy": "A",
@@ -2537,7 +2552,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.223,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "b55bcc"
   },
   {
    "strategy": "A",
@@ -2556,7 +2572,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "3d6f00"
   },
   {
    "strategy": "A",
@@ -2575,7 +2592,8 @@
    "closed_at": "2026-12-18 14:30:00+00:00",
    "r_swift": -1.246,
    "r_twin": -1.246,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "61fa86"
   },
   {
    "strategy": "A",
@@ -2594,7 +2612,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "b6fc6f"
   },
   {
    "strategy": "A",
@@ -2613,7 +2632,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.091,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "310eea"
   },
   {
    "strategy": "A",
@@ -2632,7 +2652,8 @@
    "closed_at": "2026-12-18 13:15:00+00:00",
    "r_swift": -1.281,
    "r_twin": -1.281,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "5c0fae"
   },
   {
    "strategy": "A",
@@ -2651,7 +2672,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "610a36"
   },
   {
    "strategy": "A",
@@ -2670,7 +2692,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "39f057"
   },
   {
    "strategy": "A",
@@ -2689,7 +2712,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.329,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "d5c4c0"
   },
   {
    "strategy": "A",
@@ -2708,7 +2732,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "a2e542"
   },
   {
    "strategy": "A",
@@ -2727,7 +2752,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.188,
-   "swift_status": "expired"
+   "swift_status": "expired",
+   "id": "f4c896"
   },
   {
    "strategy": "A",
@@ -2746,7 +2772,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.209,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "cc19ce"
   },
   {
    "strategy": "A",
@@ -2765,7 +2792,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.12,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "83f88e"
   },
   {
    "strategy": "A",
@@ -2784,7 +2812,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.237,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "0d8a77"
   },
   {
    "strategy": "A",
@@ -2803,7 +2832,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "5bfa13"
   },
   {
    "strategy": "A",
@@ -2822,7 +2852,8 @@
    "closed_at": "2026-12-18 13:30:00+00:00",
    "r_swift": 0.182,
    "r_twin": -1.318,
-   "swift_status": "half_win"
+   "swift_status": "half_win",
+   "id": "17f1b3"
   },
   {
    "strategy": "A",
@@ -2841,7 +2872,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "cancelled"
+   "swift_status": "cancelled",
+   "id": "10e19d"
   },
   {
    "strategy": "A",
@@ -2860,7 +2892,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "a6179d"
   },
   {
    "strategy": "A",
@@ -2879,7 +2912,8 @@
    "closed_at": "2026-12-18 16:30:00+00:00",
    "r_swift": -1.225,
    "r_twin": -1.225,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "160ab9"
   },
   {
    "strategy": "A",
@@ -2898,7 +2932,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "expired"
+   "swift_status": "expired",
+   "id": "31e80d"
   },
   {
    "strategy": "A",
@@ -2917,7 +2952,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "expired"
+   "swift_status": "expired",
+   "id": "ab1884"
   },
   {
    "strategy": "A",
@@ -2936,7 +2972,8 @@
    "closed_at": "2026-12-18 06:30:00+00:00",
    "r_swift": -1.23,
    "r_twin": -1.23,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "6e0cbb"
   },
   {
    "strategy": "A",
@@ -2955,7 +2992,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.304,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "c0a361"
   },
   {
    "strategy": "A",
@@ -2974,7 +3012,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "97c4d2"
   },
   {
    "strategy": "A",
@@ -2993,7 +3032,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "pending"
+   "swift_status": "pending",
+   "id": "a3ab4d"
   },
   {
    "strategy": "A",
@@ -3012,7 +3052,8 @@
    "closed_at": "2026-12-18 16:30:00+00:00",
    "r_swift": -1.231,
    "r_twin": -1.231,
-   "swift_status": "loss"
+   "swift_status": "loss",
+   "id": "15cd4b"
   },
   {
    "strategy": "A",
@@ -3031,7 +3072,8 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": -1.248,
-   "swift_status": "expired"
+   "swift_status": "expired",
+   "id": "a16900"
   },
   {
    "strategy": "A",
@@ -3050,8 +3092,33 @@
    "closed_at": null,
    "r_swift": null,
    "r_twin": null,
-   "swift_status": "expired"
+   "swift_status": "expired",
+   "id": "a6c0b5"
   }
  ],
+ "my_journal": {
+  "took": {
+   "n": 0
+  },
+  "skipped": {
+   "n": 0
+  },
+  "all_strict_setups": {
+   "n": 1,
+   "win_rate": 1.0,
+   "avg_r": 0.278,
+   "total_r": 0.28
+  },
+  "your_actual_results": {
+   "n": 0
+  },
+  "took_minus_skipped_t": null,
+  "verdict": "too early: 0 of 30 finished picks needed",
+  "min_picks": 30,
+  "waiting": 0,
+  "late_marks": 0,
+  "unknown_ids": 0,
+  "recent": []
+ },
  "notice": "Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade."
 }
