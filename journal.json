@@ -876,15 +876,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-19 12:30:38.247935+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.308,
    "zone_far": 0.05018,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-19 13:00:00+00:00",
    "closed_at": null
   },
   {
