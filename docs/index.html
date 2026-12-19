@@ -367,8 +367,8 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 const DATA_URL = location.hostname.endsWith("github.io")
   ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json"
   : "/data/latest.json";
-const CLASS = {EURUSD:"Forex",GBPUSD:"Forex",AUDUSD:"Forex",XAUUSD:"Metals",XAGUSD:"Metals",BTCUSD:"Crypto",ETHUSD:"Crypto",SOLUSD:"Crypto",XRPUSD:"Crypto",BNBUSD:"Crypto",DOGEUSD:"Crypto",ADAUSD:"Crypto"};
-const NAME = {EURUSD:"Euro / US Dollar",GBPUSD:"Pound / US Dollar",AUDUSD:"Aussie / US Dollar",XAUUSD:"Gold",XAGUSD:"Silver",BTCUSD:"Bitcoin",ETHUSD:"Ethereum",SOLUSD:"Solana",XRPUSD:"XRP",BNBUSD:"BNB",DOGEUSD:"Dogecoin",ADAUSD:"Cardano"};
+const CLASS = {EURUSD:"Forex",GBPUSD:"Forex",AUDUSD:"Forex",XAUUSD:"Metals",XAGUSD:"Metals",BTCUSD:"Crypto",ETHUSD:"Crypto",SOLUSD:"Crypto",XRPUSD:"Crypto",BNBUSD:"Crypto",DOGEUSD:"Crypto",ADAUSD:"Crypto",LTCUSD:"Crypto",LINKUSD:"Crypto",AVAXUSD:"Crypto",DOTUSD:"Crypto",BCHUSD:"Crypto",TRXUSD:"Crypto",XLMUSD:"Crypto",ATOMUSD:"Crypto",ETCUSD:"Crypto",FILUSD:"Crypto",HBARUSD:"Crypto",NEARUSD:"Crypto",TONUSD:"Crypto",SUIUSD:"Crypto",UNIUSD:"Crypto",APTUSD:"Crypto",ARBUSD:"Crypto"};
+const NAME = {EURUSD:"Euro / US Dollar",GBPUSD:"Pound / US Dollar",AUDUSD:"Aussie / US Dollar",XAUUSD:"Gold",XAGUSD:"Silver",BTCUSD:"Bitcoin",ETHUSD:"Ethereum",SOLUSD:"Solana",XRPUSD:"XRP",BNBUSD:"BNB",DOGEUSD:"Dogecoin",ADAUSD:"Cardano",LTCUSD:"Litecoin",LINKUSD:"Chainlink",AVAXUSD:"Avalanche",DOTUSD:"Polkadot",BCHUSD:"Bitcoin Cash",TRXUSD:"TRON",XLMUSD:"Stellar",ATOMUSD:"Cosmos",ETCUSD:"Ethereum Classic",FILUSD:"Filecoin",HBARUSD:"Hedera",NEARUSD:"NEAR Protocol",TONUSD:"Toncoin",SUIUSD:"Sui",UNIUSD:"Uniswap",APTUSD:"Aptos",ARBUSD:"Arbitrum"};
 const SCAN_EVERY_MIN = 15, STALE_MIN = 45;
 const FILTERS = ["all", "Forex", "Metals", "Crypto"];
 const params = new URLSearchParams(location.search);

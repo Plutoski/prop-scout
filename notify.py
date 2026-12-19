@@ -315,9 +315,7 @@ def scan_once():
     open_trades = any(x.get("r") is None for x in j.get("edge_trades", []))
     if allowed or open_trades:
         edge_bars = {}
-        for sym in scanner.MARKETS:
-            if sym == "XAGUSD":
-                continue
+        for sym in edge_live.ed.MARKETS:     # Edge Search's own markets only (its tests)
             try:
                 edge_bars[sym] = edge_live.live_bars(sym, scanner.fetch)
             except Exception as err:

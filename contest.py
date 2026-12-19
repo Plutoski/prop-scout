@@ -179,7 +179,7 @@ def without_top(rows, share=0.05):
     return float(np.mean(rest)) if rest else None
 
 
-EXPECTED_MARKETS = sorted(m for m in scanner.MARKETS if m != "XAGUSD")
+EXPECTED_MARKETS = sorted(m for m in scanner.CORE_MARKETS if m != "XAGUSD")
 
 
 def merge(parts, expected=None):

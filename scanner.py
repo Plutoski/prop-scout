@@ -17,13 +17,36 @@ import yfinance as yf
 
 import costs
 
-MARKETS = {
+CORE_MARKETS = {
     "EURUSD": "EURUSD=X", "GBPUSD": "GBPUSD=X", "AUDUSD": "AUDUSD=X",
     "XAUUSD": "GC=F", "XAGUSD": "SI=F",
     "BTCUSD": "BTC-USD", "ETHUSD": "ETH-USD",
     "SOLUSD": "SOL-USD", "XRPUSD": "XRP-USD", "BNBUSD": "BNB-USD",
     "DOGEUSD": "DOGE-USD", "ADAUSD": "ADA-USD",
 }
+# More liquid crypto pairs (19 Dec 2026, also listed on OKX). Scanned live and paper-tracked
+# for your journal. Edge Search and the contest stay on CORE_MARKETS: their tests were run on
+# those markets only and must not change after the fact.
+EXTRA_CRYPTO = {
+    "LTCUSD": "LTC-USD",
+    "LINKUSD": "LINK-USD",
+    "AVAXUSD": "AVAX-USD",
+    "DOTUSD": "DOT-USD",
+    "BCHUSD": "BCH-USD",
+    "TRXUSD": "TRX-USD",
+    "XLMUSD": "XLM-USD",
+    "ATOMUSD": "ATOM-USD",
+    "ETCUSD": "ETC-USD",
+    "FILUSD": "FIL-USD",
+    "HBARUSD": "HBAR-USD",
+    "NEARUSD": "NEAR-USD",
+    "TONUSD": "TON11419-USD",
+    "SUIUSD": "SUI20947-USD",
+    "UNIUSD": "UNI7083-USD",
+    "APTUSD": "APT21794-USD",
+    "ARBUSD": "ARB11841-USD",
+}
+MARKETS = {**CORE_MARKETS, **EXTRA_CRYPTO}
 
 # ---- settings you can tune later ----
 SWING_N = 2            # a swing high is higher than the 2 candles each side
@@ -176,7 +199,7 @@ def zones_15m(m15):
     return zones
 
 
-CRYPTO = ("BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "BNBUSD", "DOGEUSD", "ADAUSD")
+CRYPTO = ("BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "BNBUSD", "DOGEUSD", "ADAUSD") + tuple(EXTRA_CRYPTO)
 
 
 def stale_minutes(sym, last_candle, now=None):

@@ -141,6 +141,18 @@ def test_live_scan_ignores_unfinished_candles():
     assert len(scanner.closed_only(d1, "1d", now)) == 1
 
 
+def test_every_market_has_costs_and_history_and_locked_tests_stay_put():
+    # Added 19 Dec with the extra crypto pairs: a market without a cost would crash the
+    # scan; Edge Search and the contest must keep the markets they were tested on.
+    import costs, history, contest, edge_data
+    for sym in scanner.MARKETS:
+        assert sym in costs.COST or sym in costs.PCT_COST, sym
+        assert sym in history.BINANCE or sym in history.FXCM or sym in history.DUKAS, sym
+    for sym in scanner.EXTRA_CRYPTO:
+        assert sym in scanner.CRYPTO and sym not in edge_data.MARKETS, sym
+    assert set(contest.EXPECTED_MARKETS) == set(scanner.CORE_MARKETS) - {"XAGUSD"}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

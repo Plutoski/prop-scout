@@ -25,7 +25,9 @@ COST = {
 # Smaller coins: cost as a share of the price (spread + commission, estimated), because
 # their prices are too far apart for one fixed number. 0.08% round trip.
 PCT_COST = {"SOLUSD": 0.0008, "XRPUSD": 0.0008, "BNBUSD": 0.0008,
-            "DOGEUSD": 0.0008, "ADAUSD": 0.0008}
+            "DOGEUSD": 0.0008, "ADAUSD": 0.0008,
+            # added 19 Dec 2026: larger coins 0.10%, mid-size 0.12% (estimates, wider spreads)
+            "LTCUSD": 0.001, "LINKUSD": 0.001, "AVAXUSD": 0.001, "DOTUSD": 0.001, "BCHUSD": 0.001, "TRXUSD": 0.001, "XLMUSD": 0.001, "ATOMUSD": 0.0012, "ETCUSD": 0.0012, "FILUSD": 0.0012, "HBARUSD": 0.0012, "NEARUSD": 0.0012, "TONUSD": 0.0012, "SUIUSD": 0.0012, "UNIUSD": 0.0012, "APTUSD": 0.0012, "ARBUSD": 0.0012}
 
 # one pip, for the forex stop cap (Jaybe: max 15-pip stop loss)
 PIP = {"EURUSD": 0.0001, "GBPUSD": 0.0001, "AUDUSD": 0.0001}

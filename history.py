@@ -12,7 +12,8 @@ far too few to judge anything. These free sources go back years:
   * Silver: Dukascopy (Swiss bank) 1-minute BID candles. Dukascopy often refuses
     GitHub's machines (HTTP 503), so silver is asked politely, one day at a time, and
     left out of the backtest if more than 5% of its files can't be downloaded.
-  * Binance public data, 15-minute candles: BTC, ETH, SOL, XRP, BNB, DOGE, ADA (vs USDT).
+  * Binance public data, 15-minute candles: BTC, ETH, SOL, XRP, BNB, DOGE, ADA and the
+    extra coins in scanner.EXTRA_CRYPTO (vs USDT).
 
 Everything is turned into the same 15m / 1H / 1D candles the strategies use.
 Each source is checked against Yahoo's recent price, so a wrong price scale can't
@@ -38,7 +39,8 @@ FXCM = {"EURUSD": "EURUSD", "GBPUSD": "GBPUSD", "AUDUSD": "AUDUSD"}
 DUKAS = {"XAGUSD": "XAGUSD"}
 BINANCE = {"BTCUSD": "BTCUSDT", "ETHUSD": "ETHUSDT", "XAUUSD": "PAXGUSDT",
            "SOLUSD": "SOLUSDT", "XRPUSD": "XRPUSDT", "BNBUSD": "BNBUSDT",
-           "DOGEUSD": "DOGEUSDT", "ADAUSD": "ADAUSDT"}
+           "DOGEUSD": "DOGEUSDT", "ADAUSD": "ADAUSDT",
+           "LTCUSD": "LTCUSDT", "LINKUSD": "LINKUSDT", "AVAXUSD": "AVAXUSDT", "DOTUSD": "DOTUSDT", "BCHUSD": "BCHUSDT", "TRXUSD": "TRXUSDT", "XLMUSD": "XLMUSDT", "ATOMUSD": "ATOMUSDT", "ETCUSD": "ETCUSDT", "FILUSD": "FILUSDT", "HBARUSD": "HBARUSDT", "NEARUSD": "NEARUSDT", "TONUSD": "TONUSDT", "SUIUSD": "SUIUSDT", "UNIUSD": "UNIUSDT", "APTUSD": "APTUSDT", "ARBUSD": "ARBUSDT"}
 METAL_HOURS_ONLY = ("XAUUSD",)        # drop weekend candles of the gold token
 UA = {"User-Agent": "Mozilla/5.0 (prop-scout backtest)"}
 YEARS = 2
