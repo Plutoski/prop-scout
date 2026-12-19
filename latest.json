@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-19T07:00:45+00:00",
+ "scanned_at": "2026-12-19T07:15:32+00:00",
  "results": [
   {
    "symbol": "EURUSD",
@@ -249,8 +249,8 @@
   },
   {
    "symbol": "BTCUSD",
-   "price": 46988.48828,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 47074.98047,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 47250.39062,
    "4h_swing_low_below": 46519.69141,
@@ -294,8 +294,8 @@
   },
   {
    "symbol": "ETHUSD",
-   "price": 1563.21997,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 1566.04004,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 1594.23999,
    "4h_swing_low_below": 1537.37,
@@ -311,8 +311,8 @@
   },
   {
    "symbol": "SOLUSD",
-   "price": 60.03,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 60.21,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 61.09,
    "4h_swing_low_below": 58.64,
@@ -328,10 +328,10 @@
   },
   {
    "symbol": "XRPUSD",
-   "price": 0.7932,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 0.7947,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "down",
-   "4h_swing_high_above": 0.7937,
+   "4h_swing_high_above": 0.8058,
    "4h_swing_low_below": 0.792,
    "1h_sweep": {
     "type": "swept_low",
@@ -345,8 +345,8 @@
   },
   {
    "symbol": "BNBUSD",
-   "price": 454.16,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 454.66,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "down",
    "4h_swing_high_above": 459.60001,
    "4h_swing_low_below": 447.60001,
@@ -362,8 +362,8 @@
   },
   {
    "symbol": "DOGEUSD",
-   "price": 0.04992,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 0.05002,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "daily_trend": "range",
    "4h_swing_high_above": 0.05079,
    "4h_swing_low_below": 0.04838,
@@ -394,7 +394,7 @@
      "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 6.0x average; RR 12.4 after costs",
      "zone_formed": "2026-12-19 00:30:00+00:00",
      "zone_far": 0.04794,
-     "distance_in_daily_ranges": 0.69,
+     "distance_in_daily_ranges": 0.77,
      "tp1": 0.04828,
      "entry_zone": [
       0.04794,
@@ -407,9 +407,9 @@
   },
   {
    "symbol": "ADAUSD",
-   "price": 0.13537,
-   "as_of": "2026-12-19 07:00:00+00:00",
-   "daily_trend": "down",
+   "price": 0.13515,
+   "as_of": "2026-12-19 07:15:00+00:00",
+   "daily_trend": "range",
    "4h_swing_high_above": 0.14147,
    "4h_swing_low_below": 0.13347,
    "1h_sweep": {
@@ -418,8 +418,36 @@
     "time": "2026-12-18 15:00:00+00:00"
    },
    "fresh_15m_zones": 3,
-   "zones_dropped": "of the fresh 15m zones: 3 against the daily trend",
-   "setups": [],
+   "zones_dropped": "of the fresh 15m zones: 2 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.12804,
+     "stop": 0.12743,
+     "target": 0.14147,
+     "rr": 18.84,
+     "rr_gross": 22.2,
+     "break_even_win_rate": 0.05,
+     "score": 6,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 3.7x average; RR 18.8 after costs",
+     "zone_formed": "2026-12-18 15:45:00+00:00",
+     "zone_far": 0.12749,
+     "distance_in_daily_ranges": 1.17,
+     "tp1": 0.12865,
+     "entry_zone": [
+      0.12749,
+      0.12804
+     ],
+     "time_limit_hours": 48
+    }
+   ],
    "note": ""
   }
  ],
@@ -511,8 +539,8 @@
     "bos_at": "2026-12-19 01:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 46988.48828,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 47074.98047,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
@@ -527,8 +555,8 @@
     "bos_at": "2026-12-19 00:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 1563.21997,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 1566.04004,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
@@ -543,8 +571,8 @@
     "bos_at": "2026-12-19 03:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 60.03,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 60.21,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
@@ -556,27 +584,22 @@
    "zone_1h": {
     "top": 0.7244,
     "bottom": 0.7149,
-    "bos_at": "2026-12-19 06:00:00+00:00"
+    "bos_at": "2026-12-19 07:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.7932,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 0.7947,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
    "symbol": "BNBUSD",
    "strategy": "B",
    "setups": [],
-   "step": 5,
+   "step": 4,
    "trend_1h": "up",
-   "zone_1h": {
-    "top": 419.04001,
-    "bottom": 415.67999,
-    "bos_at": "2026-12-19 04:00:00+00:00"
-   },
-   "reason": "waiting for price to come back to the 1H zone",
-   "price": 454.16,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 454.66,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
@@ -586,8 +609,8 @@
    "step": 4,
    "trend_1h": "up",
    "reason": "the move that broke structure was not impulsive",
-   "price": 0.04992,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 0.05002,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   },
   {
@@ -602,8 +625,8 @@
     "bos_at": "2026-12-19 01:00:00+00:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 0.13537,
-   "as_of": "2026-12-19 07:00:00+00:00",
+   "price": 0.13515,
+   "as_of": "2026-12-19 07:15:00+00:00",
    "note": ""
   }
  ],
@@ -652,8 +675,8 @@
     "t_stat": -13.5,
     "signals_not_filled": 0
    },
-   "tracked": 37,
-   "waiting": 8
+   "tracked": 38,
+   "waiting": 9
   },
   "A_strict": {
    "hold": {
@@ -2214,6 +2237,25 @@
  },
  "edge_signals": [],
  "ledger": [
+  {
+   "strategy": "A",
+   "symbol": "ADAUSD",
+   "direction": "BUY",
+   "entry": 0.12804,
+   "stop": 0.12743,
+   "target": 0.14147,
+   "zone_far": 0.12749,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-19 07:15:32.948990+00:00",
+   "status": "pending",
+   "filled_at": null,
+   "closed_at": null,
+   "r_swift": null,
+   "r_twin": null,
+   "swift_status": null
+  },
   {
    "strategy": "A",
    "symbol": "DOGEUSD",

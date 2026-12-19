@@ -817,6 +817,25 @@
    "twin_status": "cancelled",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "ADAUSD",
+   "direction": "BUY",
+   "entry": 0.12804,
+   "stop": 0.12743,
+   "target": 0.14147,
+   "rr": 18.84,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-19 07:15:32.948990+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.12749
   }
  ],
  "gate": [],
