@@ -1775,13 +1775,13 @@
    "created": "2026-12-20 15:08:50.637051+00:00",
    "status": "open",
    "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "r_jaybe": 0.266,
+   "r_swift": 0.266,
    "r_twin": -1.234,
    "zone_far": 0.5946,
-   "swift_status": "open",
+   "swift_status": "half_win",
    "twin_status": "loss",
-   "filled_at": "2026-12-20 17:15:00+00:00",
+   "filled_at": "2026-12-20 16:45:00+00:00",
    "closed_at": null
   },
   {
@@ -1898,6 +1898,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "B",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 46736.32031,
+   "stop": 46966.42188,
+   "target": 45984.96094,
+   "rr": 2.77,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-20 21:00:58.454049+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 46936.421875
   }
  ],
  "gate": [],
