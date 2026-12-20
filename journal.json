@@ -1180,7 +1180,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04986
+   "zone_far": 0.04986,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -1199,7 +1203,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.5956
+   "zone_far": 0.5956,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -1257,6 +1265,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.3697
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 59.91,
+   "stop": 60.163,
+   "target": 58.64,
+   "rr": 4.06,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-20 03:00:50.189536+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 60.14
   }
  ],
  "gate": [],
