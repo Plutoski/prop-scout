@@ -968,15 +968,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-19 21:00:52.841358+00:00",
-   "status": "open",
+   "status": "pending",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.265,
    "zone_far": 0.4634,
-   "swift_status": "open",
+   "swift_status": "pending",
    "twin_status": "loss",
-   "filled_at": "2026-12-19 21:45:00+00:00",
+   "filled_at": null,
    "closed_at": null
   },
   {
