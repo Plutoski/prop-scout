@@ -1313,12 +1313,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 03:45:35.928837+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 59.63
+   "zone_far": 59.63,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-20 04:00:00+00:00",
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -1337,7 +1341,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 43.079
+   "zone_far": 43.079,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -1351,12 +1359,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 03:45:35.928837+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.9673
+   "zone_far": 0.9673,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-20 04:00:00+00:00",
+   "closed_at": null
   }
  ],
  "gate": [],
