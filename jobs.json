@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-20T12:34:42+00:00",
+ "scanned_at": "2026-12-20T21:44:41+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -36,14 +36,14 @@
    ],
    "group": "AI training",
    "score": 8,
-   "age_days": 0,
+   "age_days": 1,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
   },
   {
@@ -59,14 +59,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 15,
+   "age_days": 16,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 15 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 16 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -82,14 +82,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 17,
+   "age_days": 18,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 17 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 18 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -104,14 +104,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 18,
+   "age_days": 19,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 18 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 19 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
