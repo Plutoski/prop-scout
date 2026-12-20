@@ -1,21 +1,21 @@
 {
- "scanned_at": "2026-12-20T23:45:39+00:00",
+ "scanned_at": "2026-12-20T23:58:57+00:00",
  "results": [
   {
-   "error": "EURUSD: STALE DATA. The latest candle is 2971 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown.",
+   "error": "EURUSD: STALE DATA. The latest candle is 2984 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown.",
    "symbol": "EURUSD"
   },
   {
-   "error": "GBPUSD: STALE DATA. The latest candle is 2971 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown.",
+   "error": "GBPUSD: STALE DATA. The latest candle is 2984 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown.",
    "symbol": "GBPUSD"
   },
   {
-   "error": "AUDUSD: STALE DATA. The latest candle is 2911 minutes old (2026-12-18 23:15:00+00:00), so no setups are shown.",
+   "error": "AUDUSD: STALE DATA. The latest candle is 2924 minutes old (2026-12-18 23:15:00+00:00), so no setups are shown.",
    "symbol": "AUDUSD"
   },
   {
    "symbol": "XAUUSD",
-   "price": 3685.30005,
+   "price": 3685.5,
    "as_of": "2026-12-20 18:30:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3691.0,
@@ -32,7 +32,7 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 43.48,
+   "price": 43.495,
    "as_of": "2026-12-20 18:30:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.61,
@@ -1205,19 +1205,19 @@
    "symbol": "EURUSD",
    "strategy": "B",
    "setups": [],
-   "error": "EURUSD: STALE DATA. The latest candle is 2971 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown."
+   "error": "EURUSD: STALE DATA. The latest candle is 2984 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown."
   },
   {
    "symbol": "GBPUSD",
    "strategy": "B",
    "setups": [],
-   "error": "GBPUSD: STALE DATA. The latest candle is 2971 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown."
+   "error": "GBPUSD: STALE DATA. The latest candle is 2984 minutes old (2026-12-18 22:15:00+00:00), so no setups are shown."
   },
   {
    "symbol": "AUDUSD",
    "strategy": "B",
    "setups": [],
-   "error": "AUDUSD: STALE DATA. The latest candle is 2911 minutes old (2026-12-18 23:15:00+00:00), so no setups are shown."
+   "error": "AUDUSD: STALE DATA. The latest candle is 2924 minutes old (2026-12-18 23:15:00+00:00), so no setups are shown."
   },
   {
    "symbol": "XAUUSD",
@@ -1231,7 +1231,7 @@
     "bos_at": "2026-12-18 04:00:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 3685.30005,
+   "price": 3685.5,
    "as_of": "2026-12-20 18:30:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
@@ -1242,7 +1242,7 @@
    "step": 4,
    "trend_1h": "down",
    "reason": "the move that broke structure was not impulsive",
-   "price": 43.48,
+   "price": 43.495,
    "as_of": "2026-12-20 18:30:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
