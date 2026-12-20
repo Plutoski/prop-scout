@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-20T05:15:55+00:00",
+ "scanned_at": "2026-12-20T12:34:42+00:00",
  "sources": [
   {
    "source": "Remotive",
-   "fetched": 104,
+   "fetched": 112,
    "error": null
   },
   {
@@ -45,58 +45,6 @@
    },
    "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
-  },
-  {
-   "title": "CPT-11837 Executive & Operations Virtual Assistant",
-   "company": "20four7VA",
-   "url": "https://himalayas.app/companies/20four7va/jobs/cpt-11837-executive-operations-virtual-assistant?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-20T02:12:30+00:00",
-   "tags": [
-    "Entry-level",
-    "Virtual-Assistant",
-    "Executive-Assistant",
-    "Operations-Assistant",
-    "E-Commerce-Operations-Assistant",
-    "Administrative-Assistant"
-   ],
-   "group": "Generalist",
-   "score": 8,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'virtual assistant' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-20T05:15:55+00:00"
-  },
-  {
-   "title": "Specialist Editor, Africa",
-   "company": "Committee to Protect Journalists",
-   "url": "https://himalayas.app/companies/committee-to-protect-journalists/jobs/specialist-editor-africa?utm_source=api",
-   "source": "Himalayas",
-   "location": "Algeria, Angola, Benin, Botswana, British Indian Ocean Territory, Burkina Faso, Burundi, Cabo Verde, Cameroon, Central African Republic, Chad, Comoros, Congo, Congo, The Democratic Republic of the, C\u00f4te d'Ivoire, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Ghana, Guinea, Guinea-Bissau, Kenya, Lesotho, Liberia, Libya, Madagascar, Malawi, Mali, Mauritania, Mauritius, Mayotte, Morocco, Mozambique, Namibia, Niger, Nigeria, Rwanda, R\u00e9union, Saint Helena, Ascension and Tristan da Cunha, Sao Tome and Principe, Senegal, Seychelles, Sierra Leone, Somalia, South Africa, South Sudan, Sudan, Tanzania, Togo, Tunisia, Uganda, Western Sahara, Zambia, Zimbabwe",
-   "posted": "2026-12-20T01:42:02+00:00",
-   "tags": [
-    "Mid-level",
-    "Editorial-Specialist",
-    "Editor",
-    "News-Editor"
-   ],
-   "group": "Generalist",
-   "score": 7,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 0,
-    "fresh": 2
-   },
-   "why": "'editor' in the title; open to Africa/EMEA/Nigeria; no entry-level signs; posted 0 days ago",
-   "first_seen": "2026-12-20T05:15:55+00:00"
   },
   {
    "title": "Freelance Writer",
