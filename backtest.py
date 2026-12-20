@@ -212,7 +212,11 @@ def quarter(ts):
 
 def merge(parts):
     """All markets together: daily cap, fair/dev split, baselines, verdicts."""
-    report = {"generated": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
+    skipped = {p["symbol"]: p["skipped"] for p in parts if p.get("skipped")}
+    parts = [p for p in parts if not p.get("skipped")]
+    if not parts:
+        raise SystemExit("every market was skipped: no data at all")
+    report = {"skipped_markets": skipped,"generated": pd.Timestamp.now(tz="UTC").isoformat(timespec="seconds"),
               "data_from": min(p["data_from"] for p in parts),
               "data_to": max(p["data_to"] for p in parts),
               "markets": [p["symbol"] for p in parts],
@@ -324,7 +328,12 @@ if __name__ == "__main__":
         t0 = time.time()
         p = run_part(sym, source)
         if p is None:
-            raise SystemExit(f"{sym}: no usable data")
+            # No usable data (e.g. Dukascopy blocks GitHub for silver): record the market as
+            # skipped so the report says so, instead of failing the whole weekly run.
+            with open(f"part-{sym}.json", "w") as f:
+                json.dump({"symbol": sym, "skipped": "no usable history from the data source"}, f)
+            print(f"{sym}: no usable data, recorded as skipped")
+            raise SystemExit(0)
         with open(f"part-{sym}.json", "w") as f:
             json.dump(p, f, default=str)
         print(f"{sym}: {p['setups_found']} in {time.time() - t0:.0f}s, "

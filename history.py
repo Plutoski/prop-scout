@@ -244,6 +244,8 @@ def frames(sym, years=YEARS, end=None, start=None):
         m15 = resample(fxcm_1m(sym, start, end), "15min")
     elif sym in DUKAS:
         m1 = dukascopy_1m(sym, start, end)
+        if m1.empty:                                        # Dukascopy refused (it often blocks GitHub)
+            return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
         ref = yahoo_reference(sym)
         m1, scale = fix_scale(m1, ref)
         if scale is None:                                   # no Yahoo: use the known scales

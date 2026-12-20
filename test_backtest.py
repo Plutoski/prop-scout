@@ -67,6 +67,31 @@ def test_daily_limit_keeps_first_two_fills():
     assert [r["status"] for r in out][2:] == ["skipped_daily_limit"] * 2
 
 
+def test_market_without_data_is_skipped_not_crashed():
+    # 18 and 20 Dec: Dukascopy refused silver, frames() crashed on the empty table and the
+    # whole weekly run went red. Now: empty frames -> skipped part -> listed in the report.
+    import history
+    orig = history.dukascopy_1m
+    history.dukascopy_1m = lambda *a, **k: pd.DataFrame()
+    try:
+        d1, h1, m15 = history.frames("XAGUSD")
+    finally:
+        history.dukascopy_1m = orig
+    assert d1.empty and h1.empty and m15.empty
+    try:
+        backtest.merge([{"symbol": "XAGUSD", "skipped": "no data"}])
+        raise AssertionError("merge with no real markets must stop")
+    except SystemExit:
+        pass
+    d1, h1, m15 = frames()
+    real = backtest.part("EURUSD", d1, h1, m15)
+    real["source"] = "test"
+    import json
+    real = json.loads(json.dumps(real, default=str))       # same shape as the saved part file
+    rep = backtest.merge([real, {"symbol": "XAGUSD", "skipped": "no data"}])
+    assert rep["markets"] == ["EURUSD"] and rep["skipped_markets"] == {"XAGUSD": "no data"}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
