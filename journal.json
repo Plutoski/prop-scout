@@ -1961,8 +1961,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.04962
+   "r_twin": -1.283,
+   "zone_far": 0.04962,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -1976,12 +1980,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 21:45:38.147596+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 188.55
+   "zone_far": 188.55,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2000,7 +2008,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.11801
+   "zone_far": 0.11801,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "B",
@@ -2018,8 +2030,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 1557.3800048828125
+   "r_twin": -1.333,
+   "zone_far": 1557.3800048828125,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2096,6 +2112,44 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.4506
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 46578.05859,
+   "stop": 46670.15352,
+   "target": 46172.58984,
+   "rr": 3.08,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-20 22:15:34.592676+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 46661.78125
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 59.92,
+   "stop": 60.173,
+   "target": 58.9,
+   "rr": 3.23,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-20 22:15:34.592676+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 60.15
   }
  ],
  "gate": [],
