@@ -1875,6 +1875,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "ARBUSD",
+   "direction": "BUY",
+   "entry": 0.1007,
+   "stop": 0.10027,
+   "target": 0.1119,
+   "rr": 20.15,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-20 19:15:48.726845+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10031
   }
  ],
  "gate": [],
