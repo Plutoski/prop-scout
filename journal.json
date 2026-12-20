@@ -2187,12 +2187,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-20 22:30:42.028550+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.8008
+   "r_twin": -1.089,
+   "zone_far": 0.8008,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2206,12 +2210,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 22:30:42.028550+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.7844
+   "zone_far": 0.7844,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2230,7 +2238,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.13343
+   "zone_far": 0.13343,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2326,6 +2338,44 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.10031
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 46311.71094,
+   "stop": 46476.31562,
+   "target": 45638.80859,
+   "rr": 3.3,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-20 23:00:36.291561+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 46461.35156
+  },
+  {
+   "strategy": "A",
+   "symbol": "XRPUSD",
+   "direction": "SELL",
+   "entry": 0.7776,
+   "stop": 0.78046,
+   "target": 0.7601,
+   "rr": 4.85,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-20 23:00:36.291561+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.7802
   }
  ],
  "gate": [],
