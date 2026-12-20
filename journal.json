@@ -1865,12 +1865,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 16:45:37.016094+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.11766
+   "r_twin": -1.081,
+   "zone_far": 0.11766,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
