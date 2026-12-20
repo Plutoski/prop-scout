@@ -853,14 +853,14 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-19 07:45:51.696552+00:00",
-   "status": "pending",
+   "status": "expired",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.12747,
-   "swift_status": "pending",
-   "twin_status": "pending",
+   "swift_status": "expired",
+   "twin_status": "expired",
    "filled_at": null,
    "closed_at": null
   },
@@ -1175,8 +1175,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 02:30:42.194579+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.265,
    "r_jaybe": 0.235,
    "r_swift": 0.235,
    "r_twin": 0.235,
@@ -1184,7 +1184,7 @@
    "swift_status": "half_win",
    "twin_status": "half_win",
    "filled_at": "2026-12-20 06:00:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-20 08:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -1221,8 +1221,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 02:45:47.185782+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.32,
    "r_jaybe": 0.18,
    "r_swift": 0.18,
    "r_twin": -1.32,
@@ -1230,7 +1230,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-20 06:00:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-20 08:00:00+00:00"
   },
   {
    "strategy": "A",
