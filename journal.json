@@ -2394,16 +2394,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-20 23:00:36.291561+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
-   "r_twin": null,
+   "status": "win",
+   "r_hold": 5.901,
+   "r_jaybe": 3.342,
+   "r_swift": 3.342,
+   "r_twin": 3.342,
    "zone_far": 0.7802,
-   "swift_status": "open",
-   "twin_status": "open",
+   "swift_status": "win",
+   "twin_status": "win",
    "filled_at": "2026-12-20 23:45:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-21 08:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -2555,14 +2555,14 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-21 01:30:46.949059+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.5916,
-   "swift_status": "pending",
-   "twin_status": "pending",
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
    "filled_at": null,
    "closed_at": null
   },
@@ -2651,8 +2651,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 46045.01172
+   "r_twin": -1.221,
+   "zone_far": 46045.01172,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2666,12 +2670,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-21 08:30:43.570979+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.7709
+   "zone_far": 0.7709,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2689,8 +2697,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.1204
+   "r_twin": -1.276,
+   "zone_far": 0.1204,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2709,7 +2721,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 42.518
+   "zone_far": 42.518,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2729,6 +2745,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.13018
+  },
+  {
+   "strategy": "A",
+   "symbol": "BCHUSD",
+   "direction": "SELL",
+   "entry": 179.86,
+   "stop": 180.718,
+   "target": 176.96001,
+   "rr": 2.62,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-21 09:00:49.414402+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 180.64
   }
  ],
  "gate": [],
