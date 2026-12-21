@@ -3042,10 +3042,10 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
+   "r_twin": -1.225,
    "zone_far": 2.1794,
    "swift_status": "open",
-   "twin_status": "open",
+   "twin_status": "loss",
    "filled_at": "2026-12-21 21:00:00+00:00",
    "closed_at": null
   }
