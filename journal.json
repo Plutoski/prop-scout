@@ -2744,7 +2744,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.13018
+   "zone_far": 0.13018,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2764,6 +2768,44 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 180.64
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "SELL",
+   "entry": 45922.46094,
+   "stop": 46057.2668,
+   "target": 43808.82031,
+   "rr": 12.64,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-21 09:15:38.083366+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 46045.01172
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 58.27,
+   "stop": 58.446,
+   "target": 56.84,
+   "rr": 6.21,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-21 09:15:38.083366+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 58.43
   }
  ],
  "gate": [],
