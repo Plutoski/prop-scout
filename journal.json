@@ -2887,6 +2887,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BCHUSD",
+   "direction": "SELL",
+   "entry": 175.35001,
+   "stop": 176.02101,
+   "target": 173.23,
+   "rr": 2.3,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-21 13:00:47.453655+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 175.96001
   }
  ],
  "gate": [],
