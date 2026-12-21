@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-21T05:52:07+00:00",
+ "scanned_at": "2026-12-21T15:43:28+00:00",
  "sources": [
   {
    "source": "Remotive",
-   "fetched": 112,
+   "fetched": 104,
    "error": null
   },
   {
@@ -47,19 +47,20 @@
    "first_seen": "2026-12-19T21:28:06+00:00"
   },
   {
-   "title": "Igbo Language Project Contributor",
-   "company": "Productive Playhouse",
-   "url": "https://himalayas.app/companies/productive-playhouse/jobs/igbo-language-project-contributor?utm_source=api",
+   "title": "Kundenbetreuer",
+   "company": "Onepilot",
+   "url": "https://himalayas.app/companies/onepilot/jobs/kundenbetreuer?utm_source=api",
    "source": "Himalayas",
-   "location": "Nigeria",
-   "posted": "2026-12-21T02:49:47+00:00",
+   "location": "Worldwide",
+   "posted": "2026-12-21T12:10:57+00:00",
    "tags": [
-    "Mid-level",
-    "Translator",
-    "Transcriptionist",
-    "Linguist",
-    "Language-Specialist",
-    "Igbo-Language-Contributor"
+    "Entry-level",
+    "Kundenservice",
+    "Kundenberater",
+    "Kundendienst",
+    "German-Speaking-Customer-Service-Representative",
+    "Customer-Support-Expert",
+    "Customer-Service"
    ],
    "group": "AI training",
    "score": 6,
@@ -70,8 +71,8 @@
     "level": 1,
     "fresh": 2
    },
-   "why": "'ai training' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-21T05:52:07+00:00"
+   "why": "'rater' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-21T15:43:28+00:00"
   },
   {
    "title": "Freelance Writer",
