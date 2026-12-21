@@ -2762,13 +2762,13 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-21 09:00:49.414402+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.21,
    "zone_far": 180.64,
-   "swift_status": "pending",
+   "swift_status": "cancelled",
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
@@ -2790,7 +2790,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 46045.01172
+   "zone_far": 46045.01172,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2808,8 +2812,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 58.43
+   "r_twin": -1.265,
+   "zone_far": 58.43,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -2829,6 +2837,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.12933
+  },
+  {
+   "strategy": "A",
+   "symbol": "ADAUSD",
+   "direction": "SELL",
+   "entry": 0.12891,
+   "stop": 0.12936,
+   "target": 0.12759,
+   "rr": 2.2,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-21 09:45:42.970805+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.12932
   }
  ],
  "gate": [],
