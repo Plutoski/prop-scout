@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-21T15:43:28+00:00",
+ "scanned_at": "2026-12-22T00:47:06+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -25,6 +25,32 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Finance Evaluator - Fully Remote | Upto $120/hr",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/finance-evaluator-fully-remote-upto-120-hr?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-21T23:09:45+00:00",
+   "tags": [
+    "Mid-level",
+    "Finance-Evaluator",
+    "FP&A-Specialist",
+    "Financial-Quality-Assurance",
+    "Corporate-Finance-Specialist"
+   ],
+   "group": "AI training",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'evaluator' in the title; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-22T00:47:06+00:00"
+  },
+  {
    "title": "Python Coding AI Trainer",
    "company": "Code4AI",
    "url": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
@@ -36,43 +62,15 @@
    ],
    "group": "AI training",
    "score": 8,
-   "age_days": 1,
+   "age_days": 2,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 2 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
-  },
-  {
-   "title": "Kundenbetreuer",
-   "company": "Onepilot",
-   "url": "https://himalayas.app/companies/onepilot/jobs/kundenbetreuer?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-21T12:10:57+00:00",
-   "tags": [
-    "Entry-level",
-    "Kundenservice",
-    "Kundenberater",
-    "Kundendienst",
-    "German-Speaking-Customer-Service-Representative",
-    "Customer-Support-Expert",
-    "Customer-Service"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'rater' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-21T15:43:28+00:00"
   },
   {
    "title": "Freelance Writer",
@@ -87,14 +85,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 16,
+   "age_days": 17,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 16 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 17 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -110,14 +108,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 18,
+   "age_days": 19,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 18 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 19 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -132,14 +130,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 19,
+   "age_days": 20,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 19 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 20 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -154,14 +152,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 19,
+   "age_days": 20,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 19 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 20 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -176,14 +174,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 19,
+   "age_days": 20,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 19 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 20 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
