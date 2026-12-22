@@ -3383,8 +3383,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 06:01:08.948703+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.11,
    "r_jaybe": 0.39,
    "r_swift": 0.39,
    "r_twin": 0.39,
@@ -3392,7 +3392,7 @@
    "swift_status": "half_win",
    "twin_status": "half_win",
    "filled_at": "2026-12-22 09:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -3429,8 +3429,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 06:01:08.948703+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.119,
    "r_jaybe": 0.381,
    "r_swift": 0.381,
    "r_twin": 0.381,
@@ -3438,7 +3438,7 @@
    "swift_status": "half_win",
    "twin_status": "half_win",
    "filled_at": "2026-12-22 10:30:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -3521,8 +3521,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 06:45:30.176665+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.113,
    "r_jaybe": 0.387,
    "r_swift": 0.387,
    "r_twin": 0.387,
@@ -3530,7 +3530,7 @@
    "swift_status": "half_win",
    "twin_status": "half_win",
    "filled_at": "2026-12-22 09:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -4050,16 +4050,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-22 16:30:54.827196+00:00",
-   "status": "pending",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.23,
+   "r_jaybe": -1.23,
+   "r_swift": -1.23,
    "r_twin": -1.23,
    "zone_far": 177.5,
-   "swift_status": "pending",
+   "swift_status": "loss",
    "twin_status": "loss",
-   "filled_at": null,
-   "closed_at": null
+   "filled_at": "2026-12-22 19:45:00+00:00",
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -4096,16 +4096,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 16:30:54.827196+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
-   "r_twin": null,
+   "status": "loss",
+   "r_hold": -1.274,
+   "r_jaybe": -1.274,
+   "r_swift": -1.274,
+   "r_twin": -1.274,
    "zone_far": 0.1009,
-   "swift_status": "open",
-   "twin_status": "open",
+   "swift_status": "loss",
+   "twin_status": "loss",
    "filled_at": "2026-12-22 18:45:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -4142,16 +4142,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 17:45:45.575181+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.315,
+   "r_jaybe": -1.315,
+   "r_swift": -1.315,
    "r_twin": -1.315,
    "zone_far": 0.5507,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "loss",
    "filled_at": "2026-12-22 18:30:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-22 19:45:00+00:00"
   },
   {
    "strategy": "A",
@@ -4198,6 +4198,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.04748,
+   "stop": 0.04726,
+   "target": 0.04846,
+   "rr": 3.65,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 20:00:48.710164+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04728
   }
  ],
  "gate": [],
