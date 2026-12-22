@@ -3112,7 +3112,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 4.2777
+   "zone_far": 4.2777,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "B",
@@ -3131,7 +3135,30 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 5.678999900817871
+   "zone_far": 5.678999900817871,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.04743,
+   "stop": 0.04731,
+   "target": 0.04816,
+   "rr": 4.35,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 03:15:34.139341+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04732
   }
  ],
  "gate": [],
