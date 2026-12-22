@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020617">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Prop Scout risk desk: position size for a prop account and a 10,000-path drawdown simulation.">
+<title>Prop Scout · Risk desk</title>
+<link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+  --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--fg-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
+.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
+.top b{margin-right:auto;font-size:17px}
+.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
+.top a[aria-current]{background:var(--muted);color:var(--fg)}
+h1{font-size:28px;margin:28px 0 6px}
+.lead{color:var(--fg-2);max-width:780px;margin:0}
+.notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:22px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card h2{font-size:15px;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat .k{font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.04em}
+.stat .v{font-family:var(--mono);font-size:16px}
+.pos{color:var(--buy)}.neg{color:var(--sell)}
+.cmp{margin-top:10px;font-size:13px;color:var(--fg-2)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+select,button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-height:40px}
+button{cursor:pointer}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+th{color:var(--fg-3);font-weight:600;position:sticky;top:0;background:var(--card)}
+td.num{font-family:var(--mono);text-align:right}
+.tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
+.BUY{color:var(--buy)}.SELL{color:var(--sell)}
+.empty{padding:30px;text-align:center;color:var(--fg-3)}
+footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:22px 0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--fg-2)}
+.form input,.form select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-height:40px;width:100%}
+.out{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.big{font-family:var(--mono);font-size:22px}
+.warn{color:var(--warn);font-size:13px;margin-top:10px}
+.hint{color:var(--fg-3);font-size:12px;margin-top:8px}
+table.small td,table.small th{padding:6px 8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Prop Scout</b>
+  <a href="../">Live setups</a><a href="../agent/">Agent room</a><a href="../ledger/">Results ledger</a><a href="./" aria-current="page">Risk desk</a></div></header>
+<main class="wrap" id="main">
+  <h1>Risk desk</h1>
+  <p class="lead">Work out your position size so one losing trade costs exactly what you planned, check how much room is left under your prop firm's daily loss limit, and simulate how deep a losing run could get before you pick your risk per trade.</p>
+  <p class="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
+  <div class="grid2">
+  <section class="card" aria-labelledby="h-size"><h2 id="h-size">Position size</h2>
+    <div class="form">
+      <label>Account size ($)<input id="acct" type="number" min="0" step="100" value="10000"></label>
+      <label>Risk per trade (%)<input id="risk" type="number" min="0" step="0.05" value="0.5"></label>
+      <label>Market<select id="sym"></select></label>
+      <label>Contract size (units per lot)<input id="contract" type="number" min="0" step="any"></label>
+      <label>Entry<input id="entry" type="number" step="any"></label>
+      <label>Stop<input id="stop" type="number" step="any"></label>
+      <label>Daily loss limit (%)<input id="dll" type="number" min="0" step="0.5" value="3"></label>
+      <label>Max drawdown limit (%)<input id="mdd" type="number" min="0" step="0.5" value="6"></label>
+      <label>Lost today so far ($)<input id="today" type="number" min="0" step="1" value="0"></label>
+      <label>Lot step<input id="step" type="number" min="0" step="any" value="0.01"></label>
+    </div>
+    <div class="out" id="sizeOut"></div>
+    <p class="hint">Defaults are Vertical Prop's limits (3% daily, 6% maximum). Contract sizes differ between platforms: check yours (forex usually 100,000 units per lot, gold 100 oz, silver 5,000 oz, crypto 1 coin). Estimated trading cost is included in the loss.</p>
+  </section>
+  <section class="card" aria-labelledby="h-mc"><h2 id="h-mc">Drawdown simulation (10,000 runs)</h2>
+    <div class="form">
+      <label>Win rate (%)<input id="wr" type="number" min="1" max="99" step="1" value="40"></label>
+      <label>Average win (R)<input id="aw" type="number" min="0" step="0.1" value="2"></label>
+      <label>Average loss (R)<input id="al" type="number" min="0" step="0.1" value="1"></label>
+      <label>Next trades<input id="nt" type="number" min="10" max="1000" step="10" value="100"></label>
+      <label>Risk per trade (%)<input id="mcrisk" type="number" min="0.05" step="0.05" value="0.5"></label>
+      <label>Drawdown limit (%)<input id="mclim" type="number" min="1" step="0.5" value="6"></label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" id="run">Run simulation</button><button type="button" id="useLedger">Use my ledger trades</button></div>
+    <p class="hint" id="ledgerNote">Loading ledger…</p>
+    <div id="mcOut"></div>
+  </section>
+  </div>
+  <footer>Simulations reshuffle the trade results you give them; they can't show a disaster bigger than anything in those results, and fewer than 30–40 trades give falsely narrow ranges. One "R" is the amount you risk on a trade.</footer>
+</main>
+<script>
+const DATA_URL = location.hostname.endsWith("github.io") ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" : "/data/latest.json";
+const MARKETS = {EURUSD: [100000, 0.00008], GBPUSD: [100000, 0.00012], AUDUSD: [100000, 0.0001], XAUUSD: [100, 0.35], XAGUSD: [5000, 0.035],
+  BTCUSD: [1, "0.0007"], ETHUSD: [1, "0.0008"], SOLUSD: [1, "0.0008"], XRPUSD: [1, "0.0008"], BNBUSD: [1, "0.0008"], DOGEUSD: [1, "0.0008"], ADAUSD: [1, "0.0008"]};
+const $ = id => document.getElementById(id);
+const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined, {maximumFractionDigits: 2});
+const pct = v => (v * 100).toFixed(1) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+Object.keys(MARKETS).forEach(k => $("sym").add(new Option(k, k)));
+const q = new URLSearchParams(location.search);
+if (q.get("symbol") && MARKETS[q.get("symbol")]) $("sym").value = q.get("symbol");
+if (q.get("entry")) $("entry").value = q.get("entry");
+if (q.get("stop")) $("stop").value = q.get("stop");
+function setContract(){ $("contract").value = MARKETS[$("sym").value][0]; $("step").value = MARKETS[$("sym").value][0] === 1 ? 0.001 : 0.01; }
+setContract();
+$("sym").onchange = () => { setContract(); size(); };
+function costPerUnit(sym, price){ const c = MARKETS[sym][1]; return typeof c === "string" ? parseFloat(c) * price : c; }
+function size(){
+  const acct = +$("acct").value, risk = +$("risk").value / 100, entry = +$("entry").value, stop = +$("stop").value;
+  const contract = +$("contract").value, step = +$("step").value || 0.01, sym = $("sym").value;
+  const dll = +$("dll").value / 100 * acct, mdd = +$("mdd").value / 100 * acct, today = +$("today").value;
+  const out = $("sizeOut");
+  if (!acct || !risk || !entry || !stop || entry === stop || !contract) {
+    out.innerHTML = `<div style="grid-column:1/-1;color:var(--fg-3);font-size:14px">Enter account size, risk, entry and stop.</div>`; return;
+  }
+  const perUnit = Math.abs(entry - stop) + costPerUnit(sym, entry);      // loss per unit incl. est. cost
+  const riskMoney = acct * risk;
+  const lots = Math.floor((riskMoney / perUnit / contract) / step + 1e-9) * step;
+  const loss = lots * contract * perUnit;
+  const room = dll - today;
+  const fits = loss > 0 ? Math.floor(room / loss) : 0;
+  const warn = [];
+  if (lots <= 0) warn.push("The stop is too wide for this risk: the size rounds down to zero. Lower the stop distance or raise the risk.");
+  if (loss > room) warn.push("This trade alone could break today's loss limit.");
+  if (risk > 0.01) warn.push("More than 1% per trade makes a 6% maximum drawdown reachable in a short losing run.");
+  out.innerHTML = `<div class="stat"><div class="k">Position size</div><div class="big">${lots.toFixed(String(step).split(".")[1]?.length || 0)} lots</div></div>
+    <div class="stat"><div class="k">Units</div><div class="big">${(lots * contract).toLocaleString()}</div></div>
+    <div class="stat"><div class="k">Loss if stopped (incl. est. cost)</div><div class="big neg">${money(-loss)}</div></div>
+    <div class="stat"><div class="k">Daily room left</div><div class="big">${money(room)}</div></div>
+    <div class="stat"><div class="k">Full-risk trades left today</div><div class="big">${fits}</div></div>
+    <div class="stat"><div class="k">Max drawdown buffer</div><div class="big">${money(mdd)}</div></div>
+    ${warn.length ? `<div class="warn" style="grid-column:1/-1">${warn.map(esc).join("<br>")}</div>` : ""}`;
+}
+["acct","risk","entry","stop","contract","dll","mdd","today","step"].forEach(id => $(id).oninput = size);
+size();
+
+// ---- Monte Carlo ----
+let LEDGER_R = [];
+function rng(seed){ let s = seed >>> 0; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) / 4294967296); }; }
+function autocorr(x){ const n = x.length; if (n < 3) return 0; const m = x.reduce((a,b)=>a+b,0)/n; let num=0, den=0;
+  for (let i=0;i<n;i++){ den += (x[i]-m)**2; if (i) num += (x[i]-m)*(x[i-1]-m); } return den ? num/den : 0; }
+function simulate(sample, n, risk, limit, paths=10000, seed=7, ordered=false){
+  // block reshuffling only for real trade sequences, where streaks are real
+  const r = rng(seed), block = ordered && Math.abs(autocorr(sample)) > 0.15 ? 4 : 1, L = sample.length;
+  const dd = new Float64Array(paths), fin = new Float64Array(paths), streak = new Int32Array(paths); let breach = 0;
+  for (let p=0;p<paths;p++){
+    let eq = 1, peak = 1, mdd = 0, run = 0, best = 0, i = 0, pos = 0;
+    while (i < n){
+      if (i % block === 0) pos = Math.floor(r() * L);
+      const R = sample[pos % L]; pos++;
+      eq *= 1 + risk * R;                               // compounding, fixed % risk
+      if (R < 0) { run++; best = Math.max(best, run); } else run = 0;
+      peak = Math.max(peak, eq); mdd = Math.max(mdd, 1 - eq / peak); i++;
+    }
+    dd[p] = mdd; fin[p] = eq - 1; streak[p] = best; if (mdd > limit) breach++;
+  }
+  const q = (arr, k) => { const s = Array.from(arr).sort((a,b)=>a-b); return s[Math.min(s.length-1, Math.floor(k*s.length))]; };
+  return {block, breach: breach/paths, q, dd, fin, streak};
+}
+function sampleFromInputs(){
+  const wr = +$("wr").value/100, aw = +$("aw").value, al = +$("al").value;
+  const s = []; for (let i=0;i<100;i++) s.push(i < Math.round(wr*100) ? aw : -al); return s;
+}
+function runMC(sample, label, ordered=false){
+  const n = +$("nt").value, risk = +$("mcrisk").value/100, limit = +$("mclim").value/100;
+  if (!sample.length) return;
+  const exp = sample.reduce((a,b)=>a+b,0)/sample.length;
+  const res = simulate(sample, n, risk, limit, 10000, 7, ordered);
+  const rows = [0.05,0.25,0.5,0.95,0.99].map(k => `<tr><td>${Math.round(k*100)}th</td><td class="num">${pct(res.q(res.fin,k))}</td><td class="num">${pct(res.q(res.dd,k))}</td><td class="num">${res.q(res.streak,k)}</td></tr>`).join("");
+  let ceiling = null; const sweep = [];
+  for (let k=1;k<=12;k++){ const rk = k*0.0025, s = simulate(sample, n, rk, limit, 4000, 11); sweep.push([rk, s.q(s.dd,0.95), s.breach]); if (s.breach <= 0.05) ceiling = rk; }
+  $("mcOut").innerHTML = `<p style="margin:14px 0 6px">${esc(label)}: average ${exp >= 0 ? "+" : ""}${exp.toFixed(2)}R per trade.
+    At ${pct(risk)} risk over the next ${n} trades, the chance of falling more than ${pct(limit)} from a peak is <b class="${res.breach > 0.05 ? "neg" : "pos"}">${pct(res.breach)}</b>.
+    ${ceiling ? `Highest risk that keeps that chance at or under 5%: <b>${(ceiling*100).toFixed(2)}%</b> per trade.` : "Even 0.25% per trade breaks the limit more than 5% of the time."}
+    ${exp <= 0 ? '<br><span class="warn">These results lose money on average, so no risk size makes them safe; smaller risk only slows the losses.</span>' : ""}</p>
+    <div class="tw"><table class="small"><thead><tr><th>Percentile</th><th>Return</th><th>Max drawdown</th><th>Losing streak</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="tw" style="margin-top:10px"><table class="small"><thead><tr><th>Risk / trade</th><th>95th pct drawdown</th><th>Chance of breaking ${pct(limit)}</th></tr></thead><tbody>
+    ${sweep.map(([rk,d,b]) => `<tr><td>${(rk*100).toFixed(2)}%</td><td class="num">${pct(d)}</td><td class="num ${b > 0.05 ? "neg" : "pos"}">${pct(b)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="hint">${res.block > 1 ? "Losing streaks clustered in this sample, so trades were reshuffled in blocks of 4 to keep them together." : "Trades were reshuffled independently."} Compounding at a fixed % of the account.</p>`;
+}
+$("run").onclick = () => runMC(sampleFromInputs(), `Win rate ${$("wr").value}%, wins ${$("aw").value}R, losses ${$("al").value}R`);
+$("useLedger").onclick = () => {
+  if (LEDGER_R.length < 30) { $("ledgerNote").innerHTML = `The ledger has ${LEDGER_R.length} finished paper trades. The simulation needs at least 30 to mean anything; use the inputs above until then.`; return; }
+  runMC(LEDGER_R, `Your ledger (${LEDGER_R.length} finished paper trades)`, true);
+};
+fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(d => {
+  LEDGER_R = (d.ledger || []).filter(r => r.r_swift !== null && r.r_swift !== undefined)
+    .sort((a, b) => String(a.closed_at || a.created).localeCompare(String(b.closed_at || b.created))).map(r => r.r_swift);
+  $("ledgerNote").textContent = `Ledger: ${LEDGER_R.length} finished paper trades${LEDGER_R.length < 30 ? " (30 needed before it's worth simulating)" : ""}.`;
+}).catch(() => { $("ledgerNote").textContent = "Couldn't load the ledger right now."; });
+runMC(sampleFromInputs(), "Example inputs");
+</script>
+</body>
+</html>

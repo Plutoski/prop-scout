@@ -296,7 +296,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 
 <main class="wrap" id="main" tabindex="-1">
   <div class="hero">
-    <nav class="subnav" aria-label="Prop Scout pages"><a href="agent/">Agent room →</a><a href="ledger/">Results ledger →</a></nav>
+    <nav class="subnav" aria-label="Prop Scout pages"><a href="agent/">Agent room →</a><a href="ledger/">Results ledger →</a><a href="risk/">Risk desk →</a></nav>
     <h1>Today’s Setups</h1>
     <p>Every market is checked every 15 minutes. Telegram alerts only come from an <strong>Edge Search</strong> strategy that passed a final test on years it was never tuned on. Until one does, setups are shown and paper-tracked only.</p>
     <p class="notice" id="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
@@ -433,6 +433,7 @@ function signalCard(r, s, i){
     <div class="checks">${checks(s)}</div>
     ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: alerts come only from Edge Search strategies that passed.</div>`}
     <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
+      <a class="iconbtn" style="text-decoration:none" href="risk/?symbol=${encodeURIComponent(r.symbol)}&entry=${encodeURIComponent(s.entry)}&stop=${encodeURIComponent(s.stop)}">Size it</a>
       <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
 }
