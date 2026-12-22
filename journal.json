@@ -3048,6 +3048,25 @@
    "twin_status": "loss",
    "filled_at": "2026-12-21 21:00:00+00:00",
    "closed_at": "2026-12-21 22:30:00+00:00"
+  },
+  {
+   "strategy": "A",
+   "symbol": "XAUUSD",
+   "direction": "SELL",
+   "entry": 3637.8999,
+   "stop": 3645.37996,
+   "target": 3613.1001,
+   "rr": 3.12,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 01:15:35.549852+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 3644.69995
   }
  ],
  "gate": [],
