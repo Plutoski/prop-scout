@@ -3067,6 +3067,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 3644.69995
+  },
+  {
+   "strategy": "A",
+   "symbol": "XAGUSD",
+   "direction": "SELL",
+   "entry": 42.25,
+   "stop": 42.36,
+   "target": 41.83,
+   "rr": 2.66,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-22 01:30:39.447710+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 42.35
   }
  ],
  "gate": [],
