@@ -3935,12 +3935,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 11:15:37.272846+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.5335
+   "zone_far": 0.5335,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-22 11:30:00+00:00",
+   "closed_at": null
   }
  ],
  "gate": [],
