@@ -3598,7 +3598,7 @@
    "zone_far": 0.7343,
    "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": "2026-12-22 17:15:00+00:00",
+   "filled_at": "2026-12-22 17:00:00+00:00",
    "closed_at": null
   },
   {
@@ -4119,12 +4119,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 17:31:00.938785+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 416.19
+   "r_twin": -1.157,
+   "zone_far": 416.19,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -4144,6 +4148,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.5507
+  },
+  {
+   "strategy": "A",
+   "symbol": "AVAXUSD",
+   "direction": "SELL",
+   "entry": 5.604,
+   "stop": 5.6238,
+   "target": 5.54,
+   "rr": 2.3,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 18:00:39.611637+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 5.622
   }
  ],
  "gate": [],
