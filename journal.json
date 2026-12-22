@@ -3107,15 +3107,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 02:45:44.251162+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 4.2777,
-   "swift_status": "pending",
-   "twin_status": "pending",
-   "filled_at": null,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-22 05:00:00+00:00",
    "closed_at": null
   },
   {
@@ -3180,8 +3180,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 3631.80005
+   "r_twin": -1.062,
+   "zone_far": 3631.80005,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
