@@ -3549,7 +3549,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 42485.35938
+   "zone_far": 42485.35938,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3567,8 +3571,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 1418.19995
+   "r_twin": -1.224,
+   "zone_far": 1418.19995,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3586,8 +3594,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.7343
+   "r_twin": -1.255,
+   "zone_far": 0.7343,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3606,7 +3618,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.7155
+   "zone_far": 0.7155,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3625,7 +3641,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 428.0
+   "zone_far": 428.0,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3643,8 +3663,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 4.584
+   "r_twin": -1.314,
+   "zone_far": 4.584,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3663,7 +3687,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.3184
+   "zone_far": 0.3184,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3681,8 +3709,50 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
+   "r_twin": -1.142,
+   "zone_far": 0.31,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "ETHUSD",
+   "direction": "BUY",
+   "entry": 1428.66003,
+   "stop": 1417.32999,
+   "target": 1465.30005,
+   "rr": 2.47,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 07:45:36.432703+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.31
+   "zone_far": 1418.35999
+  },
+  {
+   "strategy": "A",
+   "symbol": "ETCUSD",
+   "direction": "BUY",
+   "entry": 4.391,
+   "stop": 4.3734,
+   "target": 4.81,
+   "rr": 18.09,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 07:45:36.432703+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 4.375
   }
  ],
  "gate": [],
