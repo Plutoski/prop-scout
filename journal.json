@@ -3088,10 +3088,10 @@
    "r_hold": -1.318,
    "r_jaybe": -1.318,
    "r_swift": -1.318,
-   "r_twin": null,
+   "r_twin": 0.182,
    "zone_far": 42.35,
    "swift_status": "loss",
-   "twin_status": "open",
+   "twin_status": "half_win",
    "filled_at": "2026-12-22 01:45:00+00:00",
    "closed_at": "2026-12-22 02:00:00+00:00"
   },
