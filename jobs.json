@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-22T00:47:06+00:00",
+ "scanned_at": "2026-12-22T14:18:50+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -24,32 +24,6 @@
  ],
  "strong_score": 6,
  "jobs": [
-  {
-   "title": "Finance Evaluator - Fully Remote | Upto $120/hr",
-   "company": "Mercor",
-   "url": "https://himalayas.app/companies/mercor/jobs/finance-evaluator-fully-remote-upto-120-hr?utm_source=api",
-   "source": "Himalayas",
-   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
-   "posted": "2026-12-21T23:09:45+00:00",
-   "tags": [
-    "Mid-level",
-    "Finance-Evaluator",
-    "FP&A-Specialist",
-    "Financial-Quality-Assurance",
-    "Corporate-Finance-Specialist"
-   ],
-   "group": "AI training",
-   "score": 8,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'evaluator' in the title; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-22T00:47:06+00:00"
-  },
   {
    "title": "Python Coding AI Trainer",
    "company": "Code4AI",
