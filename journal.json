@@ -3968,6 +3968,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "HBARUSD",
+   "direction": "SELL",
+   "entry": 0.0447,
+   "stop": 0.04487,
+   "target": 0.0442,
+   "rr": 2.04,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 14:00:51.052324+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04485
   }
  ],
  "gate": [],
