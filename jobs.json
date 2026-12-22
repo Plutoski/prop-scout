@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-22T14:18:50+00:00",
+ "scanned_at": "2026-12-22T23:17:08+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -8,7 +8,7 @@
   },
   {
    "source": "RemoteOK",
-   "fetched": 99,
+   "fetched": 100,
    "error": null
   },
   {
@@ -25,6 +25,28 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Full-Time Video Editor (Remote, Overseas)",
+   "company": "Awe Inspired",
+   "url": "https://weworkremotely.com/remote-jobs/awe-inspired-full-time-video-editor-remote-overseas?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-22T22:59:13+00:00",
+   "tags": [
+    "Design"
+   ],
+   "group": "Generalist",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-22T23:17:08+00:00"
+  },
+  {
    "title": "Python Coding AI Trainer",
    "company": "Code4AI",
    "url": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
@@ -36,14 +58,14 @@
    ],
    "group": "AI training",
    "score": 8,
-   "age_days": 2,
+   "age_days": 3,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 2 days ago",
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 3 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
   },
   {
@@ -59,14 +81,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 17,
+   "age_days": 18,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 17 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 18 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -82,14 +104,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 19,
+   "age_days": 20,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 19 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 20 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -104,14 +126,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 20,
+   "age_days": 21,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 20 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 21 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
