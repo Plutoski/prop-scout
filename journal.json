@@ -3176,15 +3176,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 04:45:39.397815+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.062,
    "zone_far": 3631.80005,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-22 06:00:00+00:00",
    "closed_at": null
   },
   {
@@ -3250,7 +3250,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 45706.23047
+   "zone_far": 45706.23047,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3268,8 +3272,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 444.38
+   "r_twin": -1.288,
+   "zone_far": 444.38,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3283,12 +3291,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 05:45:53.188226+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.12582
+   "r_twin": -1.295,
+   "zone_far": 0.12582,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3307,7 +3319,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 7.676
+   "zone_far": 7.676,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3321,12 +3337,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-22 05:45:53.188226+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 4.297
+   "r_twin": -1.271,
+   "zone_far": 4.297,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -3441,6 +3461,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 3.8589
+  },
+  {
+   "strategy": "A",
+   "symbol": "XLMUSD",
+   "direction": "SELL",
+   "entry": 0.11185,
+   "stop": 0.11244,
+   "target": 0.1005,
+   "rr": 15.92,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-22 06:15:56.404367+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.11239
   }
  ],
  "gate": [],
