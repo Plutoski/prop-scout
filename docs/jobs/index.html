@@ -10,6 +10,7 @@
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Ccircle cx='14' cy='14' r='6' stroke='%2338BDF8' stroke-width='3' fill='none'/%3E%3Cpath d='M19 19l6 6' stroke='%2338BDF8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shell.css">
 <style>
 /* Fonts are hosted on this site (no Google Fonts round-trip). SIL Open Font License, see fonts/. */
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -46,13 +47,6 @@ svg{flex:none}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(2,6,23,.82);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--border)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-right:auto;color:var(--fg);text-decoration:none}
-.brand small{display:block;font-weight:500;font-size:12px;color:var(--fg-3)}
-.navlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border);
-  background:var(--surface);color:var(--fg-2);font-size:14px;font-weight:500;text-decoration:none;transition:background .2s var(--ease),border-color .2s var(--ease)}
-.navlink:hover{background:var(--card-2);border-color:var(--border-strong);color:var(--fg)}
 .status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
 .status.stale .dot{background:var(--warn)} .status.off .dot{background:var(--fg-3)}
@@ -136,16 +130,11 @@ footer{margin:40px 0 32px;padding-top:20px;border-top:1px solid var(--border);fo
 </head>
 <body>
 <a class="skip" href="#jobs">Skip to jobs</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B1120"/><circle cx="14" cy="14" r="6" stroke="#38BDF8" stroke-width="3" fill="none"/><path d="M19 19l6 6" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/></svg>
-      <span>Job Scout<small>Remote · worldwide · English</small></span>
-    </a>
-    <div class="status off" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Loading…</span></div>
-    <a class="navlink" href="../">Prop Scout →</a>
-  </div>
-</header>
+<header class="ps-top"><div class="ps-in">
+  <a class="ps-brand" href="../"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prop Scout</a>
+  <nav class="ps-nav" aria-label="Prop Scout pages"><a href="../">Setups</a><a href="../agent/">Agent</a><a href="../ledger/">Results</a><a href="../risk/">Risk</a><a href="./" aria-current="page">Jobs</a></nav>
+  <div class="ps-side"><div class="status off" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Loading…</span></div></div>
+</div></header>
 
 <main class="wrap">
   <div class="hero">

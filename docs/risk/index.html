@@ -9,22 +9,18 @@
 <title>Prop Scout · Risk desk</title>
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shell.css">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;--border-strong:#334155;
   --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--fg-2)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
-.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
-.top b{margin-right:auto;font-size:17px}
-.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
-.top a[aria-current]{background:var(--muted);color:var(--fg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 h1{font-size:28px;margin:28px 0 6px}
 .lead{color:var(--fg-2);max-width:780px;margin:0}
 .notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
@@ -49,20 +45,24 @@ td.num{font-family:var(--mono);text-align:right}
 .empty{padding:30px;text-align:center;color:var(--fg-3)}
 footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:22px 0}
+.grid2{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:22px 0}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--fg-2)}
 .form input,.form select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px;min-height:40px;width:100%}
 .out{margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .big{font-family:var(--mono);font-size:22px}
+.missing{grid-column:1/-1;font-size:14px;color:#FDE68A;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:8px;padding:10px 12px}
+#run{background:var(--buy);border-color:var(--buy);color:#04130A;font-weight:600}
 .warn{color:var(--warn);font-size:13px;margin-top:10px}
 .hint{color:var(--fg-3);font-size:12px;margin-top:8px}
 table.small td,table.small th{padding:6px 8px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Prop Scout</b>
-  <a href="../">Live setups</a><a href="../agent/">Agent room</a><a href="../ledger/">Results ledger</a><a href="./" aria-current="page">Risk desk</a></div></header>
+<header class="ps-top"><div class="ps-in">
+  <a class="ps-brand" href="../"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prop Scout</a>
+  <nav class="ps-nav" aria-label="Prop Scout pages"><a href="../">Setups</a><a href="../agent/">Agent</a><a href="../ledger/">Results</a><a href="./" aria-current="page">Risk</a><a href="../jobs/">Jobs</a></nav>
+</div></header>
 <main class="wrap" id="main">
   <h1>Risk desk</h1>
   <p class="lead">Work out your position size so one losing trade costs exactly what you planned, check how much room is left under your prop firm's daily loss limit, and simulate how deep a losing run could get before you pick your risk per trade.</p>
@@ -102,17 +102,23 @@ table.small td,table.small th{padding:6px 8px}
 </main>
 <script>
 const DATA_URL = location.hostname.endsWith("github.io") ? "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" : "/data/latest.json";
-const MARKETS = {EURUSD: [100000, 0.00008], GBPUSD: [100000, 0.00012], AUDUSD: [100000, 0.0001], XAUUSD: [100, 0.35], XAGUSD: [5000, 0.035],
-  BTCUSD: [1, "0.0007"], ETHUSD: [1, "0.0008"], SOLUSD: [1, "0.0008"], XRPUSD: [1, "0.0008"], BNBUSD: [1, "0.0008"], DOGEUSD: [1, "0.0008"], ADAUSD: [1, "0.0008"]};
+// [units per lot, estimated round-trip cost]. A number is a price, a string is a share of the price.
+// Same markets and costs as costs.py; test_site.py fails if they drift apart.
+const MARKETS = {EURUSD: [100000, 0.0001], GBPUSD: [100000, 0.00014], AUDUSD: [100000, 0.00012], XAUUSD: [100, 0.35], XAGUSD: [5000, 0.035],
+  BTCUSD: [1, 30], ETHUSD: [1, 2.5], SOLUSD: [1, "0.0008"], XRPUSD: [1, "0.0008"], BNBUSD: [1, "0.0008"], DOGEUSD: [1, "0.0008"], ADAUSD: [1, "0.0008"],
+  LTCUSD: [1, "0.001"], LINKUSD: [1, "0.001"], AVAXUSD: [1, "0.001"], DOTUSD: [1, "0.001"], BCHUSD: [1, "0.001"], TRXUSD: [1, "0.001"], XLMUSD: [1, "0.001"],
+  ATOMUSD: [1, "0.0012"], ETCUSD: [1, "0.0012"], FILUSD: [1, "0.0012"], HBARUSD: [1, "0.0012"], NEARUSD: [1, "0.0012"], SUIUSD: [1, "0.0012"], UNIUSD: [1, "0.0012"], APTUSD: [1, "0.0012"], ARBUSD: [1, "0.0012"]};
 const $ = id => document.getElementById(id);
 const money = v => (v < 0 ? "-$" : "$") + Math.abs(v).toLocaleString(undefined, {maximumFractionDigits: 2});
 const pct = v => (v * 100).toFixed(1) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 Object.keys(MARKETS).forEach(k => $("sym").add(new Option(k, k)));
 const q = new URLSearchParams(location.search);
-if (q.get("symbol") && MARKETS[q.get("symbol")]) $("sym").value = q.get("symbol");
-if (q.get("entry")) $("entry").value = q.get("entry");
-if (q.get("stop")) $("stop").value = q.get("stop");
+// A market this page does not know must never be sized as another one: leave everything blank and say so.
+const UNKNOWN = q.get("symbol") && !MARKETS[q.get("symbol")] ? q.get("symbol") : "";
+if (q.get("symbol") && !UNKNOWN) $("sym").value = q.get("symbol");
+if (q.get("entry") && !UNKNOWN) $("entry").value = q.get("entry");
+if (q.get("stop") && !UNKNOWN) $("stop").value = q.get("stop");
 function setContract(){ $("contract").value = MARKETS[$("sym").value][0]; $("step").value = MARKETS[$("sym").value][0] === 1 ? 0.001 : 0.01; }
 setContract();
 $("sym").onchange = () => { setContract(); size(); };
@@ -123,7 +129,8 @@ function size(){
   const dll = +$("dll").value / 100 * acct, mdd = +$("mdd").value / 100 * acct, today = +$("today").value;
   const out = $("sizeOut");
   if (!acct || !risk || !entry || !stop || entry === stop || !contract) {
-    out.innerHTML = `<div style="grid-column:1/-1;color:var(--fg-3);font-size:14px">Enter account size, risk, entry and stop.</div>`; return;
+    out.innerHTML = UNKNOWN ? `<div class="missing">${esc(UNKNOWN)} is not set up here yet, so nothing was filled in. Work this size out on your platform.</div>`
+      : `<div style="grid-column:1/-1;color:var(--fg-3);font-size:14px">Enter account size, risk, entry and stop.</div>`; return;
   }
   const perUnit = Math.abs(entry - stop) + costPerUnit(sym, entry);      // loss per unit incl. est. cost
   const riskMoney = acct * risk;
@@ -135,7 +142,7 @@ function size(){
   if (lots <= 0) warn.push("The stop is too wide for this risk: the size rounds down to zero. Lower the stop distance or raise the risk.");
   if (loss > room) warn.push("This trade alone could break today's loss limit.");
   if (risk > 0.01) warn.push("More than 1% per trade makes a 6% maximum drawdown reachable in a short losing run.");
-  out.innerHTML = `<div class="stat"><div class="k">Position size</div><div class="big">${lots.toFixed(String(step).split(".")[1]?.length || 0)} lots</div></div>
+  out.innerHTML = `<div class="stat"><div class="k">Position size</div><div class="big">${lots.toLocaleString(undefined, {maximumFractionDigits: String(step).split(".")[1]?.length || 0})} lots</div></div>
     <div class="stat"><div class="k">Units</div><div class="big">${(lots * contract).toLocaleString()}</div></div>
     <div class="stat"><div class="k">Loss if stopped (incl. est. cost)</div><div class="big neg">${money(-loss)}</div></div>
     <div class="stat"><div class="k">Daily room left</div><div class="big">${money(room)}</div></div>

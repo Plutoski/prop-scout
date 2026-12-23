@@ -10,6 +10,7 @@
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shell.css">
 <style>
 /* Fonts are hosted on this site (no Google Fonts round-trip). SIL Open Font License, see fonts/. */
 @font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
@@ -50,11 +51,6 @@ svg{flex:none}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
 /* ---------- Top bar ---------- */
-.top{position:sticky;top:0;z-index:20;background:rgba(2,6,23,.82);backdrop-filter:saturate(140%) blur(10px);
-  -webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--border)}
-.top .wrap{display:flex;align-items:center;gap:var(--s4);min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;margin-right:auto}
-.brand small{display:block;font-weight:500;font-size:12px;color:var(--fg-3);letter-spacing:0}
 .status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--fg-2);
   padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
 .dot{position:relative;width:8px;height:8px;border-radius:50%;background:var(--buy)}
@@ -64,7 +60,7 @@ svg{flex:none}
 @keyframes pulse{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.6);opacity:0}}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;
   padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);
-  font-size:14px;font-weight:500;transition:background .2s var(--ease),border-color .2s var(--ease)}
+  color:var(--fg);font-size:14px;font-weight:500;transition:background .2s var(--ease),border-color .2s var(--ease)}
 .iconbtn:hover{background:var(--card-2);border-color:var(--border-strong)}
 .iconbtn.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -76,12 +72,11 @@ svg{flex:none}
 .banner{display:none;align-items:flex-start;gap:10px;margin-top:var(--s4);padding:12px 14px;border-radius:var(--r-md);
   background:var(--warn-soft);border:1px solid rgba(251,191,36,.35);color:#FDE68A;font-size:14px}
 .banner.show{display:flex}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin-top:var(--s6)}
-.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px}
-.kpi .lab{font-size:12px;font-weight:500;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
-.kpi .val{margin-top:4px;font-size:26px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.kpi .val small{font-size:13px;font-weight:500;color:var(--fg-3);letter-spacing:0}
-.kpi.gold .val{color:var(--strict)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:var(--s6);border:1px solid var(--border);border-radius:var(--r-lg);background:var(--card)}
+.kpi{padding:14px 20px;min-width:0} .kpi+.kpi{border-left:1px solid var(--border)}
+.kpi .lab{font-size:13px;color:var(--fg-3)}
+.kpi .val{margin-top:2px;font-size:24px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap}
+.kpi .val small{font-size:13px;font-weight:400;color:var(--fg-3);letter-spacing:0}
 
 /* ---------- Section headings ---------- */
 section{margin-top:var(--s8)}
@@ -92,10 +87,9 @@ section{margin-top:var(--s8)}
 .badge.gold{background:rgba(234,179,8,.15);color:var(--strict)}
 
 /* ---------- Strict signal cards ---------- */
-.signals{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
-.sig{position:relative;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--border);
+.signals{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.sig{position:relative;background:var(--card);border:1px solid var(--border);
   border-radius:var(--r-lg);padding:var(--s5);overflow:hidden;animation:rise .35s var(--ease) both}
-.sig::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--side)}
 .sig.SELL{--side:var(--sell);--side-soft:var(--sell-soft)} .sig.BUY{--side:var(--buy);--side-soft:var(--buy-soft)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .sig-top{display:flex;align-items:center;gap:var(--s3)}
@@ -152,48 +146,53 @@ section{margin-top:var(--s8)}
 .toggle input:checked::after{transform:translateX(16px);background:var(--buy)}
 .filters{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
 
-/* ---------- Market cards ---------- */
-.markets{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
-.mkt{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5);
-  transition:border-color .2s var(--ease);animation:rise .35s var(--ease) both}
-.mkt:hover{border-color:var(--border-strong)}
-.mkt[hidden]{display:none}
-.mkt-head{display:flex;align-items:flex-start;gap:var(--s3)}
-.mkt-head .px{margin-left:auto;text-align:right}
-.mkt-head .px .num{font-size:18px;font-weight:500}
-.mkt-head .px small{display:block;font-size:12px;color:var(--fg-3)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
-.pill.down{background:var(--sell-soft);color:var(--sell)} .pill.up{background:var(--buy-soft);color:var(--buy)}
-.range{margin-top:var(--s4)}
-.range .lbls{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);margin-bottom:6px}
-.track{position:relative;height:6px;border-radius:999px;background:linear-gradient(90deg,rgba(248,113,113,.35),var(--muted) 50%,rgba(34,197,94,.35))}
-.track .mark{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--fg);border:2px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--border-strong)}
-.setups{margin-top:var(--s4);display:grid;gap:var(--s2)}
-.row{border:1px solid var(--border);border-radius:var(--r-md);background:rgba(2,6,23,.45);overflow:hidden}
-.row summary{list-style:none;display:block;padding:10px 12px;cursor:pointer;min-height:48px}
-.row .rtop{display:flex;align-items:center;gap:var(--s2)}
-.row .rtop .rrt{font-size:13px;color:var(--fg-3);margin-left:auto}
-.row .rtop .rrt b{color:var(--fg-2);font-weight:500}
-.row .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.row .lg .cell{display:block;min-width:0}
-.row .lg .lab2{display:block;font-size:11px;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
-.row .lg .num{font-size:14px;color:var(--fg);overflow-wrap:anywhere}
-.row .lg .st{color:var(--sell)} .row .lg .tg{color:var(--buy)}
-.row summary::-webkit-details-marker{display:none}
-.row summary:hover{background:var(--surface)}
+/* ---------- Market rows ---------- */
+.mlist{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
+.mhead,.mrow>summary{display:grid;grid-template-columns:minmax(150px,1.3fr) 110px 96px minmax(130px,1fr) minmax(170px,1.1fr) minmax(120px,.8fr) 20px;gap:var(--s4);align-items:center;padding:0 var(--s5)}
+.mhead{min-height:40px;font-size:12px;color:var(--fg-3);border-bottom:1px solid var(--border)}
+.mhead .r{text-align:right}
+.mrow{border-bottom:1px solid var(--border)} .mrow:last-child{border-bottom:0} .mrow[hidden]{display:none}
+.mrow>summary{list-style:none;cursor:pointer;min-height:60px;padding-block:8px}
+.mrow>summary::-webkit-details-marker{display:none}
+.mrow>summary:focus-visible{outline-offset:-3px}
+@media (hover:hover){.mrow>summary:hover{background:var(--card-2)}}
+.mrow[open]>summary{background:var(--card-2)}
+.mrow .sym{font-size:15px} .mrow .cls{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-px{text-align:right;font-size:14px}
+.m-tr{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--fg-3)} .m-tr.up{color:var(--buy)} .m-tr.down{color:var(--sell)}
+.m-su{display:flex;align-items:center;gap:8px;min-width:0;white-space:nowrap} .m-su .plus{font-size:12px;color:var(--fg-3)}
+.m-no{font-size:13px;color:var(--fg-3)}
+.m-ds{text-align:right;font-size:14px;color:var(--fg-2);white-space:nowrap} .m-ds.near{color:var(--strict);font-weight:600}
+.chev{justify-self:end;color:var(--fg-3);transition:transform .18s var(--ease)} .mrow[open] .chev{transform:rotate(180deg)}
+.rng .lbls{display:flex;justify-content:space-between;font-size:12px;color:var(--fg-3);margin-bottom:6px}
+.track{position:relative;height:4px;border-radius:999px;background:var(--border-strong)}
+.track .mark{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:var(--fg);border:2px solid var(--card);transform:translate(-50%,-50%)}
+.mbody{padding:var(--s4) var(--s5) var(--s5);display:grid;gap:var(--s4);background:var(--surface)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--fg-3)} .facts b{font-weight:500;color:var(--fg-2)}
+.sus{display:grid;gap:var(--s3);align-items:start;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.su{background:var(--card);border:1px solid var(--border);border-radius:var(--r-md);padding:var(--s4);min-width:0}
+.su-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--fg-3)} .su-top .sc{margin-left:auto}
+.why{margin:var(--s3) 0 0;font-size:13px;color:var(--fg-3)}
 .mini{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
 .mini.SELL{background:var(--sell-soft);color:var(--sell)} .mini.BUY{background:var(--buy-soft);color:var(--buy)}
 .sc{font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--muted);color:var(--fg-2);white-space:nowrap}
 .sc.gold{background:rgba(234,179,8,.15);color:var(--strict)}
-.row .more{padding:0 12px 12px;font-size:13px;color:var(--fg-3)}
-.row .more .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lv4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:var(--s3)}
+.lv4 .k{font-size:12px;color:var(--fg-3)} .lv4 .v{font-size:14px;margin-top:2px;overflow-wrap:anywhere}
+.lv4 .stop .v{color:var(--sell)} .lv4 .tgt .v{color:var(--buy)}
+.sig .lv4{margin-top:var(--s5);padding-block:var(--s3);border-block:1px solid var(--border)} .sig .lv4 .v{font-size:15px}
+.wait{margin-top:var(--s3);font-size:14px;color:var(--fg-2)} .wait b{font-weight:600;color:var(--fg)} .wait.near b{color:var(--strict)} .wait.gone b{color:var(--sell)}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,160px));gap:8px;margin-top:var(--s4)} .acts .iconbtn{padding:0 8px;text-decoration:none;white-space:nowrap}
+.iconbtn:active{transform:scale(.98)}
+.pick{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--fg-3)}
+.pick select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--border);border-radius:10px;min-height:44px;padding:0 10px}
+.nomatch{padding:28px 20px;text-align:center;color:var(--fg-3);font-size:14px}
 .none{margin-top:var(--s4);font-size:14px;color:var(--fg-3);display:flex;gap:8px;align-items:flex-start}
 .err{margin-top:var(--s3);display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#FDE68A;background:var(--warn-soft);
   border:1px solid rgba(251,191,36,.3);border-radius:var(--r-md);padding:10px 12px}
 
 /* ---------- Skeleton ---------- */
-.skel{position:relative;overflow:hidden;height:220px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--card)}
+.skel{position:relative;overflow:hidden;height:160px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--card)}
 .skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.045) 50%,transparent 70%);
   transform:translateX(-100%);animation:shimmer 1.4s infinite}
 @keyframes shimmer{to{transform:translateX(100%)}}
@@ -208,14 +207,23 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- Responsive ---------- */
-@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1040px){
+  .mhead{display:none}
+  .mrow>summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:6px 12px;padding:12px var(--s4)}
+  .m-rng{display:none}
+  .m-nm{order:1} .m-px{order:2} .chev{order:3} .m-su,.m-no{order:4} .m-ds{order:5;grid-column:2/4}
+  .m-tr{display:none}
+  .mbody{padding:var(--s4)}
+}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .kpi:nth-child(3){border-left:0} .kpi:nth-child(n+3){border-top:1px solid var(--border)}}
 @media (max-width:560px){
-  .top .wrap{min-height:58px;gap:var(--s2)} .brand small{display:none}
-  .status .long{display:none} .iconbtn .lbl{display:none}
-  .signals,.markets{grid-template-columns:1fr}
+  .status{padding:6px 10px;gap:6px;font-size:12px;white-space:nowrap} .status .long{display:none}
+  .sus{grid-template-columns:minmax(0,1fr)}
   .empty{flex-direction:column;align-items:flex-start}
   .hero{padding-top:var(--s6)}
-  .kpi .val{font-size:22px}
+  .kpi{padding:12px 14px} .kpi .val{font-size:20px}
+  .sig{padding:var(--s4)}
+  .filters{width:100%} .seg{width:100%} .seg button{flex:1;padding:0 6px;min-height:40px} .pick{flex:1}  .pick select{flex:1;min-width:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ---------- Strategies & track record ---------- */
@@ -226,9 +234,6 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 .notice{margin-top:var(--s3);font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
 .wc{margin-top:var(--s3);font-size:14px;color:var(--fg)}
 .wc small{display:block;color:var(--fg-3);font-size:12px;margin-top:2px}
-.subnav{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s4) 0 0}
-.subnav a{font-size:14px;color:var(--fg-2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
-.subnav a:hover{color:var(--fg);border-color:var(--border-strong)}
 .chartbox{margin-top:var(--s3);border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
 .chartbox .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--fg-3);flex-wrap:wrap}
 .chartbox .bar button{font:inherit;font-size:12px;color:var(--fg-2);background:transparent;border:1px solid var(--border);border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer}
@@ -242,13 +247,16 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 .cal text{fill:var(--fg-3);font-size:10px}
 .jb{margin-top:var(--s3);padding-top:var(--s3);border-top:1px dashed var(--border);font-size:13px;color:var(--fg-3);display:flex;gap:8px;align-items:flex-start}
 .jb b{color:var(--fg-2);font-weight:600}
-.tr{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
-.trc{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5)}
+.tr{display:grid;gap:var(--s3)}
+.trc{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg)}
+.trc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--s3);min-height:60px;padding:10px var(--s5)}
+.trc>summary::-webkit-details-marker{display:none} .trc>summary h3{flex:1} .trc[open] .chev{transform:rotate(180deg)}
+.trb{padding:0 var(--s5) var(--s5)} .trb>:first-child{margin-top:0}
 .trc h3{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .verdict{display:inline-flex;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
 .verdict.yes{background:var(--buy-soft);color:var(--buy)} .verdict.no{background:var(--sell-soft);color:var(--sell)}
-.trc .sub{margin:var(--s4) 0 6px;font-size:12px;font-weight:600;color:var(--fg-3);text-transform:uppercase;letter-spacing:.06em}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}
+.trc .sub{margin:var(--s4) 0 6px;font-size:12px;font-weight:600;color:var(--fg-3);}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:var(--s2)}
 .stat{background:rgba(2,6,23,.55);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 10px;min-width:0}
 .stat .k{font-size:11px;color:var(--fg-3)} .stat .v{font-size:15px;margin-top:2px}
 .stat .v.pos{color:var(--buy)} .stat .v.neg{color:var(--sell)}
@@ -278,6 +286,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <symbol id="i-flat" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -285,35 +294,27 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <svg width="30" height="30" aria-hidden="true"><use href="#i-logo"/></svg>
-      <div>Prop Scout<small>Supply &amp; demand · Forex, metals &amp; crypto</small></div>
-    </div>
-    <div class="status off" id="status">
-      <span class="dot" aria-hidden="true"></span><span id="statusText">Connecting…</span>
-    </div>
-    <button class="iconbtn" id="refresh" type="button" aria-label="Refresh results">
-      <svg width="18" height="18" aria-hidden="true"><use href="#i-refresh"/></svg><span class="lbl">Refresh</span>
-    </button>
-    <a class="iconbtn" href="jobs/" style="text-decoration:none">Job Scout →</a>
+<header class="ps-top"><div class="ps-in">
+  <a class="ps-brand" href="./"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prop Scout</a>
+  <nav class="ps-nav" aria-label="Prop Scout pages"><a href="./" aria-current="page">Setups</a><a href="agent/">Agent</a><a href="ledger/">Results</a><a href="risk/">Risk</a><a href="jobs/">Jobs</a></nav>
+  <div class="ps-side">
+    <div class="status off" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Connecting…</span></div>
+    <button class="iconbtn" id="refresh" type="button" aria-label="Refresh results"><svg width="18" height="18" aria-hidden="true"><use href="#i-refresh"/></svg></button>
   </div>
-</header>
+</div></header>
 
 <main class="wrap" id="main" tabindex="-1">
   <div class="hero">
-    <nav class="subnav" aria-label="Prop Scout pages"><a href="agent/">Agent room →</a><a href="ledger/">Results ledger →</a><a href="risk/">Risk desk →</a></nav>
-    <h1>Today’s Setups</h1>
-    <p>Every market is checked every 15 minutes. Telegram alerts only come from an <strong>Edge Search</strong> strategy that passed a final test on years it was never tuned on. Until one does, setups are shown and paper-tracked only.</p>
+    <h1>Today’s setups</h1>
+    <p>Every market is checked every 15 minutes. Setups are shown and paper-tracked here. Telegram alerts stay off until an <strong>Edge Search</strong> strategy passes its final test on years it was never tuned on.</p>
     <p class="notice" id="notice">Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</p>
     <div class="banner" id="banner" role="alert">
       <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg><span id="bannerText"></span>
     </div>
     <div class="kpis" role="group" aria-label="Summary">
-      <div class="kpi gold"><div class="lab">Strict signals</div><div class="val" id="kStrict">–</div></div>
-      <div class="kpi"><div class="lab">All setups</div><div class="val" id="kSetups">–</div></div>
-      <div class="kpi"><div class="lab">Markets live</div><div class="val" id="kMarkets">–</div></div>
+      <div class="kpi"><div class="lab">Closest to entry</div><div class="val" id="kNear">–</div></div>
+      <div class="kpi"><div class="lab">Setups found</div><div class="val" id="kSetups">–</div></div>
+      <div class="kpi"><div class="lab">Sent to Telegram</div><div class="val" id="kStrict">–</div></div>
       <div class="kpi"><div class="lab">Daily bias</div><div class="val" id="kBias">–</div></div>
     </div>
   </div>
@@ -322,7 +323,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
     <div class="sec-head">
       <div>
         <h2 id="h-strict"><svg width="20" height="20" style="color:var(--strict)" aria-hidden="true"><use href="#i-shield"/></svg>
-          Strict Signals <span class="badge gold" id="strictCount">0</span></h2>
+          Strict signals <span class="badge gold" id="strictCount">0</span></h2>
         <p id="strictDesc">Setups from Edge Search strategies that passed, plus Strategy A and B setups (tracked only).</p>
       </div>
     </div>
@@ -332,8 +333,8 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <section aria-labelledby="h-mkts">
     <div class="sec-head">
       <div>
-        <h2 id="h-mkts">All Markets</h2>
-        <p>Tap a setup to see why it scored what it did.</p>
+        <h2 id="h-mkts">All markets</h2>
+        <p id="mktDesc">Open a market to see its levels and why it scored what it did.</p>
       </div>
       <div class="filters">
         <div class="seg" role="group" aria-label="Filter by asset class">
@@ -342,20 +343,24 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
           <button type="button" data-f="Metals" aria-pressed="false">Metals</button>
           <button type="button" data-f="Crypto" aria-pressed="false">Crypto</button>
         </div>
-        <label class="toggle"><input type="checkbox" id="onlySetups" name="onlySetups"> With Setups Only</label>
+        <label class="pick">Sort <select id="sort" name="sort"><option value="near">Closest to entry</option><option value="score">Highest score</option><option value="name">Market name</option></select></label>
+        <label class="toggle"><input type="checkbox" id="onlySetups" name="onlySetups"> With setups only</label>
       </div>
     </div>
-    <div class="markets" id="markets"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    <div class="mlist">
+      <div class="mhead" aria-hidden="true"><span>Market</span><span class="r">Price</span><span>Daily</span><span>4H range</span><span>Setup</span><span class="r">To entry</span><span></span></div>
+      <div id="markets"><div class="skel"></div></div>
+    </div>
   </section>
 
   <section aria-labelledby="h-tr">
     <div class="sec-head">
       <div>
-        <h2 id="h-tr">Track Record</h2>
+        <h2 id="h-tr">Track record</h2>
         <p id="trDesc">Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.</p>
       </div>
     </div>
-    <div class="tr" id="tr"><div class="skel"></div><div class="skel"></div></div>
+    <div class="tr" id="tr"><div class="skel"></div></div>
   </section>
 
   <footer>
@@ -379,13 +384,15 @@ const NAME = {EURUSD:"Euro / US Dollar",GBPUSD:"Pound / US Dollar",AUDUSD:"Aussi
 const SCAN_EVERY_MIN = 15, STALE_MIN = 45;
 const FILTERS = ["all", "Forex", "Metals", "Crypto"];
 const params = new URLSearchParams(location.search);
+const SORTS = ["near", "score", "name"];
+let sortBy = SORTS.includes(params.get("sort")) ? params.get("sort") : "near";
 let DATA = null, filter = FILTERS.includes(params.get("f")) ? params.get("f") : "all", lastScan = null, lastStale = null;
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NF2 = new Intl.NumberFormat(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
 const NF5 = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5, useGrouping: false});
-const RTF = new Intl.RelativeTimeFormat(undefined, {numeric: "auto"});
+const RTF = new Intl.RelativeTimeFormat(undefined, {numeric: "auto", style: "short"});
 const px = v => (v === null || v === undefined || v === "" || isNaN(+v)) ? "–" :
   (Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v));
 const icon = (id, size = 14) => `<svg width="${size}" height="${size}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -415,34 +422,67 @@ function checks(s){
   const items = [["Daily trend", p.trend >= 2], ["1H sweep", p.sweep >= 2], [`Zone ${p.zone ?? 0}/3`, (p.zone||0) >= 2], ["RR ≥ 1:3", p.rr >= 1]];
   return items.map(([l, ok]) => `<span class="chk ${ok?"ok":"no"}">${icon(ok?"check":"x",12)}<span>${l}</span><span class="sr">${ok?"passed":"not passed"}</span></span>`).join("");
 }
-function rrBar(rr){
-  const r = Math.max(+rr || 0, 0), riskPct = Math.max(100 / (1 + Math.min(r, 20)), 4);
-  return `<div class="rr"><div class="rr-row"><span>Risk vs reward</span><b class="num">1 : ${r.toFixed(1)}</b></div>
-    <div class="rrbar" role="img" aria-label="Risk to reward 1 to ${r.toFixed(1)}"><div class="risk" style="width:${riskPct}%"></div><div class="rew" style="flex:1"></div></div></div>`;
+// How far price still has to travel to reach the entry. This is what a trader waits for, so rows sort by it.
+function toEntry(s, price){
+  const buy = s.direction === "BUY", p = +price, e = +s.entry, stop = +s.stop;
+  if (!isFinite(p) || !isFinite(e) || !p) return null;
+  if (isFinite(stop) && (buy ? p <= stop : p >= stop)) return {pct: Infinity, gone: true};      // already through the stop
+  const gap = (buy ? p - e : e - p) / p * 100;
+  return gap <= 0 ? {pct: 0, inside: true} : {pct: gap};
+}
+const NEAR_PCT = 1;
+const PC = v => `${v < 10 ? v.toFixed(1) : Math.round(v)}%`;
+const distShort = d => !d ? "–" : d.gone ? "Past stop" : d.inside ? "At entry" : `${PC(d.pct)} away`;
+const isNear = d => !!d && !d.gone && d.pct <= NEAR_PCT;
+function waitLine(s, price){
+  const d = toEntry(s, price); if (!d) return "";
+  const dir = s.direction === "BUY" ? "fall" : "rise";
+  return `<div class="wait ${d.gone ? "gone" : isNear(d) ? "near" : ""}">${d.gone ? `<b>Price is already past the stop</b> (${px(price)}). Do not use these levels.`
+    : d.inside ? `<b>Price is in the entry zone</b> now, at ${px(price)}.` : `Price must ${dir} <b>${PC(d.pct)}</b> from ${px(price)} to reach the entry.`}</div>`;
+}
+const setupsOf = r => r.error ? [] : [...r.setups, ...(((DATA.jaybe || []).find(x => x.symbol === r.symbol && !x.error) || {}).setups || [])];
+const scoreTxt = s => s.strategy === "B" ? "A+" : s.strategy === "C" ? `${(+s.score).toFixed(1)}/10` : `${s.score}/8`;
+function levels4(s){
+  const zone = s.entry_zone && +s.entry_zone[0] !== +s.entry_zone[1] ? `${px(s.entry_zone[0])} – ${px(s.entry_zone[1])}` : "";
+  return `<div class="lv4"><div><div class="k">Entry</div><div class="v num">${px(s.entry)}</div></div>
+      <div class="stop"><div class="k">Stop</div><div class="v num">${px(s.stop)}</div></div>
+      <div class="tgt"><div class="k">TP1</div><div class="v num">${px(s.tp1)}</div></div>
+      <div class="tgt"><div class="k">TP2</div><div class="v num">${px(s.target)}</div></div></div>
+    ${zone ? `<div class="notsent">Entry zone <span class="num">${zone}</span></div>` : ""}`;
+}
+function copyText(r, s){
+  const zone = s.entry_zone ? `${px(s.entry_zone[0])} – ${px(s.entry_zone[1])}` : px(s.entry);
+  const grade = s.strategy === "B" ? "A+ (all 8 steps)" : s.strategy === "C" ? `Seiden ${(+s.score).toFixed(1)}/10` : `Score ${s.score}/8`;
+  return `${s.direction} ${r.symbol} (${STRAT[s.strategy || "A"]})\nEntry zone ${zone} (limit at ${px(s.entry)})\nStop ${px(s.stop)}\nTP1 ${px(s.tp1)} (1:1, close half, stop to entry)\nTP2 ${px(s.target)} (RR ${s.rr} after costs)\nClose after 48h if neither is hit\n${grade}\nResearch tool, not financial advice.`;
+}
+function actions(r, s){
+  return `<div class="acts sig-acts">
+      <button class="iconbtn" type="button" aria-expanded="false" data-chart="${esc(JSON.stringify({sym: r.symbol, dir: s.direction, zone: s.entry_zone || [s.entry, s.entry], entry: s.entry, stop: s.stop, tp1: s.tp1, tp2: s.target, tf: "15m"}))}">Chart</button>
+      <a class="iconbtn" href="risk/?symbol=${encodeURIComponent(r.symbol)}&entry=${encodeURIComponent(s.entry)}&stop=${encodeURIComponent(s.stop)}">Size it</a>
+      <button class="iconbtn" type="button" data-copy="${esc(copyText(r, s))}">${icon("copy",16)}Copy</button></div>`;
 }
 
 function signalCard(r, s, i){
-  const B = s.strategy === "B", C = s.strategy === "C";
-  const grade = B ? "A+ (all 8 steps)" : C ? `Seiden ${(+s.score).toFixed(1)}/10` : `Score ${s.score}/8`;
-  const zone = s.entry_zone ? `${px(s.entry_zone[0])} – ${px(s.entry_zone[1])}` : px(s.entry);
-  const text = `${s.direction} ${r.symbol} (${STRAT[s.strategy || "A"]})\nEntry zone ${zone} (limit at ${px(s.entry)})\nStop ${px(s.stop)}\nTP1 ${px(s.tp1)} (1:1, close half, stop to entry)\nTP2 ${px(s.target)} (RR ${s.rr} after costs)\nClose after 48h if neither is hit\n${grade}\nResearch tool, not financial advice.`;
-  return `<article class="sig ${esc(s.direction)}" style="animation-delay:${i*60}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, ${esc(grade)}">
+  const B = s.strategy === "B";
+  return `<article class="sig ${esc(s.direction)}" style="animation-delay:${Math.min(i, 5)*40}ms" aria-label="${esc(s.direction)} ${esc(r.symbol)}, ${esc(scoreTxt(s))}">
     <div class="sig-top">${sideTag(s.direction)}
       <div class="who"><div class="sym">${esc(r.symbol)}</div><div class="cls">${stag(s)}</div></div>
-      <div class="score">${B ? `<div class="big">A+</div>` : C ? `<div class="big num">${esc((+s.score).toFixed(1))}<span>/10</span></div>` : `<div class="big num">${esc(s.score)}<span>/8</span></div>${meter(s.score)}`}</div></div>
-    <div class="levels">
-      <div class="lvl"><div class="k">Entry zone</div><div class="v num" style="font-size:13px">${zone}</div></div>
-      <div class="lvl stop"><div class="k">Stop</div><div class="v num">${px(s.stop)}</div></div>
-      <div class="lvl tgt"><div class="k">TP1 · TP2</div><div class="v num" style="font-size:13px">${px(s.tp1)} · ${px(s.target)}</div></div>
-    </div>
-    <div class="notsent" style="margin-top:6px">TP1 at 1:1: close half and move the stop to entry. Close the rest at TP2, or after 48 hours if neither is hit.</div>
-    ${rrBar(s.rr)}
-    <div class="checks">${checks(s)}</div>
-    ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: alerts come only from Edge Search strategies that passed.</div>`}
-    <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
-      <button class="iconbtn" type="button" aria-expanded="false" data-chart="${esc(JSON.stringify({sym: r.symbol, dir: s.direction, zone: s.entry_zone || [s.entry, s.entry], entry: s.entry, stop: s.stop, tp1: s.tp1, tp2: s.target, tf: "15m"}))}">Chart</button>
-      <a class="iconbtn" style="text-decoration:none" href="risk/?symbol=${encodeURIComponent(r.symbol)}&entry=${encodeURIComponent(s.entry)}&stop=${encodeURIComponent(s.stop)}">Size it</a>
-      <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
+      <div class="score"><div class="big num">${esc(scoreTxt(s))}</div>${B || s.strategy === "C" ? "" : meter(s.score)}</div></div>
+    ${waitLine(s, r.price)}
+    ${levels4(s)}
+    <div class="checks">${checks(s)}<span class="chk">Risk to reward <span class="num">1 : ${(+s.rr).toFixed(1)}</span></span></div>
+    <div class="notsent">At TP1 close half and move the stop to entry. Close the rest at TP2, or after 48 hours. ${isAlerted(s) ? "" : "Paper-tracked only: this strategy has not passed its tests."}</div>
+    ${actions(r, s)}
+  </article>`;
+}
+function setupBlock(r, s){
+  return `<article class="su" aria-label="${esc(s.direction)} ${esc(r.symbol)}, ${esc(scoreTxt(s))}">
+    <div class="su-top">${sideTag(s.direction, true)}<span>${esc(STRAT[s.strategy || "A"])}</span><span class="sc ${isStrict(s) ? "gold" : ""}">${esc(scoreTxt(s))}</span></div>
+    ${waitLine(s, r.price)}
+    ${levels4(s)}
+    <div class="checks">${checks(s)}<span class="chk">Risk to reward <span class="num">1 : ${(+s.rr).toFixed(1)}</span></span></div>
+    <p class="why">${esc(s.why)}</p>
+    ${actions(r, s)}
   </article>`;
 }
 
@@ -458,49 +498,56 @@ function closestCandidate(results){
   return `<div class="near">Closest: <strong>${esc(best.s.direction)} ${esc(best.r.symbol)}</strong> at ${esc(best.s.score)}/8, still needs ${esc(missing.join(" and "))}.</div>`;
 }
 
-function rangeBar(r){
+function rangeBar(r, labels){
   const lo = +r["4h_swing_low_below"], hi = +r["4h_swing_high_above"], p = +r.price;
   if (!r["4h_swing_low_below"] || !r["4h_swing_high_above"] || !isFinite(lo) || !isFinite(hi) || hi <= lo) return "";
   const pos = Math.min(Math.max((p - lo) / (hi - lo) * 100, 2), 98);
-  return `<div class="range"><div class="lbls"><span>4H low <span class="num">${px(lo)}</span></span><span>4H high <span class="num">${px(hi)}</span></span></div>
+  return `<div class="rng">${labels ? `<div class="lbls"><span>4H low <span class="num">${px(lo)}</span></span><span>4H high <span class="num">${px(hi)}</span></span></div>` : ""}
     <div class="track" role="img" aria-label="Price ${px(p)} between 4H low ${px(lo)} and 4H high ${px(hi)}"><span class="mark" style="left:${pos}%"></span></div></div>`;
 }
 
 function jaybeLine(sym){
   const b = (DATA.jaybe || []).find(x => x.symbol === sym);
-  if (!b || b.error) return "";
-  if (b.setups && b.setups.length) {
-    const s = b.setups[0];
-    return `<div class="jb">${icon("check",16)}<span><b>Strategy B:</b> A+ ${esc(s.direction)} · entry <span class="num">${px(s.entry)}</span> · stop <span class="num">${px(s.stop)}</span> · target <span class="num">${px(s.target)}</span> · RR ${(+s.rr).toFixed(1)}</span></div>`;
-  }
-  return `<div class="jb">${icon("info",16)}<span><b>Strategy B:</b> step ${esc(b.step ?? "–")} of 8. ${esc(b.reason || "")}.</span></div>`;
+  if (!b || b.error || (b.setups && b.setups.length)) return "";
+  return `<div class="none" style="margin:0">${icon("info",16)}<span>Strategy B: step ${esc(b.step ?? "–")} of 8, ${esc(b.reason || "")}.</span></div>`;
 }
 
-function marketCard(r, i){
-  const cls = CLASS[r.symbol] || "";
-  if (r.error) return `<article class="mkt" data-cls="${cls}" data-has="0" style="animation-delay:${i*40}ms">
-    <div class="mkt-head"><div><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")} · ${cls}</div></div></div>
-    <div class="err">${icon("alert",18)}<span>${esc(r.error)}</span></div></article>`;
-  const t = r.daily_trend, tIcon = t === "down" ? "down" : t === "up" ? "up" : "flat";
-  const sw = r["1h_sweep"];
-  const sweepTxt = sw ? `${sw.type === "swept_high" ? "Swept high" : "Swept low"} <span class="num">${px(sw.level)}</span>` : "No 1H sweep";
-  const rows = r.setups.map(s => `<details class="row"><summary>
-      <span class="rtop">${sideTag(s.direction, true)}<span class="rrt">RR <b class="num">1 : ${(+s.rr).toFixed(1)}</b></span>
-        <span class="sc ${isStrict(s)?"gold":""}">${esc(s.score)}/8</span></span>
-      <span class="lg"><span class="cell"><span class="lab2">Entry</span><b class="num">${px(s.entry)}</b></span>
-        <span class="cell"><span class="lab2">Stop</span><b class="num st">${px(s.stop)}</b></span>
-        <span class="cell"><span class="lab2">Target</span><b class="num tg">${px(s.target)}</b></span></span></summary>
-      <div class="more">${esc(s.why)}<div class="chips">${checks(s)}</div></div></details>`).join("");
-  const hasB = ((DATA.jaybe || []).find(x => x.symbol === r.symbol) || {}).setups?.length;
-  return `<article class="mkt" data-cls="${cls}" data-has="${r.setups.length || hasB ? 1 : 0}" style="animation-delay:${i*40}ms">
-    <div class="mkt-head"><div><div class="sym">${esc(r.symbol)}</div><div class="cls">${esc(NAME[r.symbol]||"")} · ${cls}</div></div>
-      <div class="px"><div class="num">${px(r.price)}</div><small>data ${esc(localTime(r.as_of))}</small></div></div>
-    <div class="pills"><span class="pill ${esc(t)}">${icon(tIcon,12)}Daily ${esc(t)}</span><span class="pill">${sweepTxt}</span></div>
-    ${rangeBar(r)}
-    ${r.setups.length ? `<div class="setups">${rows}</div>`
-      : `<div class="none">${icon("info",16)}<span>Strategy A, no setup: ${esc(r.zones_dropped || "nothing passes the rules right now")}.</span></div>`}
-    ${jaybeLine(r.symbol)}
-  </article>`;
+const byDist = r => (a, b) => (toEntry(a, r.price)?.pct ?? Infinity) - (toEntry(b, r.price)?.pct ?? Infinity);
+function marketRow(r){
+  const cls = CLASS[r.symbol] || "", name = `<span class="m-nm"><span class="sym">${esc(r.symbol)}</span><span class="cls" style="display:block">${esc(NAME[r.symbol] || cls)}</span></span>`;
+  if (r.error) return `<details class="mrow" data-sym="${esc(r.symbol)}" data-cls="${cls}" data-has="0"><summary>${name}<span class="m-px">–</span><span class="m-tr"></span><span class="m-rng"></span><span class="m-no">No data</span><span class="m-ds">–</span><svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+    <div class="mbody"><div class="err" style="margin:0">${icon("alert",18)}<span>${esc(r.error)}</span></div></div></details>`;
+  const t = r.daily_trend, tIcon = t === "down" ? "down" : t === "up" ? "up" : "flat", sw = r["1h_sweep"];
+  const list = setupsOf(r).sort(byDist(r));
+  const top = sortBy === "score" ? [...list].sort((a, b) => b.score - a.score)[0] : list[0], d = top && toEntry(top, r.price);
+  return `<details class="mrow" data-sym="${esc(r.symbol)}" data-cls="${cls}" data-has="${list.length ? 1 : 0}"><summary>${name}
+      <span class="m-px num">${px(r.price)}</span>
+      <span class="m-tr ${esc(t)}">${icon(tIcon,14)}${t === "up" ? "Up" : t === "down" ? "Down" : "Range"}</span>
+      <span class="m-rng">${rangeBar(r)}</span>
+      ${top ? `<span class="m-su">${sideTag(top.direction, true)}<span class="sc ${isStrict(top) ? "gold" : ""}">${esc(scoreTxt(top))}</span>${list.length > 1 ? `<span class="plus">+${list.length - 1} more</span>` : ""}</span>` : `<span class="m-no">No setup</span>`}
+      <span class="m-ds ${isNear(d) ? "near" : ""}">${top ? distShort(d) : ""}</span>
+      <svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+    <div class="mbody">
+      <div class="facts"><span>Daily trend <b>${esc(t)}</b></span><span>1H sweep <b>${sw ? `${sw.type === "swept_high" ? "high" : "low"} at <span class="num">${px(sw.level)}</span>` : "none"}</b></span><span>Price from <b>${esc(localTime(r.as_of))}</b></span></div>
+      ${rangeBar(r, true)}
+      ${list.length ? `<div class="sus">${list.map(s => setupBlock(r, s)).join("")}</div>` : ""}
+      ${r.setups.length ? "" : `<div class="none" style="margin:0">${icon("info",16)}<span>Strategy A: ${esc(r.zones_dropped || "nothing passes the rules right now")}.</span></div>`}
+      ${jaybeLine(r.symbol)}
+    </div></details>`;
+}
+function sortedMarkets(){
+  const near = r => Math.min(...setupsOf(r).map(s => toEntry(s, r.price)?.pct ?? Infinity), Infinity), top = r => Math.max(...setupsOf(r).map(s => +s.score || 0), -1);
+  const order = Object.keys(CLASS), base = (a, b) => order.indexOf(a.symbol) - order.indexOf(b.symbol);
+  const num = (x, y) => x === y ? 0 : x - y;
+  return [...DATA.results].sort((a, b) => sortBy === "name" ? a.symbol.localeCompare(b.symbol)
+    : (setupsOf(b).length ? 1 : 0) - (setupsOf(a).length ? 1 : 0) || (sortBy === "score" ? top(b) - top(a) : num(near(a), near(b))) || base(a, b));
+}
+// Redraw the list without closing what is being read.
+function drawMarkets(){
+  const open = new Set([...document.querySelectorAll(".mrow[open]")].map(el => el.dataset.sym));
+  $("#markets").innerHTML = sortedMarkets().map(marketRow).join("") + `<p class="nomatch" id="nomatch" hidden>No market matches these filters.</p>`;
+  document.querySelectorAll(".mrow").forEach(el => { el.open = open.has(el.dataset.sym); });
+  applyFilter();
 }
 
 const dayMonthYear = s => { const d = new Date(String(s || "").replace(" ", "T"));
@@ -660,21 +707,33 @@ function trackRecord(){
   $("#trDesc").textContent = bt
     ? `Backtest ${dayMonthYear(bt.data_from)} to ${dayMonthYear(bt.data_to)}${bt.source === "long" ? " (free history: FXCM forex, Binance crypto, PAX Gold for gold)" : ""}${bt.markets ? ", markets: " + bt.markets.join(", ") : ""}. Then live paper tracking. Results are after ${bt.costs_are_estimates ? "estimated " : ""}trading costs. ${dayMonth(bt.dev_days_from)}–${dayMonth(bt.dev_days_to || "2026-12-18")} are left out of the fair test because those days were used while building the scanner.`
     : "Backtest over the last ~60 days, then live paper tracking. All results are after estimated trading costs.";
+  const wasOpen = new Set([...document.querySelectorAll(".trc[open]")].map(el => el.dataset.k));
   $("#tr").innerHTML = edgeCard() + contestCard() + trCard("A_strict", "Strategy A · Varis rules", "A_strict") + trCard("B", "Strategy B · Jaybe FX", "B_all") + refineCard();
+  // Each verdict is one line; the numbers behind it open on demand.
+  document.querySelectorAll("#tr article.trc").forEach(a => {
+    const d = document.createElement("details"), sum = document.createElement("summary"), body = document.createElement("div"), h = a.querySelector("h3");
+    d.className = "trc"; body.className = "trb"; d.dataset.k = h.firstChild.textContent.trim(); d.open = wasOpen.has(d.dataset.k);
+    sum.append(h); sum.insertAdjacentHTML("beforeend", `<svg class="chev" width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg>`);
+    body.append(...a.childNodes); d.append(sum, body); a.replaceWith(d);
+  });
 }
 
 function syncURL(){
   const q = new URLSearchParams(location.search);
   filter === "all" ? q.delete("f") : q.set("f", filter);
   $("#onlySetups").checked ? q.set("setups", "1") : q.delete("setups");
+  sortBy === "near" ? q.delete("sort") : q.set("sort", sortBy);
   q.delete("v"); q.delete("t");
   const s = q.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
 }
 function applyFilter(){
   const only = $("#onlySetups").checked;
-  document.querySelectorAll(".mkt").forEach(el => {
+  let n = 0;
+  document.querySelectorAll(".mrow").forEach(el => {
     el.hidden = !((filter === "all" || el.dataset.cls === filter) && (!only || el.dataset.has === "1"));
+    if (!el.hidden) n++;
   });
+  const none = $("#nomatch"); if (none) none.hidden = n > 0;
 }
 
 function render(){
@@ -688,13 +747,15 @@ function render(){
   const sentCount = edgeSigs.filter(isAlerted).length;
   $("#strictDesc").textContent = ALLOWED.length
     ? `Telegram alerts come from Edge Search: ${ALLOWED.join(", ")}. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Strategy A and B setups below are tracked only.`
-    : `Telegram alerts are off. ${DATA.alerts_why ? "Why: " + DATA.alerts_why + "." : ""} Setups below are tracked only.`;
+    : `These pass every rule of their own strategy, but neither strategy has passed its tests, so they are paper-tracked only.`;
 
   const live = res.filter(r => !r.error).length;
   const downs = res.filter(r => r.daily_trend === "down").length, ups = res.filter(r => r.daily_trend === "up").length;
-  $("#kStrict").innerHTML = `${sentCount}<small>sent to Telegram</small>`;
-  $("#kSetups").innerHTML = `${all.length}<small>pass the base rules</small>`;
-  $("#kMarkets").innerHTML = `${live}<small>of ${res.length}</small>`;
+  const nearest = res.flatMap(r => setupsOf(r).map(s => ({r, s, d: toEntry(s, r.price)}))).filter(x => x.d && !x.d.gone).sort((a, b) => a.d.pct - b.d.pct)[0];
+  $("#kNear").innerHTML = nearest ? `${esc(nearest.r.symbol)}<small>${esc(nearest.s.direction)}, ${distShort(nearest.d).toLowerCase()}</small>` : `None<small>no setups right now</small>`;
+  $("#kStrict").innerHTML = `${sentCount}<small>${ALLOWED.length ? "alerts on" : "alerts are off"}</small>`;
+  $("#kSetups").innerHTML = `${all.length}<small>on ${res.filter(r => setupsOf(r).length).length} of ${res.length} markets</small>`;
+  $("#mktDesc").textContent = `${live} of ${res.length} markets have fresh prices. Open one to see its levels and why it scored what it did.`;
   $("#kBias").innerHTML = downs > ups ? `<span style="color:var(--sell)">Bearish</span><small>${downs} of ${live} down</small>`
                         : ups > downs ? `<span style="color:var(--buy)">Bullish</span><small>${ups} of ${live} up</small>`
                         : `Mixed<small>${ups} up · ${downs} down</small>`;
@@ -702,14 +763,11 @@ function render(){
 
   $("#signals").innerHTML = (strict.length + edgeSigs.length) ? edgeSigs.map(edgeSignalCard).join("") + strict.map((x, i) => signalCard(x.r, x.s, i + edgeSigs.length)).join("")
     : `<div class="empty"><div class="ico">${icon("shield",26)}</div><div>
-         <h3>No Strict Signals Right Now</h3>
+         <h3>No strict signals right now</h3>
          <p>Nothing passes every rule at the moment. No trade is a valid answer: protecting the account comes first.</p>
          ${closestCandidate(res)}</div></div>`;
-  const order = Object.keys(CLASS);
-  $("#markets").innerHTML = [...res].sort((a, b) => ((b.setups||[]).length ? 1 : 0) - ((a.setups||[]).length ? 1 : 0) || order.indexOf(a.symbol) - order.indexOf(b.symbol))
-    .map(marketCard).join("");
+  drawMarkets();
   trackRecord();
-  applyFilter();
   document.querySelectorAll(".sym,.num").forEach(el => el.setAttribute("translate", "no"));
   if (DATA.scanned_at !== lastScan) {
     if (lastScan !== null) announce(`New scan: ${strict.length} strict signal${strict.length === 1 ? "" : "s"}, ${all.length} setups.`);
@@ -738,12 +796,19 @@ async function load(manual){
   try {
     const r = await fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
-    DATA = await r.json(); render();
+    const next = await r.json(), fresh = !DATA || next.scanned_at !== DATA.scanned_at;
+    if (fresh || manual) {
+      const charts = [...document.querySelectorAll('[data-chart][aria-expanded="true"]')].map(b => b.dataset.chart);
+      DATA = next; render();
+      CANDLES = null;                                                        // new scan, new candles
+      const again = new Set(charts);
+      document.querySelectorAll("[data-chart]").forEach(b => { if (again.delete(b.dataset.chart)) toggleChart(b); });
+    } else tick();
     if (manual) toast("Updated");
   } catch (e) {
     if (!DATA) {
       $("#statusText").textContent = "Waiting for the first scan";
-      $("#signals").innerHTML = `<div class="empty"><div class="ico">${icon("info",26)}</div><div><h3>No Scan Results Yet</h3><p>The first scan appears within 15 minutes of setup.</p></div></div>`;
+      $("#signals").innerHTML = `<div class="empty"><div class="ico">${icon("info",26)}</div><div><h3>No scan results yet</h3><p>The first scan appears within 15 minutes of setup.</p></div></div>`;
       $("#markets").innerHTML = "";
     } else if (manual) toast("Couldn’t refresh. Showing the last results.");
   } finally { btn.classList.remove("spin"); btn.disabled = false; }
@@ -799,7 +864,7 @@ async function toggleChart(btn){
       <button type="button" data-tf="15m" aria-pressed="${lv.tf === "15m"}">15m</button><button type="button" data-tf="1h" aria-pressed="${lv.tf === "1h"}">1h</button></div>
     <div class="plot" role="img" aria-label="${esc(lv.sym)} candle chart with entry ${esc(lv.entry)}, stop ${esc(lv.stop)}${lv.tp1 != null ? ", TP1 " + esc(lv.tp1) : ""}${lv.tp2 != null ? ", TP2 " + esc(lv.tp2) : ""}"><p style="padding:16px;color:var(--fg-3)">Loading chart…</p></div>
     <div class="legend"><span><i style="background:#38BDF8"></i>Entry / zone</span><span><i style="background:#F87171"></i>Stop</span><span><i style="background:#4ADE80"></i>TP1</span><span><i style="background:#22C55E"></i>TP2</span></div>`;
-  card.querySelector(".sig-foot").before(box);
+  card.querySelector(".sig-acts, .sig-foot").before(box);
   btn.setAttribute("aria-expanded", "true");
   try { await chartDeps(); drawChart(box, lv, lv.tf); }
   catch { box.querySelector(".plot").innerHTML = `<p style="padding:16px;color:var(--fg-3)">Couldn't load the chart right now. Try again in a minute.</p>`; }
@@ -817,6 +882,8 @@ document.addEventListener("click", async e => {
   const f = e.target.closest(".seg button");
   if (f) { filter = f.dataset.f; setPressed(); applyFilter(); syncURL(); }
 });
+$("#sort").value = sortBy;
+$("#sort").addEventListener("change", e => { sortBy = e.target.value; syncURL(); if (DATA) drawMarkets(); });
 $("#onlySetups").addEventListener("change", () => { applyFilter(); syncURL(); });
 function setPressed(){ document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter))); }
 $("#onlySetups").checked = params.get("setups") === "1"; setPressed();

@@ -9,22 +9,18 @@
 <title>Prop Scout · Agent room</title>
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shell.css">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;--border-strong:#334155;
   --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--fg-2)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
-.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
-.top b{margin-right:auto;font-size:17px}
-.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
-.top a[aria-current]{background:var(--muted);color:var(--fg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 h1{font-size:28px;margin:28px 0 6px}
 .lead{color:var(--fg-2);max-width:780px;margin:0}
 .notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
@@ -49,7 +45,10 @@ td.num{font-family:var(--mono);text-align:right}
 .empty{padding:30px;text-align:center;color:var(--fg-3)}
 footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin:22px 0}
+.grid{columns:3 330px;column-gap:14px;margin:22px 0 8px}
+.grid .card{break-inside:avoid;margin:0 0 14px}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--fg-2)}
+.more[open] summary{color:var(--fg-3)}
 .card ul{list-style:none;margin:0;padding:0}
 .card li{padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
 .card li:last-child{border-bottom:0}
@@ -59,8 +58,10 @@ code{font-family:var(--mono);font-size:13px;background:var(--muted);padding:1px 
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Prop Scout</b>
-  <a href="../">Live setups</a><a href="./" aria-current="page">Agent room</a><a href="../ledger/">Results ledger</a><a href="../risk/">Risk desk</a></div></header>
+<header class="ps-top"><div class="ps-in">
+  <a class="ps-brand" href="../"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prop Scout</a>
+  <nav class="ps-nav" aria-label="Prop Scout pages"><a href="../">Setups</a><a href="./" aria-current="page">Agent</a><a href="../ledger/">Results</a><a href="../risk/">Risk</a><a href="../jobs/">Jobs</a></nav>
+</div></header>
 <main class="wrap" id="main">
   <h1>Agent room</h1>
   <p class="lead">What the scanner saw on its last run, what it decided, what it turned down and why, and how its paper trades are doing. It never places trades: paper only.</p>
@@ -79,7 +80,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const R = v => v == null ? "–" : `${v > 0 ? "+" : ""}${(+v).toFixed(2)}R`;
 const LIVE = r => ["pending", "open"].includes(r.swift_status || r.status);
 const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
-const card = (chan, title, items, empty) => `<article class="card"><h2><span class="chan">#${chan}</span>${title}</h2>${items.length ? `<ul>${items.join("")}</ul>` : `<p style="color:var(--fg-3);margin:0">${empty}</p>`}</article>`;
+// Same rounding as the setups page, so one level never shows as 45370.96875 here and 45,370.97 there.
+const NF2 = new Intl.NumberFormat(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}), NF5 = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5, useGrouping: false});
+const px = v => v == null || v === "" || isNaN(+v) ? "–" : Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v);
+const SHOW = 6;
+const list = items => `<ul>${items.slice(0, SHOW).join("")}</ul>` + (items.length > SHOW
+  ? `<details class="more"><summary>Show ${items.length - SHOW} more</summary><ul>${items.slice(SHOW).join("")}</ul></details>` : "");
+const card = (chan, title, items, empty) => `<article class="card"><h2><span class="chan">#${chan}</span>${title}</h2>${items.length ? list(items) : `<p style="color:var(--fg-3);margin:0">${empty}</p>`}</article>`;
 function render(d){
   const res = d.results || [], jb = d.jaybe || [], led = d.ledger || [], edge = d.edge_signals || [];
   const live = res.filter(r => !r.error);
@@ -88,8 +95,8 @@ function render(d){
     `<li>Markets live: <b>${live.length} of ${res.length}</b></li>`,
     `<li>Telegram alerts from: <b>${esc(route)}</b><small>${esc(d.alerts_why || "")}</small></li>`];
   const incoming = [];
-  res.forEach(r => (r.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(r.symbol)} · ${esc(NAME.A)} · score ${esc(s.score)}/8<small>Entry ${esc(s.entry_zone ? s.entry_zone.join(" – ") : s.entry)} · stop ${esc(s.stop)} · TP1 ${esc(s.tp1 ?? "–")} · TP2 ${esc(s.target)} · 48h limit</small></li>`)));
-  jb.forEach(b => (b.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(b.symbol)} · ${esc(NAME.B)}<small>Entry ${esc(s.entry)} · stop ${esc(s.stop)} · TP1 ${esc(s.tp1 ?? "–")} · TP2 ${esc(s.target)}</small></li>`)));
+  res.forEach(r => (r.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(r.symbol)} · ${esc(NAME.A)} · score ${esc(s.score)}/8<small>Entry ${s.entry_zone ? s.entry_zone.map(px).join(" – ") : px(s.entry)} · stop ${px(s.stop)} · TP1 ${px(s.tp1)} · TP2 ${px(s.target)} · 48h limit</small></li>`)));
+  jb.forEach(b => (b.setups || []).forEach(s => incoming.push(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(b.symbol)} · ${esc(NAME.B)}<small>Entry ${px(s.entry)} · stop ${px(s.stop)} · TP1 ${px(s.tp1)} · TP2 ${px(s.target)}</small></li>`)));
   edge.forEach(s => incoming.unshift(`<li><span class="${esc(s.direction)}">${esc(s.direction)}</span> ${esc(s.symbol)} · Edge ${esc(s.version)}<small>Win chance ${Math.round(s.win_chance * 100)}% (${Math.round(s.win_low * 100)}–${Math.round(s.win_high * 100)}%, ${esc(s.chance_n)} past trades)</small></li>`));
   const decisions = incoming.length ? [`<li>${edge.length ? `<b>${edge.length}</b> Edge Search setup(s) sent to Telegram` : "Nothing sent to Telegram"}<small>${esc(d.alerts_why || "")}</small></li>`,
     `<li>${incoming.length - edge.length} Strategy A/B setup(s) tracked only<small>A and B have not passed the tests, so they are paper-tracked and never alerted.</small></li>`] : [];
@@ -99,7 +106,7 @@ function render(d){
     if (!(r.setups || []).length) rejected.push(`<li>${esc(r.symbol)} · ${esc(NAME.A)}<small>${esc(r.zones_dropped || "nothing passes the rules right now")}</small></li>`);
   });
   jb.forEach(b => { if (!b.error && !(b.setups || []).length) rejected.push(`<li>${esc(b.symbol)} · ${esc(NAME.B)}<small>Step ${esc(b.step)} of 8: ${esc(b.reason || "")}</small></li>`); });
-  const open = led.filter(LIVE).slice(0, 15).map(r => `<li><span class="${esc(r.direction)}">${esc(r.direction)}</span> ${esc(r.symbol)} · ${esc(nm(r.strategy))}<small>${esc(r.swift_status || r.status)} · found ${esc(String(r.created).slice(0, 16))}${r.entry != null ? ` · entry ${esc(r.entry)} stop ${esc(r.stop)}` : ""}</small></li>`);
+  const open = led.filter(LIVE).slice(0, 15).map(r => `<li><span class="${esc(r.direction)}">${esc(r.direction)}</span> ${esc(r.symbol)} · ${esc(nm(r.strategy))}<small>${esc(r.swift_status || r.status)} · found ${esc(String(r.created).slice(0, 16))}${r.entry != null ? ` · entry ${px(r.entry)} stop ${px(r.stop)}` : ""}</small></li>`);
   const closed = led.filter(r => r.r_swift != null).sort((a, b) => String(b.closed_at || b.created).localeCompare(String(a.closed_at || a.created))).slice(0, 10)
     .map(r => `<li>${esc(r.symbol)} ${esc(r.direction)} · ${esc(nm(r.strategy))}: <b class="${cls(r.r_swift)}">${R(r.r_swift)}</b><small>random twin ${R(r.r_twin)}</small></li>`);
   const tr = d.track_record || {}, perf = [];
@@ -121,7 +128,7 @@ function render(d){
   document.getElementById("grid").innerHTML = card("agent-status", "Agent status", status, "")
     + card("incoming-signals", "Incoming signals", incoming, "No setups on the last scan.")
     + card("decisions", "Decisions", decisions, "Nothing to decide on the last scan.")
-    + card("rejected", "Turned down, and why", rejected.slice(0, 24), "Nothing turned down.")
+    + card("rejected", "Turned down, and why", rejected, "Nothing turned down.")
     + card("open-positions", "Paper trades waiting or open", open, "None right now.")
     + card("closed-trades", "Last finished paper trades", closed, "No finished paper trades yet.")
     + card("performance", "Performance (TP1/TP2/48h, after est. costs)", perf, "")

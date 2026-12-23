@@ -9,22 +9,18 @@
 <title>Prop Scout · Results ledger</title>
 <link rel="preload" href="../fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020617'/%3E%3Cpath d='M8 21l5-6 4 4 7-9' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shell.css">
 <style>
 @font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(../fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(../fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url(../fonts/inter-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;
+:root{--bg:#020617;--card:#0E1223;--muted:#1A1E2F;--border:#1E293B;--fg:#F8FAFC;--fg-2:#CBD5E1;--fg-3:#94A3B8;--border-strong:#334155;
   --buy:#22C55E;--sell:#F87171;--warn:#FBBF24;--r:14px;--font:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--fg-2)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.top{border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(2,6,23,.9);backdrop-filter:blur(8px);z-index:5}
-.top .wrap{display:flex;gap:16px;align-items:center;min-height:60px;flex-wrap:wrap}
-.top b{margin-right:auto;font-size:17px}
-.top a{text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--border)}
-.top a[aria-current]{background:var(--muted);color:var(--fg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 h1{font-size:28px;margin:28px 0 6px}
 .lead{color:var(--fg-2);max-width:780px;margin:0}
 .notice{margin:14px 0 0;font-size:13px;color:var(--fg-2);border-left:3px solid var(--border);padding:6px 10px}
@@ -43,17 +39,35 @@ button{cursor:pointer}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
 th{color:var(--fg-3);font-weight:600;position:sticky;top:0;background:var(--card)}
+th:nth-child(n+6):nth-child(-n+9),th:nth-child(n+11){text-align:right}
 td.num{font-family:var(--mono);text-align:right}
 .tag{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
 .BUY{color:var(--buy)}.SELL{color:var(--sell)}
+.st{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--muted);color:var(--fg-2)}
+.st.live{background:rgba(56,189,248,.12);color:#7DD3FC}
+.morebar{display:flex;justify-content:center;margin:14px 0}
+@media (max-width:760px){
+  .tw{border:0;overflow:visible} thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 10px;padding:12px 14px;margin-bottom:10px;background:var(--card);border:1px solid var(--border);border-radius:var(--r)}
+  tbody td{padding:0;border:0;white-space:normal;overflow-wrap:anywhere;text-align:left}
+  tbody td.num{text-align:left;font-size:12px}
+  tbody td[data-l]::before{content:attr(data-l);display:block;font:400 11px/1.4 var(--font);color:var(--fg-3)}
+  td.c-when{order:9;grid-column:1/3;color:var(--fg-3);font-size:12px} td.c-strat{order:10;grid-column:3/5;text-align:right} td.c-id{display:none}
+  td.c-mkt{order:1;grid-column:1/3;font-weight:700;font-size:16px} td.c-side{order:2;font-weight:600} td.c-st{order:3;text-align:right}
+  td.c-lv{order:4} td.c-res{order:5;grid-column:1/3} td.c-twin{order:6;grid-column:3/5} tbody td.c-res,tbody td.c-twin{font-size:14px}
+  tbody tr:has(.empty){display:block}
+}
 .empty{padding:30px;text-align:center;color:var(--fg-3)}
 footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
 :focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><b>Prop Scout</b>
-  <a href="../">Live setups</a><a href="../agent/">Agent room</a><a href="./" aria-current="page">Results ledger</a><a href="../risk/">Risk desk</a></div></header>
+<header class="ps-top"><div class="ps-in">
+  <a class="ps-brand" href="../"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0E1223" stroke="#334155"/><path d="M6 15.5l3.8-4.5 3 3L18 8" fill="none" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Prop Scout</a>
+  <nav class="ps-nav" aria-label="Prop Scout pages"><a href="../">Setups</a><a href="../agent/">Agent</a><a href="./" aria-current="page">Results</a><a href="../risk/">Risk</a><a href="../jobs/">Jobs</a></nav>
+</div></header>
 <main class="wrap" id="main">
   <h1>Results ledger</h1>
   <p class="lead">Every setup Prop Scout has flagged since tracking began, written down the moment it appeared and then followed to the end with the rules shown on the signal: TP1 at 1:1 (close half, stop to entry), TP2 at the target, closed after 48 hours. Results are after estimated costs. Each setup has a <b>random twin</b>: the same levels in a coin-flip direction, scored the same way, so you can see whether a strategy beats luck. Paper trading only.</p>
@@ -67,6 +81,7 @@ footer{color:var(--fg-3);font-size:13px;margin:28px 0 40px}
   </div>
   <div class="tw"><table><thead><tr><th>Found (UTC)</th><th>ID</th><th>Strategy</th><th>Market</th><th>Side</th><th>Entry</th><th>Stop</th><th>TP1</th><th>TP2</th><th>Status</th><th>Result</th><th>Random twin</th></tr></thead>
     <tbody id="rows"><tr><td colspan="12" class="empty">Loading…</td></tr></tbody></table></div>
+  <div class="morebar"><button type="button" id="more" hidden></button></div>
   <footer>Nothing here is edited by hand. The ledger is saved by the scanner to the public data branch on GitHub every 15 minutes, so every change is visible in its
     <a href="https://github.com/Plutoski/prop-scout/commits/data/journal.json">history</a>. "Expired" = the limit order never filled within 24 hours; "cancelled" = price reached the target before filling.</footer>
 </main>
@@ -80,7 +95,12 @@ const LIVE = r => ["pending", "open"].includes(r.swift_status || r.status);
 const cls = v => v == null ? "" : v > 0 ? "pos" : v < 0 ? "neg" : "";
 const tp1 = r => r.entry == null || r.stop == null ? null : +(2 * r.entry - r.stop).toPrecision(8);
 const done = r => !LIVE(r);
-let ROWS = [];
+const PAGE = 25;
+const STATUS = {half_win: "Half win", win: "Win", loss: "Loss", pending: "Waiting", open: "Open", cancelled: "Cancelled", expired: "Expired"};
+const statusOf = r => { const s = r.swift_status || r.status || "pending"; return `<span class="st ${LIVE(r) ? "live" : ""}">${esc(STATUS[s] || String(s).replace(/_/g, " "))}</span>`; };
+const NF2 = new Intl.NumberFormat(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}), NF5 = new Intl.NumberFormat(undefined, {maximumFractionDigits: 5, useGrouping: false});
+const px = v => v == null || isNaN(+v) ? "–" : Math.abs(+v) >= 100 ? NF2.format(+v) : NF5.format(+v);
+let ROWS = [], shown = PAGE;
 function stats(rs){
   const x = rs.filter(v => v != null); if (!x.length) return null;
   const sum = x.reduce((a, b) => a + b, 0);
@@ -112,12 +132,14 @@ function filtered(){
 function table(){
   const rs = filtered();
   document.getElementById("count").textContent = `${rs.length} setup${rs.length === 1 ? "" : "s"}`;
-  document.getElementById("rows").innerHTML = rs.length ? rs.map(r => `<tr>
-    <td>${esc(String(r.created || "").slice(0, 16).replace("T", " "))}</td><td class="num">${esc(r.id || "–")}</td><td><span class="tag">${esc(nm(r.strategy))}</span></td>
-    <td>${esc(r.symbol)}</td><td class="${esc(r.direction)}">${esc(r.direction)}</td>
-    <td class="num">${esc(r.entry ?? "–")}</td><td class="num">${esc(r.stop ?? "–")}</td><td class="num">${esc(tp1(r) ?? "–")}</td><td class="num">${esc(r.target ?? "–")}</td>
-    <td>${esc(r.swift_status || r.status || "pending")}</td><td class="num ${cls(r.r_swift)}">${R(r.r_swift)}</td><td class="num ${cls(r.r_twin)}">${R(r.r_twin)}</td></tr>`).join("")
+  document.getElementById("rows").innerHTML = rs.length ? rs.slice(0, shown).map(r => `<tr>
+    <td class="c-when">${esc(String(r.created || "").slice(0, 16).replace("T", " "))}</td><td class="num c-id">${esc(r.id || "–")}</td><td class="c-strat"><span class="tag">${esc(nm(r.strategy))}</span></td>
+    <td class="c-mkt">${esc(r.symbol)}</td><td class="c-side ${esc(r.direction)}">${esc(r.direction)}</td>
+    <td class="num c-lv" data-l="Entry">${px(r.entry)}</td><td class="num c-lv" data-l="Stop">${px(r.stop)}</td><td class="num c-lv" data-l="TP1">${px(tp1(r))}</td><td class="num c-lv" data-l="TP2">${px(r.target)}</td>
+    <td class="c-st">${statusOf(r)}</td><td class="num c-res ${cls(r.r_swift)}" data-l="Result">${R(r.r_swift)}</td><td class="num c-twin ${cls(r.r_twin)}" data-l="Random twin">${R(r.r_twin)}</td></tr>`).join("")
     : `<tr><td colspan="12" class="empty">Nothing matches.</td></tr>`;
+  const left = rs.length - shown, more = document.getElementById("more");
+  more.hidden = left <= 0; more.textContent = `Show ${Math.min(left, PAGE)} more (${left} left)`;
 }
 function csv(){
   const head = ["created","strategy","symbol","direction","entry","stop","tp1","target","status","result_r","random_twin_r"];
@@ -126,8 +148,10 @@ function csv(){
   a.href = URL.createObjectURL(new Blob([lines.join("\n")], {type: "text/csv"}));
   a.download = "prop-scout-ledger.csv"; a.click();
 }
-document.getElementById("fStrat").onchange = table;
-document.getElementById("fStatus").onchange = table;
+const restart = () => { shown = PAGE; table(); };
+document.getElementById("fStrat").onchange = restart;
+document.getElementById("fStatus").onchange = restart;
+document.getElementById("more").onclick = () => { shown += PAGE; table(); };
 document.getElementById("csv").onclick = csv;
 fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(d => { ROWS = d.ledger || []; cards(); table(); })
   .catch(() => { document.getElementById("rows").innerHTML = `<tr><td colspan="12" class="empty">Couldn't load the ledger. Try again in a minute.</td></tr>`; });

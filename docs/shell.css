@@ -1,0 +1,19 @@
+/* The top bar shared by every page: one brand, one set of tabs, the same place each time. */
+.ps-top{position:sticky;top:0;z-index:20;background:rgba(2,6,23,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid #1E293B}
+.ps-in{max-width:1240px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px 24px;min-height:60px}
+.ps-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:#F8FAFC;text-decoration:none;white-space:nowrap}
+.ps-nav{display:flex;align-self:stretch;margin-right:auto}
+.ps-nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 14px;font-size:14px;font-weight:500;color:#94A3B8;text-decoration:none;white-space:nowrap;transition:color .15s ease}
+.ps-nav a[aria-current]{color:#F8FAFC}
+.ps-nav a[aria-current]::after{content:"";position:absolute;inset:auto 14px -1px;height:2px;background:#22C55E}
+.ps-side{display:flex;align-items:center;gap:8px;margin-left:auto}
+.ps-nav a:focus-visible{outline-offset:-4px}
+@media (hover:hover){.ps-nav a:hover{color:#F8FAFC}}
+@media (max-width:760px){
+  .ps-in{flex-wrap:wrap;padding-top:8px;gap:0 8px}
+  .ps-brand{min-height:44px}
+  .ps-nav{order:3;flex:1 0 100%;justify-content:space-between;margin:0 -10px}
+  .ps-nav a{padding:0 10px}
+  .ps-nav a[aria-current]::after{inset-inline:10px}
+}
+@media (max-width:374px){.ps-in{padding-inline:14px}.ps-brand svg{display:none}}
