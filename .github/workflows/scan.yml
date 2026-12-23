@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write              # to save the latest results for the website
+  actions: write               # to start the hourly Freqtrade paper-trading pass
 
 concurrency:
   group: scan
@@ -90,3 +91,12 @@ jobs:
             sleep $((i * 5))
           done
           exit 1
+
+      - name: Start the hourly Freqtrade paper-trading pass (paper money only)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%M)" -lt 15 ]; then
+            gh workflow run freqtrade.yml --repo "$GITHUB_REPOSITORY" -f mode=paper || echo "could not start the Freqtrade pass"
+          fi

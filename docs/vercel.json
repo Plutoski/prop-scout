@@ -3,6 +3,8 @@
   "rewrites": [
     { "source": "/data/latest.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" },
     { "source": "/data/candles.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/candles.json" },
+    { "source": "/data/freqtrade_paper.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/freqtrade_paper.json" },
+    { "source": "/data/freqtrade_backtest.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/freqtrade_backtest.json" },
     { "source": "/data/jobs.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/jobs.json" }
   ],
   "headers": [

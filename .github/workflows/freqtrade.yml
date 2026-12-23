@@ -1,0 +1,140 @@
+name: Freqtrade (re-check and paper trading)
+
+# Freqtrade runs Prop Scout's best candidate (crypto daily trend, buys only) as a second
+# opinion. Paper money only: dry_run is on and no exchange keys exist anywhere.
+#   backtest - re-test on 2021-2026 (the years already used for picking; the untouched
+#              pre-2021 years stay untouched), plus Freqtrade's look-ahead and recursive checks
+#   paper    - one short dry-run pass (started every hour by the scan); the trade database
+#              is kept on the data branch so paper trades carry over between runs
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "backtest or paper"
+        required: true
+        default: paper
+        type: choice
+        options: [paper, backtest]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: freqtrade-${{ inputs.mode }}
+  cancel-in-progress: false
+
+env:
+  FT_IMAGE: freqtradeorg/freqtrade:stable
+
+jobs:
+  backtest:
+    if: ${{ inputs.mode == 'backtest' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Binance daily candles as Freqtrade files
+        run: python -u freqtrade/prep_data.py
+      - name: Pull Freqtrade
+        run: |
+          docker pull -q "$FT_IMAGE"
+          chmod -R a+rwX freqtrade/user_data
+      - name: Backtest 2021-01-01 to 2026-12-10
+        run: |
+          docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" backtesting \
+            --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
+            --timerange 20210101-20261211 --datadir /freqtrade/user_data/data/binanceus \
+            --export trades --breakdown year 2>&1 | tee backtest.txt
+      - name: Look-ahead check
+        run: |
+          docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" lookahead-analysis \
+            --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
+            --timerange 20210101-20261211 --datadir /freqtrade/user_data/data/binanceus 2>&1 | tee lookahead.txt
+      - name: Recursive (warm-up) check
+        run: |
+          docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" recursive-analysis \
+            --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
+            --timerange 20250101-20261211 --datadir /freqtrade/user_data/data/binanceus 2>&1 | tee recursive.txt
+      - name: R per trade vs Prop Scout
+        run: |
+          docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" --entrypoint python "$FT_IMAGE" \
+            /freqtrade/user_data/r_report.py 2>&1 | tee r_report.txt
+      - name: Save the report to the data branch
+        run: |
+          python - <<'PY'
+          import json
+          rep = json.load(open("freqtrade/user_data/r_report.json"))
+          rep["logs"] = {n: open(f"{n}.txt").read()[-6000:] for n in ("backtest", "lookahead", "recursive")}
+          json.dump(rep, open("freqtrade_backtest.json", "w"), indent=1, default=str)
+          PY
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          cp freqtrade_backtest.json /tmp/data/
+          cd /tmp/data
+          git config user.name "prop-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add freqtrade_backtest.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Freqtrade backtest re-check"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freqtrade-backtest
+          path: |
+            backtest.txt
+            lookahead.txt
+            recursive.txt
+            r_report.txt
+            freqtrade/user_data/backtest_results/
+          retention-days: 30
+
+  paper:
+    if: ${{ inputs.mode == 'paper' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bring back the paper-trade database
+        run: |
+          git fetch --depth=1 origin data
+          git worktree add /tmp/data FETCH_HEAD
+          cp /tmp/data/freqtrade/paper.sqlite freqtrade/user_data/paper.sqlite 2>/dev/null || echo "first run: new paper account"
+          chmod -R a+rwX freqtrade/user_data
+      - name: One dry-run pass (paper money)
+        run: |
+          docker pull -q "$FT_IMAGE"
+          docker run -d --name ft -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" trade \
+            --config /freqtrade/user_data/config.json --strategy TrendLong55 --dry-run \
+            --db-url sqlite:////freqtrade/user_data/paper.sqlite
+          sleep 120
+          docker stop -t 60 ft
+          docker logs ft 2>&1 | tail -60
+          docker rm ft
+      - name: Save paper trades to the data branch
+        run: |
+          python3 freqtrade/paper_export.py freqtrade/user_data/paper.sqlite freqtrade_paper.json
+          mkdir -p /tmp/data/freqtrade
+          cp freqtrade/user_data/paper.sqlite /tmp/data/freqtrade/paper.sqlite
+          cp freqtrade_paper.json /tmp/data/freqtrade_paper.json
+          cd /tmp/data
+          git config user.name "prop-scout-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add freqtrade/paper.sqlite freqtrade_paper.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Freqtrade paper $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs --quiet origin data && git push origin HEAD:data && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

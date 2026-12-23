@@ -128,7 +128,24 @@ function render(d){
     + card("my-journal", "Your journal: your picks vs your skips", mine, "No journal marks yet. Reply /took or /skip to a JOURNAL SETUP message.")
     + card("risk-alerts", "Risk alerts", risk, "No risk alerts.");
 }
-fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(render)
+async function freqtradeCard(){
+  const get = f => fetch(DATA_URL.replace("latest.json", f) + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [paper, bt] = await Promise.all([get("freqtrade_paper.json"), get("freqtrade_backtest.json")]);
+  const items = [];
+  if (bt && bt.freqtrade) {
+    const f = bt.freqtrade, p = bt.prop_scout || {};
+    items.push(`<li>Re-check on 2021–2026: <b>${f.trades}</b> trades, ${Math.round((f.win_rate || 0) * 100)}% wins, avg <b class="${cls(f.avg_r)}">${R(f.avg_r)}</b><small>Prop Scout's own engine: ${p.trades} trades, ${Math.round((p.win_rate || 0) * 100)}% wins, avg ${R(p.avg_r)}. Freqtrade charges higher fees and exits one candle later.</small></li>`);
+  } else items.push(`<li>Re-check on 2021–2026: not run yet</li>`);
+  if (paper && paper.summary) {
+    const s = paper.summary;
+    items.push(`<li>Paper account: ${(paper.open || []).length} open, ${s.closed} closed (${s.wins} wins), result <b class="${cls(s.profit_usdt)}">${s.profit_usdt >= 0 ? "+" : ""}$${s.profit_usdt}</b> on a $${s.start_wallet_usdt} paper wallet<small>Updated ${esc(String(paper.generated).replace("T", " "))} UTC · checked hourly</small></li>`);
+    (paper.open || []).slice(0, 7).forEach(t => items.push(`<li>Open: ${esc(t.pair)} bought ${esc(String(t.open_date).slice(0, 10))} at ${esc(t.open_rate)}<small>Stop ${esc(t.stop_loss)}</small></li>`));
+  } else items.push(`<li>Paper account: starts with the next hourly pass</li>`);
+  const el = document.createElement("div");
+  el.innerHTML = card("freqtrade", "Freqtrade second opinion (crypto daily trend, buys only, paper money)", items, "");
+  document.getElementById("grid").appendChild(el.firstElementChild);
+}
+fetch(DATA_URL + "?t=" + Date.now(), {cache: "no-store"}).then(r => r.json()).then(d => { render(d); freqtradeCard(); })
   .catch(() => { document.getElementById("grid").innerHTML = `<div class="card">Couldn't load the agent room. Try again in a minute.</div>`; });
 </script>
 </body>
