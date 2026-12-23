@@ -1,0 +1,1105 @@
+{
+ "freqtrade": {
+  "trades": 131,
+  "win_rate": 0.344,
+  "avg_r": 2.149,
+  "total_r": 281.5,
+  "exit_reasons": {
+   "stop_loss": 76,
+   "max_hold_60d": 36,
+   "below27": 18,
+   "trailing_stop_loss": 1
+  },
+  "by_pair": {
+   "ADA/USDT": {
+    "count": 13,
+    "mean": 4.123
+   },
+   "BNB/USDT": {
+    "count": 22,
+    "mean": 2.422
+   },
+   "BTC/USDT": {
+    "count": 21,
+    "mean": 1.163
+   },
+   "DOGE/USDT": {
+    "count": 21,
+    "mean": 3.566
+   },
+   "ETH/USDT": {
+    "count": 18,
+    "mean": 1.053
+   },
+   "SOL/USDT": {
+    "count": 19,
+    "mean": 2.382
+   },
+   "XRP/USDT": {
+    "count": 17,
+    "mean": 0.653
+   }
+  }
+ },
+ "prop_scout": {
+  "trades": 131,
+  "win_rate": 0.34,
+  "avg_r": 2.17,
+  "period": "2021-01-01 to 2026-12-10"
+ },
+ "trades": [
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-01-02",
+   "close": "2021-03-03",
+   "exit": "max_hold_60d",
+   "profit_pct": 64.8,
+   "r": 6.368
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2021-01-02",
+   "close": "2021-03-03",
+   "exit": "max_hold_60d",
+   "profit_pct": 785.85,
+   "r": 44.308
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2021-01-03",
+   "close": "2021-03-04",
+   "exit": "max_hold_60d",
+   "profit_pct": 102.02,
+   "r": 8.364
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-01-04",
+   "close": "2021-01-11",
+   "exit": "stop_loss",
+   "profit_pct": -13.12,
+   "r": -1.013
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2021-01-04",
+   "close": "2021-03-05",
+   "exit": "max_hold_60d",
+   "profit_pct": 438.37,
+   "r": 25.025
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2021-01-09",
+   "close": "2021-03-10",
+   "exit": "max_hold_60d",
+   "profit_pct": 361.41,
+   "r": 15.868
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-01-18",
+   "close": "2021-01-21",
+   "exit": "stop_loss",
+   "profit_pct": -15.73,
+   "r": -1.011
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-02-02",
+   "close": "2021-04-03",
+   "exit": "max_hold_60d",
+   "profit_pct": 555.87,
+   "r": 40.264
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-03-14",
+   "close": "2021-03-24",
+   "exit": "stop_loss",
+   "profit_pct": -14.6,
+   "r": -1.012
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2021-04-03",
+   "close": "2021-05-19",
+   "exit": "stop_loss",
+   "profit_pct": -10.76,
+   "r": -1.017
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2021-04-04",
+   "close": "2021-05-23",
+   "exit": "stop_loss",
+   "profit_pct": -14.99,
+   "r": -1.011
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2021-04-06",
+   "close": "2021-05-23",
+   "exit": "trailing_stop_loss",
+   "profit_pct": -14.76,
+   "r": -1.012
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-04-06",
+   "close": "2021-05-19",
+   "exit": "stop_loss",
+   "profit_pct": -14.05,
+   "r": -1.012
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2021-04-12",
+   "close": "2021-06-11",
+   "exit": "max_hold_60d",
+   "profit_pct": 337.86,
+   "r": 23.113
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-04-14",
+   "close": "2021-04-18",
+   "exit": "stop_loss",
+   "profit_pct": -8.21,
+   "r": -1.023
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2021-05-07",
+   "close": "2021-05-19",
+   "exit": "stop_loss",
+   "profit_pct": -17.7,
+   "r": -1.009
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-07-31",
+   "close": "2021-08-03",
+   "exit": "stop_loss",
+   "profit_pct": -9.53,
+   "r": -1.019
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2021-08-05",
+   "close": "2021-09-21",
+   "exit": "below27",
+   "profit_pct": 9.06,
+   "r": 0.804
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-08-07",
+   "close": "2021-09-22",
+   "exit": "below27",
+   "profit_pct": -5.1,
+   "r": -0.456
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-08-11",
+   "close": "2021-09-21",
+   "exit": "below27",
+   "profit_pct": -2.31,
+   "r": -0.237
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2021-08-11",
+   "close": "2021-10-10",
+   "exit": "max_hold_60d",
+   "profit_pct": 34.95,
+   "r": 3.423
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2021-08-12",
+   "close": "2021-09-20",
+   "exit": "stop_loss",
+   "profit_pct": -12.81,
+   "r": -1.014
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2021-08-14",
+   "close": "2021-10-13",
+   "exit": "max_hold_60d",
+   "profit_pct": 238.94,
+   "r": 15.846
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2021-08-16",
+   "close": "2021-08-18",
+   "exit": "stop_loss",
+   "profit_pct": -14.01,
+   "r": -1.012
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2021-10-07",
+   "close": "2021-11-19",
+   "exit": "below27",
+   "profit_pct": 2.64,
+   "r": 0.262
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2021-10-21",
+   "close": "2021-12-04",
+   "exit": "stop_loss",
+   "profit_pct": -10.19,
+   "r": -1.018
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2021-10-30",
+   "close": "2021-12-29",
+   "exit": "max_hold_60d",
+   "profit_pct": 0.53,
+   "r": 0.047
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2021-11-03",
+   "close": "2021-11-18",
+   "exit": "stop_loss",
+   "profit_pct": -15.16,
+   "r": -1.011
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2021-11-09",
+   "close": "2021-11-10",
+   "exit": "stop_loss",
+   "profit_pct": -11.78,
+   "r": -1.015
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2022-03-28",
+   "close": "2022-04-11",
+   "exit": "stop_loss",
+   "profit_pct": -8.63,
+   "r": -1.022
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2022-03-28",
+   "close": "2022-04-07",
+   "exit": "stop_loss",
+   "profit_pct": -8.16,
+   "r": -1.023
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2022-04-02",
+   "close": "2022-04-06",
+   "exit": "stop_loss",
+   "profit_pct": -12.37,
+   "r": -1.014
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2022-04-06",
+   "close": "2022-04-06",
+   "exit": "stop_loss",
+   "profit_pct": -12.1,
+   "r": -1.011
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2022-08-05",
+   "close": "2022-08-19",
+   "exit": "stop_loss",
+   "profit_pct": -10.92,
+   "r": -1.015
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2022-08-11",
+   "close": "2022-08-19",
+   "exit": "stop_loss",
+   "profit_pct": -13.41,
+   "r": -1.013
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2022-08-14",
+   "close": "2022-08-19",
+   "exit": "stop_loss",
+   "profit_pct": -10.96,
+   "r": -1.015
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2022-08-15",
+   "close": "2022-08-19",
+   "exit": "stop_loss",
+   "profit_pct": -11.48,
+   "r": -1.015
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2022-09-21",
+   "close": "2022-11-08",
+   "exit": "stop_loss",
+   "profit_pct": -11.12,
+   "r": -1.014
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2022-10-27",
+   "close": "2022-12-20",
+   "exit": "below27",
+   "profit_pct": -2.01,
+   "r": -0.256
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2022-10-30",
+   "close": "2022-11-09",
+   "exit": "stop_loss",
+   "profit_pct": -5.54,
+   "r": -1.034
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2023-01-10",
+   "close": "2023-03-09",
+   "exit": "below27",
+   "profit_pct": 13.07,
+   "r": 0.869
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2023-01-12",
+   "close": "2023-03-10",
+   "exit": "below27",
+   "profit_pct": 3.24,
+   "r": 0.744
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2023-01-13",
+   "close": "2023-03-10",
+   "exit": "below27",
+   "profit_pct": 7.83,
+   "r": 2.436
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2023-01-15",
+   "close": "2023-03-04",
+   "exit": "below27",
+   "profit_pct": -2.89,
+   "r": -0.317
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2023-01-24",
+   "close": "2023-02-09",
+   "exit": "stop_loss",
+   "profit_pct": -9.87,
+   "r": -1.017
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2023-03-18",
+   "close": "2023-05-17",
+   "exit": "max_hold_60d",
+   "profit_pct": 1.75,
+   "r": 0.198
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2023-03-18",
+   "close": "2023-05-17",
+   "exit": "max_hold_60d",
+   "profit_pct": -1.52,
+   "r": -0.179
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2023-03-18",
+   "close": "2023-03-27",
+   "exit": "stop_loss",
+   "profit_pct": -7.5,
+   "r": -1.024
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2023-03-22",
+   "close": "2023-03-22",
+   "exit": "stop_loss",
+   "profit_pct": -10.85,
+   "r": -1.015
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2023-03-29",
+   "close": "2023-04-21",
+   "exit": "stop_loss",
+   "profit_pct": -13.76,
+   "r": -1.013
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-04-04",
+   "close": "2023-04-07",
+   "exit": "stop_loss",
+   "profit_pct": -13.86,
+   "r": -1.012
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2023-04-14",
+   "close": "2023-04-21",
+   "exit": "stop_loss",
+   "profit_pct": -8.93,
+   "r": -1.02
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2023-04-17",
+   "close": "2023-04-19",
+   "exit": "stop_loss",
+   "profit_pct": -4.94,
+   "r": -1.036
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2023-06-22",
+   "close": "2023-07-25",
+   "exit": "below27",
+   "profit_pct": -2.92,
+   "r": -0.425
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2023-07-14",
+   "close": "2023-07-14",
+   "exit": "stop_loss",
+   "profit_pct": -9.88,
+   "r": -1.018
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2023-07-14",
+   "close": "2023-07-17",
+   "exit": "stop_loss",
+   "profit_pct": -6.24,
+   "r": -1.031
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2023-07-14",
+   "close": "2023-07-25",
+   "exit": "stop_loss",
+   "profit_pct": -12.48,
+   "r": -1.013
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-07-26",
+   "close": "2023-08-03",
+   "exit": "stop_loss",
+   "profit_pct": -11.0,
+   "r": -1.015
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2023-10-20",
+   "close": "2023-12-19",
+   "exit": "max_hold_60d",
+   "profit_pct": 198.0,
+   "r": 17.485
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2023-10-24",
+   "close": "2023-12-23",
+   "exit": "max_hold_60d",
+   "profit_pct": 32.69,
+   "r": 5.448
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2023-10-24",
+   "close": "2023-12-23",
+   "exit": "max_hold_60d",
+   "profit_pct": 121.25,
+   "r": 21.453
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2023-10-24",
+   "close": "2023-12-23",
+   "exit": "max_hold_60d",
+   "profit_pct": 31.4,
+   "r": 5.699
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2023-10-25",
+   "close": "2023-12-24",
+   "exit": "max_hold_60d",
+   "profit_pct": 10.66,
+   "r": 1.564
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-10-27",
+   "close": "2023-10-31",
+   "exit": "stop_loss",
+   "profit_pct": -7.4,
+   "r": -1.025
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2023-11-06",
+   "close": "2023-11-21",
+   "exit": "stop_loss",
+   "profit_pct": -6.13,
+   "r": -1.027
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-11-07",
+   "close": "2023-11-09",
+   "exit": "stop_loss",
+   "profit_pct": -9.74,
+   "r": -1.018
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-11-12",
+   "close": "2023-11-14",
+   "exit": "stop_loss",
+   "profit_pct": -12.23,
+   "r": -1.014
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-11-18",
+   "close": "2023-11-21",
+   "exit": "stop_loss",
+   "profit_pct": -11.86,
+   "r": -1.014
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2023-12-05",
+   "close": "2024-01-03",
+   "exit": "stop_loss",
+   "profit_pct": -10.43,
+   "r": -1.017
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2023-12-21",
+   "close": "2024-01-23",
+   "exit": "below27",
+   "profit_pct": 1.77,
+   "r": 0.113
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2023-12-22",
+   "close": "2024-02-20",
+   "exit": "max_hold_60d",
+   "profit_pct": 29.0,
+   "r": 4.126
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2024-01-03",
+   "close": "2024-01-03",
+   "exit": "stop_loss",
+   "profit_pct": -6.75,
+   "r": -1.028
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2024-01-09",
+   "close": "2024-01-12",
+   "exit": "stop_loss",
+   "profit_pct": -7.53,
+   "r": -1.025
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2024-01-11",
+   "close": "2024-01-22",
+   "exit": "stop_loss",
+   "profit_pct": -9.16,
+   "r": -1.02
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2024-02-13",
+   "close": "2024-04-13",
+   "exit": "max_hold_60d",
+   "profit_pct": 34.19,
+   "r": 6.268
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2024-02-15",
+   "close": "2024-04-14",
+   "exit": "below27",
+   "profit_pct": 8.15,
+   "r": 1.401
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2024-02-22",
+   "close": "2024-04-22",
+   "exit": "max_hold_60d",
+   "profit_pct": 52.54,
+   "r": 8.41
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2024-02-28",
+   "close": "2024-04-28",
+   "exit": "max_hold_60d",
+   "profit_pct": 51.11,
+   "r": 5.962
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2024-02-29",
+   "close": "2024-03-05",
+   "exit": "stop_loss",
+   "profit_pct": -11.38,
+   "r": -1.015
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2024-03-02",
+   "close": "2024-03-05",
+   "exit": "stop_loss",
+   "profit_pct": -11.28,
+   "r": -1.015
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2024-03-03",
+   "close": "2024-03-05",
+   "exit": "stop_loss",
+   "profit_pct": -9.29,
+   "r": -1.019
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2024-03-08",
+   "close": "2024-04-13",
+   "exit": "below27",
+   "profit_pct": 6.28,
+   "r": 0.443
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2024-03-12",
+   "close": "2024-03-15",
+   "exit": "stop_loss",
+   "profit_pct": -13.0,
+   "r": -1.013
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2024-05-22",
+   "close": "2024-06-11",
+   "exit": "stop_loss",
+   "profit_pct": -8.09,
+   "r": -1.023
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2024-06-05",
+   "close": "2024-06-10",
+   "exit": "stop_loss",
+   "profit_pct": -6.04,
+   "r": -1.032
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2024-07-17",
+   "close": "2024-08-04",
+   "exit": "stop_loss",
+   "profit_pct": -9.75,
+   "r": -1.018
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2024-07-22",
+   "close": "2024-08-01",
+   "exit": "stop_loss",
+   "profit_pct": -11.9,
+   "r": -1.015
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2024-09-24",
+   "close": "2024-10-01",
+   "exit": "stop_loss",
+   "profit_pct": -7.48,
+   "r": -1.025
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2024-09-28",
+   "close": "2024-10-01",
+   "exit": "stop_loss",
+   "profit_pct": -9.03,
+   "r": -1.02
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2024-10-16",
+   "close": "2024-12-15",
+   "exit": "max_hold_60d",
+   "profit_pct": 50.9,
+   "r": 8.122
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2024-10-19",
+   "close": "2024-12-18",
+   "exit": "max_hold_60d",
+   "profit_pct": 186.75,
+   "r": 17.2
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2024-10-21",
+   "close": "2024-12-20",
+   "exit": "below27",
+   "profit_pct": 15.55,
+   "r": 1.725
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2024-11-08",
+   "close": "2025-01-07",
+   "exit": "max_hold_60d",
+   "profit_pct": 27.1,
+   "r": 3.197
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2024-11-09",
+   "close": "2025-01-08",
+   "exit": "max_hold_60d",
+   "profit_pct": 122.02,
+   "r": 12.137
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2024-11-10",
+   "close": "2025-01-09",
+   "exit": "max_hold_60d",
+   "profit_pct": 11.2,
+   "r": 1.677
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2024-11-13",
+   "close": "2024-11-13",
+   "exit": "stop_loss",
+   "profit_pct": -8.67,
+   "r": -1.02
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2024-11-15",
+   "close": "2025-01-14",
+   "exit": "max_hold_60d",
+   "profit_pct": 225.51,
+   "r": 21.382
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2024-12-16",
+   "close": "2024-12-19",
+   "exit": "stop_loss",
+   "profit_pct": -8.06,
+   "r": -1.023
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2025-01-16",
+   "close": "2025-01-27",
+   "exit": "stop_loss",
+   "profit_pct": -11.17,
+   "r": -1.016
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2025-01-19",
+   "close": "2025-01-20",
+   "exit": "stop_loss",
+   "profit_pct": -11.35,
+   "r": -1.016
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2025-05-02",
+   "close": "2025-07-01",
+   "exit": "max_hold_60d",
+   "profit_pct": 10.82,
+   "r": 2.079
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2025-05-09",
+   "close": "2025-06-22",
+   "exit": "below27",
+   "profit_pct": 3.79,
+   "r": 0.444
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2025-05-09",
+   "close": "2025-06-05",
+   "exit": "stop_loss",
+   "profit_pct": -9.02,
+   "r": -1.02
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2025-05-10",
+   "close": "2025-05-17",
+   "exit": "stop_loss",
+   "profit_pct": -4.74,
+   "r": -1.042
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2025-05-10",
+   "close": "2025-05-30",
+   "exit": "stop_loss",
+   "profit_pct": -11.52,
+   "r": -1.015
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2025-05-11",
+   "close": "2025-05-11",
+   "exit": "stop_loss",
+   "profit_pct": -10.49,
+   "r": -1.017
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2025-07-11",
+   "close": "2025-08-25",
+   "exit": "stop_loss",
+   "profit_pct": -4.85,
+   "r": -1.041
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2025-07-11",
+   "close": "2025-09-02",
+   "exit": "below27",
+   "profit_pct": 8.1,
+   "r": 0.955
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2025-07-11",
+   "close": "2025-09-09",
+   "exit": "max_hold_60d",
+   "profit_pct": 45.62,
+   "r": 5.038
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2025-07-17",
+   "close": "2025-09-15",
+   "exit": "max_hold_60d",
+   "profit_pct": 30.49,
+   "r": 8.246
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2025-07-19",
+   "close": "2025-08-01",
+   "exit": "stop_loss",
+   "profit_pct": -12.03,
+   "r": -1.015
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2025-07-22",
+   "close": "2025-07-24",
+   "exit": "stop_loss",
+   "profit_pct": -8.59,
+   "r": -1.022
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2025-08-29",
+   "close": "2025-09-26",
+   "exit": "below27",
+   "profit_pct": -10.3,
+   "r": -0.784
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2025-09-14",
+   "close": "2025-09-15",
+   "exit": "stop_loss",
+   "profit_pct": -9.99,
+   "r": -1.018
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2025-09-17",
+   "close": "2025-10-10",
+   "exit": "stop_loss",
+   "profit_pct": -4.67,
+   "r": -1.042
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2026-01-14",
+   "close": "2026-01-20",
+   "exit": "stop_loss",
+   "profit_pct": -4.83,
+   "r": -1.041
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2026-01-14",
+   "close": "2026-01-20",
+   "exit": "stop_loss",
+   "profit_pct": -5.23,
+   "r": -1.038
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2026-04-18",
+   "close": "2026-05-15",
+   "exit": "stop_loss",
+   "profit_pct": -8.97,
+   "r": -1.021
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2026-04-18",
+   "close": "2026-05-29",
+   "exit": "below27",
+   "profit_pct": -4.67,
+   "r": -0.743
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2026-05-06",
+   "close": "2026-05-08",
+   "exit": "stop_loss",
+   "profit_pct": -7.6,
+   "r": -1.024
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2026-05-12",
+   "close": "2026-05-13",
+   "exit": "stop_loss",
+   "profit_pct": -5.96,
+   "r": -1.031
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2026-05-31",
+   "close": "2026-06-01",
+   "exit": "stop_loss",
+   "profit_pct": -6.17,
+   "r": -1.031
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2026-08-07",
+   "close": "2026-08-12",
+   "exit": "stop_loss",
+   "profit_pct": -10.32,
+   "r": -1.017
+  },
+  {
+   "pair": "BNB/USDT",
+   "open": "2026-08-12",
+   "close": "2026-10-11",
+   "exit": "max_hold_60d",
+   "profit_pct": 21.4,
+   "r": 5.131
+  },
+  {
+   "pair": "BTC/USDT",
+   "open": "2026-08-20",
+   "close": "2026-10-19",
+   "exit": "max_hold_60d",
+   "profit_pct": 18.2,
+   "r": 4.478
+  },
+  {
+   "pair": "ETH/USDT",
+   "open": "2026-08-20",
+   "close": "2026-10-19",
+   "exit": "max_hold_60d",
+   "profit_pct": 6.78,
+   "r": 1.222
+  },
+  {
+   "pair": "SOL/USDT",
+   "open": "2026-08-20",
+   "close": "2026-10-19",
+   "exit": "max_hold_60d",
+   "profit_pct": 21.68,
+   "r": 3.86
+  },
+  {
+   "pair": "XRP/USDT",
+   "open": "2026-08-21",
+   "close": "2026-10-20",
+   "exit": "max_hold_60d",
+   "profit_pct": 2.63,
+   "r": 0.405
+  },
+  {
+   "pair": "DOGE/USDT",
+   "open": "2026-08-21",
+   "close": "2026-10-20",
+   "exit": "max_hold_60d",
+   "profit_pct": -1.08,
+   "r": -0.184
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2026-08-22",
+   "close": "2026-08-26",
+   "exit": "stop_loss",
+   "profit_pct": -10.26,
+   "r": -1.018
+  },
+  {
+   "pair": "ADA/USDT",
+   "open": "2026-10-06",
+   "close": "2026-10-08",
+   "exit": "stop_loss",
+   "profit_pct": -12.56,
+   "r": -1.014
+  }
+ ],
+ "logs": {
+  "backtest": "                 \u2502\n\u2502 Backtesting to                         \u2502 2026-12-10 00:00:00                       \u2502\n\u2502 Trading Mode                           \u2502 Spot                                      \u2502\n\u2502 Max open trades                        \u2502 7                                         \u2502\n\u2502                                        \u2502                                           \u2502\n\u2502 Total/Daily Avg Trades                 \u2502 131 / 0.06                                \u2502\n\u2502 Starting balance                       \u2502 10000 USDT                                \u2502\n\u2502 Final balance                          \u2502 153502.553 USDT                           \u2502\n\u2502 Absolute profit                        \u2502 143502.553 USDT                           \u2502\n\u2502 Total profit %                         \u2502 1435.03%                                  \u2502\n\u2502 CAGR %                                 \u2502 58.34%                                    \u2502\n\u2502 Sharpe (closed trades)                 \u2502 0.27                                      \u2502\n\u2502 Sortino (closed trades)                \u2502 2.16                                      \u2502\n\u2502 Calmar (closed trades)                 \u2502 38.50                                     \u2502\n\u2502 SQN                                    \u2502 2.62                                      \u2502\n\u2502 Mean profit p-value                    \u2502 0.009853                                  \u2502\n\u2502 Profit factor                          \u2502 2.54                                      \u2502\n\u2502 Expectancy (Ratio)                     \u2502 1095.44 (1.01)                            \u2502\n\u2502 Avg. daily profit                      \u2502 66.161 USDT                               \u2502\n\u2502 Avg. stake amount                      \u2502 11747.551 USDT                            \u2502\n\u2502 Market change                          \u2502 742.82%                                   \u2502\n\u2502 Total trade volume                     \u2502 3227809.964 USDT                          \u2502\n\u2502                                        \u2502                                           \u2502\n\u2502 Best Pair                              \u2502 DOGE/USDT 401.28%                         \u2502\n\u2502 Worst Pair                             \u2502 BTC/USDT 109.24%                          \u2502\n\u2502 Best trade                             \u2502 DOGE/USDT 785.85%                         \u2502\n\u2502 Worst trade                            \u2502 ADA/USDT -17.70%                          \u2502\n\u2502 Best day                               \u2502 24856.88 USDT                             \u2502\n\u2502 Worst day                              \u2502 -4451.515 USDT                            \u2502\n\u2502 Days win/draw/lose                     \u2502 38 / 2004 / 67                            \u2502\n\u2502 Min/Max/Avg. Duration Winners          \u2502 33d 00:00 / 60d 00:00 / 57d 11:12         \u2502\n\u2502 Min/Max/Avg. Duration Losers           \u2502 0d 00:00 / 60d 00:00 / 14d 23:10          \u2502\n\u2502 Max Consecutive Wins / Loss            \u2502 5 / 13                                    \u2502\n\u2502 Rejected Entry signals                 \u2502 0                                         \u2502\n\u2502 Entry/Exit Timeouts                    \u2502 0 / 0                                     \u2502\n\u2502                                        \u2502                                           \u2502\n\u2502 Min/Max balance (closed trades)        \u2502 9595.635 USDT / 160538.016 USDT           \u2502\n\u2502 Max % of account underwater            \u2502 32.83%                                    \u2502\n\u2502 Absolute drawdown                      \u2502 24647.946 USDT (32.83%)                   \u2502\n\u2502 Drawdown duration                      \u2502 769 days 00:00:00                         \u2502\n\u2502 Profit at drawdown start               \u2502 65077.606 USDT                            \u2502\n\u2502 Profit at drawdown end                 \u2502 40429.66 USDT                             \u2502\n\u2502 Drawdown start                         \u2502 2021-10-13 00:00:00                       \u2502\n\u2502 Drawdown end                           \u2502 2023-11-21 00:00:00                       \u2502\n\u2502                                        \u2502                                           \u2502\n\u2502 Wallet based Metrics                   \u2502                                           \u2502\n\u2502 Min/Max balance (wallet balance)       \u2502 10000 USDT / 177333.938 USDT              \u2502\n\u2502 Min/Max balance dates (wallet balance) \u2502 2021-01-02 00:00:00 / 2024-12-09 00:00:00 \u2502\n\u2502 Max % of account underwater (balance)  \u2502 49.63%                                    \u2502\n\u2502 Absolute drawdown (wallet balance)     \u2502 52814.478 USDT (49.63%)                   \u2502\n\u2502 Drawdown duration                      \u2502 818 days 00:00:00                         \u2502\n\u2502 Profit at drawdown start               \u2502 96413.802 USDT                            \u2502\n\u2502 Profit at drawdown end                 \u2502 43599.324 USDT                            \u2502\n\u2502 Drawdown start                         \u2502 2021-05-08 00:00:00                       \u2502\n\u2502 Drawdown end                           \u2502 2023-08-04 00:00:00                       \u2502\n\u2502 Sharpe (daily wallet balance)          \u2502 1.13                                      \u2502\n\u2502 Sortino (daily wallet balance)         \u2502 1.25                                      \u2502\n\u2502 Calmar (daily wallet balance)          \u2502 25.48                                     \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nBacktested 2021-01-01 00:00:00 -> 2026-12-10 00:00:00 | Max open trades : 7\n                                                               STRATEGY SUMMARY                                                               \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503    Strategy \u2503 Trades \u2503 Avg Profit % \u2503 Tot Profit USDT \u2503 Tot Profit % \u2503      Avg Duration \u2503  Win  Draw  Loss  Win% \u2503               Drawdown \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 TrendLong55 \u2502    131 \u2502        26.98 \u2502      143502.553 \u2502      1435.03 \u2502 29 days, 13:33:00 \u2502   45     0    86  34.4 \u2502 24647.946 USDT  32.83% \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+  "lookahead": "0:00 up to 2021-03-04 00:00:00 (142 days).\n2026-12-23 20:51:16,861 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-01-04 00:00:00 (83 days).\n2026-12-23 20:51:16,895 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-03-05 00:00:00 (143 days).\n2026-12-23 20:51:16,950 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-01-05 00:00:00 (84 days).\n2026-12-23 20:51:16,985 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-03-06 00:00:00 (144 days).\n2026-12-23 20:51:17,044 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-01-10 00:00:00 (89 days).\n2026-12-23 20:51:17,079 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-03-11 00:00:00 (149 days).\n2026-12-23 20:51:17,136 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-03-15 00:00:00 (153 days).\n2026-12-23 20:51:17,185 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-03-25 00:00:00 (163 days).\n2026-12-23 20:51:17,244 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-02-03 00:00:00 (113 days).\n2026-12-23 20:51:17,284 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-04 00:00:00 (173 days).\n2026-12-23 20:51:17,347 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-15 00:00:00 (184 days).\n2026-12-23 20:51:17,401 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-19 00:00:00 (188 days).\n2026-12-23 20:51:17,464 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-04 00:00:00 (173 days).\n2026-12-23 20:51:17,513 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-20 00:00:00 (219 days).\n2026-12-23 20:51:17,580 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-07 00:00:00 (176 days).\n2026-12-23 20:51:17,665 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-20 00:00:00 (219 days).\n2026-12-23 20:51:17,736 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-08 00:00:00 (207 days).\n2026-12-23 20:51:17,788 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-20 00:00:00 (219 days).\n2026-12-23 20:51:17,853 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-05 00:00:00 (174 days).\n2026-12-23 20:51:17,902 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-24 00:00:00 (223 days).\n2026-12-23 20:51:17,970 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-07 00:00:00 (176 days).\n2026-12-23 20:51:18,007 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-05-24 00:00:00 (223 days).\n2026-12-23 20:51:18,065 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-04-13 00:00:00 (182 days).\n2026-12-23 20:51:18,114 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-06-12 00:00:00 (242 days).\n2026-12-23 20:51:18,187 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-01 00:00:00 (292 days).\n2026-12-23 20:51:18,242 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-04 00:00:00 (295 days).\n2026-12-23 20:51:18,308 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-17 00:00:00 (308 days).\n2026-12-23 20:51:18,370 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-19 00:00:00 (310 days).\n2026-12-23 20:51:18,445 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-13 00:00:00 (304 days).\n2026-12-23 20:51:18,493 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-09-21 00:00:00 (343 days).\n2026-12-23 20:51:18,561 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-08-06 00:00:00 (297 days).\n2026-12-23 20:51:18,621 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-10-13 00:00:00 up to 2021-09-22 00:00:00 (344 days).\n2026-12-23 20:51:18,702 - freqtrade.optimize.analysis.lookahead - INFO - Found targeted trade amount = 20 signals.\n2026-12-23 20:51:18,703 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.\n2026-12-23 20:51:18,703 - freqtrade.optimize.analysis.lookahead - INFO - TrendLong55: no bias detected\n2026-12-23 20:51:18,704 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Checking look ahead bias via backtests of TrendLong55.py took 4 seconds.\nAnalyzing trades \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 20/20 100% \u2022 0:00:02 \u2022 0:00:00\n                                                     Lookahead Analysis                                                     \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503       filename \u2503    strategy \u2503 has_bias \u2503 total_signals \u2503 biased_entry_signals \u2503 biased_exit_signals \u2503 biased_indicators \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 TrendLong55.py \u2502 TrendLong55 \u2502       No \u2502            20 \u2502                    0 \u2502                   0 \u2502                   \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+  "recursive": "': 0, 'unit': 'minutes'}\n2026-12-23 20:51:23,077 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True\n2026-12-23 20:51:23,077 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False\n2026-12-23 20:51:23,077 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: True\n2026-12-23 20:51:23,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0\n2026-12-23 20:51:23,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False\n2026-12-23 20:51:23,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0\n2026-12-23 20:51:23,078 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False\n2026-12-23 20:51:23,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1\n2026-12-23 20:51:23,079 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 7\n2026-12-23 20:51:23,079 - freqtrade.configuration.config_validation - INFO - Validating configuration ...\n2026-12-23 20:51:23,083 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/freqtrade/freqtrade/plugins/pairlist/StaticPairList.py'...\n2026-12-23 20:51:23,085 - freqtrade.optimize.backtesting - INFO - Using fee 0.1000% - worst case fee from exchange (lowest tier).\n2026-12-23 20:51:23,086 - freqtrade.optimize.analysis.recursive - INFO - Using pair BTC/USDT only for recursive analysis. Replacing whitelist.\n2026-12-23 20:51:23,108 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,117 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-10-13 00:00:00 up to 2026-12-10 00:00:00 (788 days).\n2026-12-23 20:51:23,130 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.\n2026-12-23 20:51:23,131 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators to test lookahead on indicators.\n2026-12-23 20:51:23,150 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-10-13 00:00:00 up to 2025-01-11 00:00:00 (90 days).\n2026-12-23 20:51:23,160 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 80.\n2026-12-23 20:51:23,172 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,180 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-09-21 00:00:00 up to 2026-12-10 00:00:00 (80 days).\n2026-12-23 20:51:23,186 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 199.\n2026-12-23 20:51:23,198 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,205 - freqtrade.optimize.backtesting - INFO - Loading data from 2026-05-25 00:00:00 up to 2026-12-10 00:00:00 (199 days).\n2026-12-23 20:51:23,212 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 399.\n2026-12-23 20:51:23,222 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,229 - freqtrade.optimize.backtesting - INFO - Loading data from 2025-11-06 00:00:00 up to 2026-12-10 00:00:00 (399 days).\n2026-12-23 20:51:23,237 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 499.\n2026-12-23 20:51:23,248 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,255 - freqtrade.optimize.backtesting - INFO - Loading data from 2025-07-29 00:00:00 up to 2026-12-10 00:00:00 (499 days).\n2026-12-23 20:51:23,264 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 999.\n2026-12-23 20:51:23,275 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,282 - freqtrade.optimize.backtesting - INFO - Loading data from 2024-03-16 00:00:00 up to 2026-12-10 00:00:00 (999 days).\n2026-12-23 20:51:23,294 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 1999.\n2026-12-23 20:51:23,301 - freqtrade.exchange.exchange - WARNING - Using 2 calls to get OHLCV. This can result in slower operations for the bot. Please check if you really need 1999 candles for your \nstrategy.\n2026-12-23 20:51:23,306 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data ends at 2026-12-10 00:00:00\n2026-12-23 20:51:23,313 - freqtrade.optimize.backtesting - INFO - Loading data from 2021-06-20 00:00:00 up to 2026-12-10 00:00:00 (1999 days).\n2026-12-23 20:51:23,333 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.\n2026-12-23 20:51:23,334 - freqtrade.optimize.analysis.recursive - INFO - Start checking for recursive bias\n2026-12-23 20:51:23,336 - freqtrade.optimize.analysis.recursive - INFO - No variance on indicator(s) found due to recursive formula.\n2026-12-23 20:51:23,336 - freqtrade.optimize.analysis.recursive - INFO - Start checking for lookahead bias on indicators only\n2026-12-23 20:51:23,337 - freqtrade.optimize.analysis.recursive - INFO - Check indicators at 2025-01-11T00:00:00\n2026-12-23 20:51:23,338 - freqtrade.optimize.analysis.recursive - INFO - No lookahead bias on indicators found.\n2026-12-23 20:51:23,338 - freqtrade.optimize.analysis.recursive_helpers - INFO - Checking recursive and indicator-only lookahead bias of indicators of TrendLong55.py took 1 seconds.\nStartup candle 1999 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 6/6 100% \u2022 0:00:00 \u2022 0:00:00\n"
+ }
+}
