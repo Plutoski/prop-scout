@@ -4790,11 +4790,11 @@
    "r_hold": -1.116,
    "r_jaybe": -1.116,
    "r_swift": -1.116,
-   "r_twin": null,
+   "r_twin": -1.116,
    "zone_far": 4.3554,
    "swift_status": "loss",
-   "twin_status": "pending",
-   "filled_at": "2026-12-23 00:00:00+00:00",
+   "twin_status": "loss",
+   "filled_at": "2026-12-22 23:15:00+00:00",
    "closed_at": "2026-12-23 00:15:00+00:00"
   },
   {
