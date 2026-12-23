@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-23T14:02:09+00:00",
+ "scanned_at": "2026-12-23T23:12:21+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -36,15 +36,69 @@
    ],
    "group": "Generalist",
    "score": 8,
-   "age_days": 0,
+   "age_days": 1,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
+  },
+  {
+   "title": "iGaming content writer - US",
+   "company": "North Star Network",
+   "url": "https://himalayas.app/companies/north-star-network/jobs/igaming-content-writer-us?utm_source=api",
+   "source": "Himalayas",
+   "location": "United States",
+   "posted": "2026-12-23T19:34:11+00:00",
+   "tags": [
+    "Mid-level",
+    "IGaming-Content-Writer",
+    "Content-Writer",
+    "SEO-Content-Writer",
+    "Sports-Betting-Writer",
+    "IGaming-Writer",
+    "Casino-Content-Writer",
+    "IGaming-Content"
+   ],
+   "group": "Generalist",
+   "score": 7,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 0,
+    "fresh": 2
+   },
+   "why": "'content writer' in the title; open to Africa/EMEA/Nigeria; no entry-level signs; posted 0 days ago",
+   "first_seen": "2026-12-23T23:12:21+00:00"
+  },
+  {
+   "title": "Video Editor",
+   "company": "Awe Inspired",
+   "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+   "source": "RemoteOK",
+   "location": "Remote",
+   "posted": "2026-12-22T22:51:47+00:00",
+   "tags": [
+    "design",
+    "video",
+    "social media",
+    "ecommerce"
+   ],
+   "group": "Generalist",
+   "score": 7,
+   "age_days": 1,
+   "score_parts": {
+    "role": 3,
+    "location": 1,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 1 day ago",
+   "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
    "title": "Python Coding AI Trainer",
@@ -57,15 +111,15 @@
     "All Other Remote"
    ],
    "group": "AI training",
-   "score": 8,
-   "age_days": 3,
+   "score": 7,
+   "age_days": 4,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
-    "fresh": 2
+    "fresh": 1
    },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 3 days ago",
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 4 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
   },
   {
@@ -81,14 +135,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 18,
+   "age_days": 19,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 18 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 19 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -104,14 +158,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 20,
+   "age_days": 21,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 20 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 21 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -126,14 +180,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 21,
+   "age_days": 22,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 21 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 22 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
