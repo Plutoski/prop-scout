@@ -35,6 +35,7 @@ CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 HERE = os.path.dirname(os.path.abspath(__file__))
 SENT_FILE = os.path.join(HERE, "sent.json")      # setups already sent
 LATEST_FILE = os.path.join(HERE, "latest.json")  # last full scan (for the website)
+CANDLES_FILE = os.path.join(HERE, "candles.json")  # recent candles for the website charts
 BACKTEST_FILE = os.path.join(HERE, "backtest.json")
 REFINE_FILE = os.path.join(HERE, "refine.json")
 CONTEST_FILE = os.path.join(HERE, "contest.json")
@@ -141,6 +142,24 @@ def swift_levels(s):
         s["entry_zone"] = [lo, hi]
     s["time_limit_hours"] = 48
     return s
+
+
+def candle_rows(df, n):
+    """Last n finished candles as [unix_seconds, open, high, low, close] for the site charts."""
+    if df is None or df.empty:
+        return []
+    tail = df.tail(n)
+    secs = (tail.index.as_unit("ns").asi8 // 1_000_000_000).tolist()
+    cols = [tail[c].round(6).tolist() for c in ("Open", "High", "Low", "Close")]
+    return [[t, *vals] for t, *vals in zip(secs, *cols)]
+
+
+def candles_payload(frames_by_sym, now):
+    """15m (2 days) and 1h (7 days) candles per market, written next to latest.json."""
+    out = {"generated": now.isoformat(timespec="seconds"), "markets": {}}
+    for sym, (d1, h1, m15) in frames_by_sym.items():
+        out["markets"][sym] = {"15m": candle_rows(m15, 192), "1h": candle_rows(h1, 168)}
+    return out
 
 
 def load_sent():
@@ -359,6 +378,11 @@ def scan_once():
         json.dump(sent, f, indent=1)
     with open(LATEST_FILE, "w") as f:
         json.dump(latest, f, indent=1, default=str)
+    try:
+        with open(CANDLES_FILE, "w") as f:
+            json.dump(candles_payload(frames_by_sym, now), f, separators=(",", ":"))
+    except Exception as err:                    # charts are a nice-to-have, never stop the scan
+        print(f"candles.json skipped ({err})")
     stamp = datetime.now().strftime("%H:%M")
     errors = [r["error"] for r in results if "error" in r]
     print(f"[{stamp}] scanned {len(results)} markets, sent {delivered} new signal(s), "

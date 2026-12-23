@@ -229,6 +229,13 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
 .subnav{display:flex;gap:10px;flex-wrap:wrap;margin:var(--s4) 0 0}
 .subnav a{font-size:14px;color:var(--fg-2);text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center}
 .subnav a:hover{color:var(--fg);border-color:var(--border-strong)}
+.chartbox{margin-top:var(--s3);border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.chartbox .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12px;color:var(--fg-3);flex-wrap:wrap}
+.chartbox .bar button{font:inherit;font-size:12px;color:var(--fg-2);background:transparent;border:1px solid var(--border);border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer}
+.chartbox .bar button[aria-pressed="true"]{color:var(--fg);background:var(--muted)}
+.chartbox .plot{height:300px}
+.chartbox .legend{display:flex;gap:12px;flex-wrap:wrap;padding:6px 10px 10px;font-size:12px;color:var(--fg-3)}
+.chartbox .legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:4px}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .stag.wrap{white-space:normal;display:inline-block}
 .cal{width:100%;max-width:340px;height:auto;margin-top:var(--s2)}
@@ -354,7 +361,7 @@ footer .how span{padding:3px 9px;border:1px solid var(--border);border-radius:99
   <footer>
     <div class="how" role="group" aria-label="How Strategy A builds a setup"><span>A:</span><span>Daily trend</span>→<span>4H targets</span>→<span>1H sweep</span>→<span>Fresh 15m zone</span>→<span>RR ≥ 1:2</span></div>
     <div class="how" role="group" aria-label="How Strategy B builds a setup"><span>B:</span><span>1H trend + BOS</span>→<span>A+ zone (impulse, FVG)</span>→<span>Tap</span>→<span>15m shift + FVG + sweep</span>→<span>RR ≥ 1:2</span></div>
-    Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only.
+    Gold and silver are futures prices, slightly above the spot price on your platform. Prop Scout finds and reports only. Charts by <a href="https://www.tradingview.com/lightweight-charts/" target="_blank" rel="noopener">TradingView Lightweight Charts</a>.
     <strong>Research tool, not financial advice. Past results don't guarantee future results. Trading costs are estimates. You decide and place every trade.</strong>
   </footer>
 </main>
@@ -433,6 +440,7 @@ function signalCard(r, s, i){
     <div class="checks">${checks(s)}</div>
     ${isAlerted(s) ? "" : `<div class="notsent">Tracked only, not sent to Telegram: alerts come only from Edge Search strategies that passed.</div>`}
     <div class="sig-foot"><span>Price now <span class="num">${px(r.price)}</span> · ${esc(localTime(r.as_of))}</span>
+      <button class="iconbtn" type="button" aria-expanded="false" data-chart="${esc(JSON.stringify({sym: r.symbol, dir: s.direction, zone: s.entry_zone || [s.entry, s.entry], entry: s.entry, stop: s.stop, tp1: s.tp1, tp2: s.target, tf: "15m"}))}">Chart</button>
       <a class="iconbtn" style="text-decoration:none" href="risk/?symbol=${encodeURIComponent(r.symbol)}&entry=${encodeURIComponent(s.entry)}&stop=${encodeURIComponent(s.stop)}">Size it</a>
       <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
@@ -558,6 +566,7 @@ function edgeSignalCard(s, i){
     <div class="wc">Win chance <b class="num">${PCT(s.win_chance)}</b> (range ${PCT(s.win_low)}–${PCT(s.win_high)})
       <small>Estimate from ${esc(s.chance_n)} past trades · source: ${esc(s.chance_source)}${s.break_even != null ? ` · break-even at this target ${PCT(s.break_even)}` : ""}${s.expected_r != null ? ` · average ${R(s.expected_r)} per trade in 2021–2026` : ""}</small></div>
     <div class="sig-foot"><span>${esc(s.tf)} candle closed ${esc(localTime(s.signal_time))}</span>
+      <button class="iconbtn" type="button" aria-expanded="false" data-chart="${esc(JSON.stringify({sym: s.symbol, dir: s.direction, zone: [s.entry, s.entry], entry: s.entry, stop: s.stop, tp1: null, tp2: s.target, tf: "1h"}))}">Chart</button>
       <button class="iconbtn copy" type="button" data-copy="${esc(text)}">${icon("copy",16)}Copy Levels</button></div>
   </article>`;
 }
@@ -744,7 +753,65 @@ function announce(msg){ const a = $("#announce"); a.textContent = ""; setTimeout
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 1800); }
 
+// ---- candle charts (TradingView Lightweight Charts, self-hosted, Apache-2.0) ----
+const CANDLES_URL = DATA_URL.replace("latest.json", "candles.json");
+let LWC = null, CANDLES = null;
+function loadScript(src){ return new Promise((ok, bad) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = bad; document.head.appendChild(t); }); }
+async function chartDeps(){
+  if (!LWC) { await loadScript("vendor/lightweight-charts/lightweight-charts.standalone.production.js"); LWC = window.LightweightCharts; }
+  if (!CANDLES) { const r = await fetch(CANDLES_URL + "?t=" + Date.now(), {cache: "no-store"}); CANDLES = await r.json(); }
+}
+function drawChart(box, lv, tf){
+  const rows = ((CANDLES.markets || {})[lv.sym] || {})[tf] || [];
+  const plot = box.querySelector(".plot");
+  plot.innerHTML = "";
+  if (!rows.length) { plot.innerHTML = `<p style="padding:16px;color:var(--fg-3)">No ${esc(tf)} candles for ${esc(lv.sym)} in the last scan.</p>`; return; }
+  const css = getComputedStyle(document.body);
+  const chart = LWC.createChart(plot, {height: 300, autoSize: true,
+    layout: {background: {color: "transparent"}, textColor: css.getPropertyValue("--fg-3") || "#94A3B8", fontFamily: "Inter, system-ui"},
+    grid: {vertLines: {color: "rgba(148,163,184,.08)"}, horzLines: {color: "rgba(148,163,184,.08)"}},
+    rightPriceScale: {borderVisible: false}, timeScale: {borderVisible: false, timeVisible: true, secondsVisible: false}});
+  const last = rows[rows.length - 1][4];
+  const dp = last >= 1000 ? 2 : last >= 10 ? 3 : last >= 1 ? 4 : last >= 0.01 ? 5 : 7;
+  const levels = [lv.entry, lv.stop, lv.tp1, lv.tp2, ...(lv.zone || [])].filter(v => v != null && isFinite(v)).map(Number);
+  const series = chart.addCandlestickSeries({upColor: "#22C55E", downColor: "#F87171", borderVisible: false, wickUpColor: "#22C55E", wickDownColor: "#F87171",
+    priceLineVisible: false, priceFormat: {type: "price", precision: dp, minMove: Math.pow(10, -dp)},
+    autoscaleInfoProvider: orig => { const r = orig(); if (!r || !r.priceRange || !levels.length) return r;      // keep every level on screen
+      return {...r, priceRange: {minValue: Math.min(r.priceRange.minValue, ...levels), maxValue: Math.max(r.priceRange.maxValue, ...levels)}}; }});
+  series.setData(rows.map(([t, o, h, l, c]) => ({time: t, open: o, high: h, low: l, close: c})));
+  const line = (price, color, title, style) => { if (price != null && isFinite(price)) series.createPriceLine({price: +price, color, lineWidth: 2, lineStyle: style, axisLabelVisible: true, title}); };
+  const [z1, z2] = lv.zone || [];
+  if (z1 != null && z2 != null && +z1 !== +z2) { line(z1, "#38BDF8", "Zone", 2); line(z2, "#38BDF8", "Zone", 2); }
+  line(lv.entry, "#38BDF8", "Entry", 0);
+  line(lv.stop, "#F87171", "Stop", 0);
+  line(lv.tp1, "#4ADE80", "TP1", 2);
+  line(lv.tp2, "#22C55E", "TP2", 0);
+  chart.timeScale().fitContent();
+}
+async function toggleChart(btn){
+  const card = btn.closest("article");
+  let box = card.querySelector(".chartbox");
+  if (box) { box.remove(); btn.setAttribute("aria-expanded", "false"); return; }
+  const lv = JSON.parse(btn.dataset.chart);
+  box = document.createElement("div");
+  box.className = "chartbox";
+  box.innerHTML = `<div class="bar"><span>${esc(lv.sym)} · last scan's finished candles</span>
+      <button type="button" data-tf="15m" aria-pressed="${lv.tf === "15m"}">15m</button><button type="button" data-tf="1h" aria-pressed="${lv.tf === "1h"}">1h</button></div>
+    <div class="plot" role="img" aria-label="${esc(lv.sym)} candle chart with entry ${esc(lv.entry)}, stop ${esc(lv.stop)}${lv.tp1 != null ? ", TP1 " + esc(lv.tp1) : ""}${lv.tp2 != null ? ", TP2 " + esc(lv.tp2) : ""}"><p style="padding:16px;color:var(--fg-3)">Loading chart…</p></div>
+    <div class="legend"><span><i style="background:#38BDF8"></i>Entry / zone</span><span><i style="background:#F87171"></i>Stop</span><span><i style="background:#4ADE80"></i>TP1</span><span><i style="background:#22C55E"></i>TP2</span></div>`;
+  card.querySelector(".sig-foot").before(box);
+  btn.setAttribute("aria-expanded", "true");
+  try { await chartDeps(); drawChart(box, lv, lv.tf); }
+  catch { box.querySelector(".plot").innerHTML = `<p style="padding:16px;color:var(--fg-3)">Couldn't load the chart right now. Try again in a minute.</p>`; }
+  box.querySelectorAll("[data-tf]").forEach(b => b.addEventListener("click", () => {
+    box.querySelectorAll("[data-tf]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    drawChart(box, lv, b.dataset.tf);
+  }));
+}
+
 document.addEventListener("click", async e => {
+  const ch = e.target.closest("[data-chart]");
+  if (ch) { toggleChart(ch); return; }
   const c = e.target.closest("[data-copy]");
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast("Levels copied"); } catch { toast("Copy not allowed in this browser"); } }
   const f = e.target.closest(".seg button");

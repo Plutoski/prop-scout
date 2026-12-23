@@ -2,6 +2,7 @@
   "git": { "deploymentEnabled": { "data": false } },
   "rewrites": [
     { "source": "/data/latest.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/latest.json" },
+    { "source": "/data/candles.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/candles.json" },
     { "source": "/data/jobs.json", "destination": "https://raw.githubusercontent.com/Plutoski/prop-scout/data/jobs.json" }
   ],
   "headers": [
