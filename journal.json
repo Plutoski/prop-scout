@@ -4951,10 +4951,10 @@
    "r_hold": -1.161,
    "r_jaybe": -1.161,
    "r_swift": -1.161,
-   "r_twin": null,
+   "r_twin": 0.339,
    "zone_far": 1.2756567001342773,
    "swift_status": "loss",
-   "twin_status": "open",
+   "twin_status": "half_win",
    "filled_at": "2026-12-23 07:30:00+00:00",
    "closed_at": "2026-12-23 08:00:00+00:00"
   }
