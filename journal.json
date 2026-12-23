@@ -4924,16 +4924,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-23 07:15:30.156142+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.182,
+   "r_jaybe": -1.182,
+   "r_swift": -1.182,
    "r_twin": -1.182,
    "zone_far": 1.0678056478500366,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "loss",
    "filled_at": "2026-12-23 07:45:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-23 08:15:00+00:00"
   },
   {
    "strategy": "B",
