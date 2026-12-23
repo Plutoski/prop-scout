@@ -5269,15 +5269,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-23 18:30:38.028094+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.235,
    "zone_far": 0.3425,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-23 21:15:00+00:00",
    "closed_at": null
   },
   {
