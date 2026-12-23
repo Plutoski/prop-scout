@@ -5302,6 +5302,25 @@
    "twin_status": "loss",
    "filled_at": "2026-12-23 19:15:00+00:00",
    "closed_at": "2026-12-23 21:00:00+00:00"
+  },
+  {
+   "strategy": "A",
+   "symbol": "APTUSD",
+   "direction": "SELL",
+   "entry": 0.344,
+   "stop": 0.34565,
+   "target": 0.3393,
+   "rr": 2.08,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-23 22:00:55.943688+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.3455
   }
  ],
  "gate": [],
