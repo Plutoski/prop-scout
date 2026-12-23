@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-23T06:13:33+00:00",
+ "scanned_at": "2026-12-23T14:02:09+00:00",
  "sources": [
   {
    "source": "Remotive",
-   "fetched": 104,
+   "fetched": 96,
    "error": null
   },
   {
@@ -45,33 +45,6 @@
    },
    "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
-  },
-  {
-   "title": "Customer Support (Part-time)",
-   "company": "Boosta",
-   "url": "https://himalayas.app/companies/boosta/jobs/customer-support-part-time?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-23T03:43:50+00:00",
-   "tags": [
-    "Mid-level",
-    "Customer-Support-Specialist",
-    "Customer-Support-Representative",
-    "Technical-Support-Specialist",
-    "Customer-Success-Specialist",
-    "Support-Agent"
-   ],
-   "group": "Generalist",
-   "score": 8,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-23T06:13:33+00:00"
   },
   {
    "title": "Python Coding AI Trainer",
