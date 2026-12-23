@@ -11,23 +11,52 @@
   "cancel_open_orders_on_exit": false,
   "trading_mode": "spot",
   "timeframe": "1d",
-  "unfilledtimeout": {"entry": 10, "exit": 10, "exit_timeout_count": 0, "unit": "minutes"},
-  "entry_pricing": {"price_side": "other", "use_order_book": false, "price_last_balance": 0.0},
-  "exit_pricing": {"price_side": "other", "use_order_book": false},
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "exit_timeout_count": 0,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": false,
+    "price_last_balance": 0.0
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": false
+  },
   "exchange": {
     "name": "binanceus",
     "key": "",
     "secret": "",
     "ccxt_config": {},
     "ccxt_async_config": {},
-    "pair_whitelist": ["BTC/USDT", "ETH/USDT", "SOL/USDT", "XRP/USDT", "BNB/USDT", "DOGE/USDT", "ADA/USDT"],
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "SOL/USDT",
+      "XRP/USDT",
+      "BNB/USDT",
+      "DOGE/USDT",
+      "ADA/USDT"
+    ],
     "pair_blacklist": []
   },
-  "pairlists": [{"method": "StaticPairList"}],
-  "telegram": {"enabled": false, "token": "", "chat_id": ""},
-  "api_server": {"enabled": false},
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
   "bot_name": "prop-scout-trendlong55",
   "initial_state": "running",
   "force_entry_enable": false,
-  "internals": {"process_throttle_secs": 10}
+  "internals": {
+    "process_throttle_secs": 10
+  }
 }

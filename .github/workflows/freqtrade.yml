@@ -47,22 +47,26 @@ jobs:
           chmod -R a+rwX freqtrade/user_data
       - name: Backtest 2021-01-01 to 2026-12-10
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" backtesting \
             --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
             --timerange 20210101-20261211 --datadir /freqtrade/user_data/data/binanceus \
             --export trades --breakdown year 2>&1 | tee backtest.txt
       - name: Look-ahead check
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" lookahead-analysis \
             --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
             --timerange 20210101-20261211 --datadir /freqtrade/user_data/data/binanceus 2>&1 | tee lookahead.txt
       - name: Recursive (warm-up) check
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" "$FT_IMAGE" recursive-analysis \
             --config /freqtrade/user_data/config.json --strategy TrendLong55 --timeframe 1d \
             --timerange 20250101-20261211 --datadir /freqtrade/user_data/data/binanceus 2>&1 | tee recursive.txt
       - name: R per trade vs Prop Scout
         run: |
+          set -o pipefail
           docker run --rm -v "$PWD/freqtrade/user_data:/freqtrade/user_data" --entrypoint python "$FT_IMAGE" \
             /freqtrade/user_data/r_report.py 2>&1 | tee r_report.txt
       - name: Save the report to the data branch
