@@ -5269,16 +5269,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-23 18:30:38.028094+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.235,
+   "r_jaybe": -1.235,
+   "r_swift": -1.235,
    "r_twin": -1.235,
    "zone_far": 0.3425,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "loss",
    "filled_at": "2026-12-23 21:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-23 21:30:00+00:00"
   },
   {
    "strategy": "A",
