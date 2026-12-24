@@ -5435,7 +5435,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 47099.94922
+   "zone_far": 47099.94922,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -5453,8 +5457,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.12713
+   "r_twin": -1.2,
+   "zone_far": 0.12713,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -5473,7 +5481,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.5516
+   "zone_far": 0.5516,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -5531,6 +5543,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.106
+  },
+  {
+   "strategy": "A",
+   "symbol": "UNIUSD",
+   "direction": "BUY",
+   "entry": 4.3867,
+   "stop": 4.36778,
+   "target": 4.4859,
+   "rr": 3.88,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-24 06:15:41.490647+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 4.3695
   }
  ],
  "gate": [],
