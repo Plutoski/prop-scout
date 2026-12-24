@@ -5739,6 +5739,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "B",
+   "symbol": "ATOMUSD",
+   "direction": "SELL",
+   "entry": 0.9594,
+   "stop": 0.96505,
+   "target": 0.9353,
+   "rr": 3.37,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-24 11:45:32.750328+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.9639000296592712
   }
  ],
  "gate": [],
