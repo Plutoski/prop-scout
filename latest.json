@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-24T16:30:44+00:00",
+ "scanned_at": "2026-12-24T16:41:53+00:00",
  "results": [
   {
    "symbol": "EURUSD",
@@ -82,7 +82,7 @@
   },
   {
    "symbol": "XAUUSD",
-   "price": 3650.5,
+   "price": 3649.0,
    "as_of": "2026-12-24 11:15:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3651.3999,
@@ -99,7 +99,7 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 42.855,
+   "price": 42.81,
    "as_of": "2026-12-24 11:15:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.175,
@@ -131,7 +131,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.1x average; RR 4.5 after costs",
      "zone_formed": "2026-12-21 00:00:00-05:00",
      "zone_far": 43.61,
-     "distance_in_daily_ranges": 0.67,
+     "distance_in_daily_ranges": 0.71,
      "tp1": 43.379,
      "entry_zone": [
       43.5,
@@ -1230,7 +1230,7 @@
     "bos_at": "2026-12-23 21:00:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 3650.5,
+   "price": 3649.0,
    "as_of": "2026-12-24 11:15:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
@@ -1246,7 +1246,7 @@
     "bos_at": "2026-12-24 09:30:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 42.855,
+   "price": 42.81,
    "as_of": "2026-12-24 11:15:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
