@@ -5961,6 +5961,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.5587
+  },
+  {
+   "strategy": "A",
+   "symbol": "ETHUSD",
+   "direction": "SELL",
+   "entry": 1561.80005,
+   "stop": 1573.29499,
+   "target": 1481.76001,
+   "rr": 5.54,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-24 20:00:40.634688+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 1572.25
   }
  ],
  "gate": [],
