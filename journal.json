@@ -5348,6 +5348,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "AVAXUSD",
+   "direction": "BUY",
+   "entry": 5.764,
+   "stop": 5.7387,
+   "target": 5.88,
+   "rr": 3.55,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-24 00:15:44.845231+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 5.741
   }
  ],
  "gate": [],

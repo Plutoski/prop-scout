@@ -1,22 +1,89 @@
 {
- "scanned_at": "2026-12-24T00:00:47+00:00",
+ "scanned_at": "2026-12-24T00:15:44+00:00",
  "results": [
   {
-   "error": "EURUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "EURUSD"
+   "symbol": "EURUSD",
+   "price": 1.06781,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 1.07216,
+   "4h_swing_low_below": 1.06735,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 1.07055,
+    "time": "2026-12-23 00:00:00+00:00"
+   },
+   "fresh_15m_zones": 1,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "GBPUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "GBPUSD"
+   "symbol": "GBPUSD",
+   "price": 1.27509,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 1.27943,
+   "4h_swing_low_below": 1.27439,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 1.27439,
+    "time": "2026-12-23 17:00:00+00:00"
+   },
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 2 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 1.28324,
+     "stop": 1.2837,
+     "target": 1.27439,
+     "rr": 14.47,
+     "rr_gross": 19.16,
+     "break_even_win_rate": 0.065,
+     "score": 5,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 4.3x average; RR 14.5 after costs",
+     "zone_formed": "2026-12-16 02:00:00+00:00",
+     "zone_far": 1.28366,
+     "distance_in_daily_ranges": 1.23,
+     "tp1": 1.28278,
+     "entry_zone": [
+      1.28324,
+      1.28366
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "AUDUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "AUDUSD"
+   "symbol": "AUDUSD",
+   "price": 0.65041,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.65125,
+   "4h_swing_low_below": 0.64868,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.64969,
+    "time": "2026-12-23 17:00:00+00:00"
+   },
+   "fresh_15m_zones": 4,
+   "zones_dropped": "of the fresh 15m zones: 2 against the daily trend, 2 stop too tight for trading costs",
+   "setups": [],
+   "note": ""
   },
   {
    "symbol": "XAUUSD",
-   "price": 3634.6001,
-   "as_of": "2026-12-23 18:45:00-05:00",
+   "price": 3633.80005,
+   "as_of": "2026-12-23 19:00:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3638.3999,
    "4h_swing_low_below": 3632.69995,
@@ -32,8 +99,8 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 42.17,
-   "as_of": "2026-12-23 18:45:00-05:00",
+   "price": 42.205,
+   "as_of": "2026-12-23 19:00:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.175,
    "4h_swing_low_below": 42.1,
@@ -64,7 +131,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.1x average; RR 8.8 after costs",
      "zone_formed": "2026-12-21 00:00:00-05:00",
      "zone_far": 43.61,
-     "distance_in_daily_ranges": 1.21,
+     "distance_in_daily_ranges": 1.18,
      "tp1": 43.379,
      "entry_zone": [
       43.5,
@@ -76,96 +143,1108 @@
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
-   "error": "BTCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "BTCUSD"
+   "symbol": "BTCUSD",
+   "price": 46957.76953,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 47204.98047,
+   "4h_swing_low_below": 46518.76172,
+   "1h_sweep": null,
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 45505.23828,
+     "stop": 45357.5418,
+     "target": 47204.98047,
+     "rr": 9.4,
+     "rr_gross": 11.51,
+     "break_even_win_rate": 0.096,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 12.0x average; RR 9.4 after costs",
+     "zone_formed": "2026-12-22 20:15:00+00:00",
+     "zone_far": 45370.96875,
+     "distance_in_daily_ranges": 0.57,
+     "tp1": 45652.93476,
+     "entry_zone": [
+      45370.96875,
+      45505.23828
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 46377.51172,
+     "stop": 46229.51445,
+     "target": 47204.98047,
+     "rr": 4.48,
+     "rr_gross": 5.59,
+     "break_even_win_rate": 0.182,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 3.8x average; RR 4.5 after costs",
+     "zone_formed": "2026-12-23 15:45:00+00:00",
+     "zone_far": 46242.96875,
+     "distance_in_daily_ranges": 0.23,
+     "tp1": 46525.50899,
+     "entry_zone": [
+      46242.96875,
+      46377.51172
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "ETHUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "ETHUSD"
+   "symbol": "ETHUSD",
+   "price": 1525.42004,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 1539.71997,
+   "4h_swing_low_below": 1482.29004,
+   "1h_sweep": null,
+   "fresh_15m_zones": 5,
+   "zones_dropped": "of the fresh 15m zones: 3 stop too tight for trading costs",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 1428.34998,
+     "stop": 1417.18495,
+     "target": 1539.71997,
+     "rr": 7.97,
+     "rr_gross": 9.97,
+     "break_even_win_rate": 0.112,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 5.1x average; RR 8.0 after costs",
+     "zone_formed": "2026-12-18 14:15:00+00:00",
+     "zone_far": 1418.19995,
+     "distance_in_daily_ranges": 1.08,
+     "tp1": 1439.51501,
+     "entry_zone": [
+      1418.19995,
+      1428.34998
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 1454.67004,
+     "stop": 1446.16693,
+     "target": 1539.71997,
+     "rr": 7.5,
+     "rr_gross": 10.0,
+     "break_even_win_rate": 0.118,
+     "score": 3,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 1,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 2.8x average; RR 7.5 after costs",
+     "zone_formed": "2026-12-22 08:15:00+00:00",
+     "zone_far": 1446.93994,
+     "distance_in_daily_ranges": 0.79,
+     "tp1": 1463.17315,
+     "entry_zone": [
+      1446.93994,
+      1454.67004
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "SOLUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "SOLUSD"
+   "symbol": "SOLUSD",
+   "price": 59.1,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 60.66,
+   "4h_swing_low_below": 58.88,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 59.45,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 3 against the daily trend",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "XRPUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "XRPUSD"
+   "symbol": "XRPUSD",
+   "price": 0.7735,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.7852,
+   "4h_swing_low_below": 0.7717,
+   "1h_sweep": null,
+   "fresh_15m_zones": 4,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.7476,
+     "stop": 0.74496,
+     "target": 0.7852,
+     "rr": 11.43,
+     "rr_gross": 14.24,
+     "break_even_win_rate": 0.08,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 10.6x average; RR 11.4 after costs",
+     "zone_formed": "2026-12-22 20:15:00+00:00",
+     "zone_far": 0.7452,
+     "distance_in_daily_ranges": 0.73,
+     "tp1": 0.75024,
+     "entry_zone": [
+      0.7452,
+      0.7476
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.758,
+     "stop": 0.7558,
+     "target": 0.7852,
+     "rr": 9.48,
+     "rr_gross": 12.36,
+     "break_even_win_rate": 0.095,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 3.2x average; RR 9.5 after costs",
+     "zone_formed": "2026-12-23 15:45:00+00:00",
+     "zone_far": 0.756,
+     "distance_in_daily_ranges": 0.44,
+     "tp1": 0.7602,
+     "entry_zone": [
+      0.756,
+      0.758
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.7426,
+     "stop": 0.74007,
+     "target": 0.7852,
+     "rr": 13.45,
+     "rr_gross": 16.84,
+     "break_even_win_rate": 0.069,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 3.6x average; RR 13.4 after costs",
+     "zone_formed": "2026-12-22 19:45:00+00:00",
+     "zone_far": 0.7403,
+     "distance_in_daily_ranges": 0.87,
+     "tp1": 0.74513,
+     "entry_zone": [
+      0.7403,
+      0.7426
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "BNBUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "BNBUSD"
+   "symbol": "BNBUSD",
+   "price": 453.25,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 453.39999,
+   "4h_swing_low_below": 447.60001,
+   "1h_sweep": null,
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price, 1 stop too tight for trading costs",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 430.57001,
+     "stop": 427.743,
+     "target": 453.39999,
+     "rr": 7.09,
+     "rr_gross": 8.08,
+     "break_even_win_rate": 0.124,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 3.6x average; RR 7.1 after costs",
+     "zone_formed": "2026-12-18 14:15:00+00:00",
+     "zone_far": 428.0,
+     "distance_in_daily_ranges": 1.31,
+     "tp1": 433.39702,
+     "entry_zone": [
+      428.0,
+      430.57001
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "DOGEUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "DOGEUSD"
+   "symbol": "DOGEUSD",
+   "price": 0.04968,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "up",
+   "4h_swing_high_above": 0.04986,
+   "4h_swing_low_below": 0.04891,
+   "1h_sweep": null,
+   "fresh_15m_zones": 5,
+   "zones_dropped": "of the fresh 15m zones: 3 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.04794,
+     "stop": 0.04774,
+     "target": 0.04986,
+     "rr": 7.96,
+     "rr_gross": 9.7,
+     "break_even_win_rate": 0.112,
+     "score": 5,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend up; no 1H sweep yet; fresh 15m demand zone, move 3.5x average; RR 8.0 after costs",
+     "zone_formed": "2026-12-22 19:45:00+00:00",
+     "zone_far": 0.04776,
+     "distance_in_daily_ranges": 0.67,
+     "tp1": 0.04814,
+     "entry_zone": [
+      0.04776,
+      0.04794
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.04748,
+     "stop": 0.04726,
+     "target": 0.04986,
+     "rr": 9.08,
+     "rr_gross": 10.82,
+     "break_even_win_rate": 0.099,
+     "score": 4,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 1,
+      "rr": 1
+     },
+     "why": "daily trend up; no 1H sweep yet; fresh 15m demand zone, move 2.7x average; RR 9.1 after costs",
+     "zone_formed": "2026-12-22 18:15:00+00:00",
+     "zone_far": 0.04728,
+     "distance_in_daily_ranges": 0.84,
+     "tp1": 0.0477,
+     "entry_zone": [
+      0.04728,
+      0.04748
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "ADAUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "ADAUSD"
+   "symbol": "ADAUSD",
+   "price": 0.12784,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.13112,
+   "4h_swing_low_below": 0.12759,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.12532,
+    "time": "2026-12-23 17:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.12072,
+     "stop": 0.12037,
+     "target": 0.13112,
+     "rr": 22.97,
+     "rr_gross": 29.55,
+     "break_even_win_rate": 0.042,
+     "score": 6,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 4.6x average; RR 23.0 after costs",
+     "zone_formed": "2026-12-17 01:30:00+00:00",
+     "zone_far": 0.1204,
+     "distance_in_daily_ranges": 1.08,
+     "tp1": 0.12107,
+     "entry_zone": [
+      0.1204,
+      0.12072
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "LTCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "LTCUSD"
+   "symbol": "LTCUSD",
+   "price": 42.185,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 42.494,
+   "4h_swing_low_below": 41.253,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 42.35,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 0,
+   "zones_dropped": "no fresh 15m zones right now",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "LINKUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "LINKUSD"
+   "symbol": "LINKUSD",
+   "price": 7.708,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 7.758,
+   "4h_swing_low_below": 7.524,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 7.721,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "of the fresh 15m zones: 2 against the daily trend",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "AVAXUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "AVAXUSD"
+   "symbol": "AVAXUSD",
+   "price": 5.853,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 5.88,
+   "4h_swing_low_below": 5.816,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 5.725,
+    "time": "2026-12-23 17:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "none dropped",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 5.764,
+     "stop": 5.7387,
+     "target": 5.88,
+     "rr": 3.55,
+     "rr_gross": 4.58,
+     "break_even_win_rate": 0.22,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 1,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 2.6x average; RR 3.5 after costs",
+     "zone_formed": "2026-12-23 20:30:00+00:00",
+     "zone_far": 5.741,
+     "distance_in_daily_ranges": 0.34,
+     "tp1": 5.7893,
+     "entry_zone": [
+      5.741,
+      5.764
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 6.088,
+     "stop": 6.1188,
+     "target": 5.816,
+     "rr": 7.21,
+     "rr_gross": 8.83,
+     "break_even_win_rate": 0.122,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m supply zone, move 6.1x average; RR 7.2 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 6.116,
+     "distance_in_daily_ranges": 0.9,
+     "tp1": 6.0572,
+     "entry_zone": [
+      6.088,
+      6.116
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "DOTUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "DOTUSD"
+   "symbol": "DOTUSD",
+   "price": 0.5576,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.5618,
+   "4h_swing_low_below": 0.5442,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.549,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 1,
+   "zones_dropped": "none dropped",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.6,
+     "stop": 0.60352,
+     "target": 0.5442,
+     "rr": 13.4,
+     "rr_gross": 15.85,
+     "break_even_win_rate": 0.069,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m supply zone, move 5.4x average; RR 13.4 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 0.6032,
+     "distance_in_daily_ranges": 1.31,
+     "tp1": 0.59648,
+     "entry_zone": [
+      0.6,
+      0.6032
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "BCHUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "BCHUSD"
+   "symbol": "BCHUSD",
+   "price": 182.75999,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 183.21001,
+   "4h_swing_low_below": 182.35001,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 182.98,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "of the fresh 15m zones: 2 against the daily trend",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "TRXUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "TRXUSD"
+   "symbol": "TRXUSD",
+   "price": 0.28434,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.28459,
+   "4h_swing_low_below": 0.27843,
+   "1h_sweep": null,
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 1 too far from price, 2 stop too tight for trading costs",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "XLMUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "XLMUSD"
+   "symbol": "XLMUSD",
+   "price": 0.11498,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.11807,
+   "4h_swing_low_below": 0.11411,
+   "1h_sweep": null,
+   "fresh_15m_zones": 2,
+   "zones_dropped": "of the fresh 15m zones: 1 against the daily trend",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.11969,
+     "stop": 0.12024,
+     "target": 0.11411,
+     "rr": 8.15,
+     "rr_gross": 10.14,
+     "break_even_win_rate": 0.109,
+     "score": 5,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 4.2x average; RR 8.2 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 0.12019,
+     "distance_in_daily_ranges": 0.78,
+     "tp1": 0.11914,
+     "entry_zone": [
+      0.11969,
+      0.12019
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "ATOMUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "ATOMUSD"
+   "symbol": "ATOMUSD",
+   "price": 0.9526,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.9544,
+   "4h_swing_low_below": 0.9462,
+   "1h_sweep": null,
+   "fresh_15m_zones": 0,
+   "zones_dropped": "no fresh 15m zones right now",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "ETCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "ETCUSD"
+   "symbol": "ETCUSD",
+   "price": 4.936,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 4.948,
+   "4h_swing_low_below": 4.904,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 4.93,
+    "time": "2026-12-23 02:00:00+00:00"
+   },
+   "fresh_15m_zones": 3,
+   "zones_dropped": "of the fresh 15m zones: 2 stop too tight for trading costs",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 4.6,
+     "stop": 4.5824,
+     "target": 4.948,
+     "rr": 14.81,
+     "rr_gross": 19.77,
+     "break_even_win_rate": 0.063,
+     "score": 7,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 7.4x average; RR 14.8 after costs",
+     "zone_formed": "2026-12-17 10:30:00+00:00",
+     "zone_far": 4.584,
+     "distance_in_daily_ranges": 1.19,
+     "tp1": 4.6176,
+     "entry_zone": [
+      4.584,
+      4.6
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "FILUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "FILUSD"
+   "symbol": "FILUSD",
+   "price": 0.4433,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.4506,
+   "4h_swing_low_below": 0.4379,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.441,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 4,
+   "zones_dropped": "of the fresh 15m zones: 4 against the daily trend",
+   "setups": [],
+   "note": ""
   },
   {
-   "error": "HBARUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "HBARUSD"
+   "symbol": "HBARUSD",
+   "price": 0.04557,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.0463,
+   "4h_swing_low_below": 0.04501,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.04449,
+    "time": "2026-12-23 15:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "of the fresh 15m zones: 1 against the daily trend",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.04817,
+     "stop": 0.04844,
+     "target": 0.04501,
+     "rr": 9.32,
+     "rr_gross": 11.49,
+     "break_even_win_rate": 0.097,
+     "score": 6,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 6.1x average; RR 9.3 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 0.04842,
+     "distance_in_daily_ranges": 1.14,
+     "tp1": 0.0479,
+     "entry_zone": [
+      0.04817,
+      0.04842
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "NEARUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "NEARUSD"
+   "symbol": "NEARUSD",
+   "price": 2.201,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 2.3131,
+   "4h_swing_low_below": 2.1171,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 2.1465,
+    "time": "2026-12-23 17:00:00+00:00"
+   },
+   "fresh_15m_zones": 2,
+   "zones_dropped": "none dropped",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 2.0775,
+     "stop": 2.05319,
+     "target": 2.3131,
+     "rr": 8.7,
+     "rr_gross": 9.69,
+     "break_even_win_rate": 0.103,
+     "score": 6,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m demand zone, move 3.2x average; RR 8.7 after costs",
+     "zone_formed": "2026-12-22 19:45:00+00:00",
+     "zone_far": 2.0554,
+     "distance_in_daily_ranges": 0.68,
+     "tp1": 2.10181,
+     "entry_zone": [
+      2.0554,
+      2.0775
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 2.4026,
+     "stop": 2.42713,
+     "target": 2.1171,
+     "rr": 10.31,
+     "rr_gross": 11.64,
+     "break_even_win_rate": 0.088,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 3,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m supply zone, move 6.3x average; RR 10.3 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 2.4249,
+     "distance_in_daily_ranges": 1.11,
+     "tp1": 2.37807,
+     "entry_zone": [
+      2.4026,
+      2.4249
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "SUIUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "SUIUSD"
+   "symbol": "SUIUSD",
+   "price": 0.5713,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "down",
+   "4h_swing_high_above": 0.5821,
+   "4h_swing_low_below": 0.5611,
+   "1h_sweep": {
+    "type": "swept_low",
+    "level": 0.5545,
+    "time": "2026-12-23 15:00:00+00:00"
+   },
+   "fresh_15m_zones": 4,
+   "zones_dropped": "of the fresh 15m zones: 3 against the daily trend",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.6031,
+     "stop": 0.60739,
+     "target": 0.5611,
+     "rr": 8.23,
+     "rr_gross": 9.79,
+     "break_even_win_rate": 0.108,
+     "score": 5,
+     "score_parts": {
+      "trend": 2,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 5.8x average; RR 8.2 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 0.607,
+     "distance_in_daily_ranges": 1.01,
+     "tp1": 0.59881,
+     "entry_zone": [
+      0.6031,
+      0.607
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "UNIUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "UNIUSD"
+   "symbol": "UNIUSD",
+   "price": 4.3573,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 4.3748,
+   "4h_swing_low_below": 4.332,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 4.3748,
+    "time": "2026-12-23 20:00:00+00:00"
+   },
+   "fresh_15m_zones": 5,
+   "zones_dropped": "of the fresh 15m zones: 2 too far from price, 1 risk/reward after costs below 1:2",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 4.454,
+     "stop": 4.48799,
+     "target": 4.332,
+     "rr": 2.97,
+     "rr_gross": 3.59,
+     "break_even_win_rate": 0.252,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 1,
+      "rr": 0
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m supply zone, move 2.2x average; RR 3.0 after costs",
+     "zone_formed": "2026-12-22 23:00:00+00:00",
+     "zone_far": 4.4849,
+     "distance_in_daily_ranges": 0.38,
+     "tp1": 4.42001,
+     "entry_zone": [
+      4.454,
+      4.4849
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 4.0922,
+     "stop": 4.06778,
+     "target": 4.3748,
+     "rr": 9.47,
+     "rr_gross": 11.57,
+     "break_even_win_rate": 0.096,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 3.9x average; RR 9.5 after costs",
+     "zone_formed": "2026-12-18 15:45:00+00:00",
+     "zone_far": 4.07,
+     "distance_in_daily_ranges": 1.04,
+     "tp1": 4.11662,
+     "entry_zone": [
+      4.07,
+      4.0922
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "APTUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "APTUSD"
+   "symbol": "APTUSD",
+   "price": 0.3448,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.3555,
+   "4h_swing_low_below": 0.3444,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 0.3472,
+    "time": "2026-12-23 19:00:00+00:00"
+   },
+   "fresh_15m_zones": 7,
+   "zones_dropped": "of the fresh 15m zones: 3 too far from price, 1 no 4H target beyond it, 1 stop too tight for trading costs",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.3681,
+     "stop": 0.37052,
+     "target": 0.3444,
+     "rr": 8.13,
+     "rr_gross": 9.79,
+     "break_even_win_rate": 0.11,
+     "score": 5,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 1,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m supply zone, move 2.1x average; RR 8.1 after costs",
+     "zone_formed": "2026-12-20 13:45:00+00:00",
+     "zone_far": 0.3703,
+     "distance_in_daily_ranges": 1.11,
+     "tp1": 0.36568,
+     "entry_zone": [
+      0.3681,
+      0.3703
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.3196,
+     "stop": 0.31828,
+     "target": 0.3555,
+     "rr": 20.85,
+     "rr_gross": 27.2,
+     "break_even_win_rate": 0.046,
+     "score": 4,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 4.8x average; RR 20.8 after costs",
+     "zone_formed": "2026-12-17 01:30:00+00:00",
+     "zone_far": 0.3184,
+     "distance_in_daily_ranges": 1.21,
+     "tp1": 0.32092,
+     "entry_zone": [
+      0.3184,
+      0.3196
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   },
   {
-   "error": "ARBUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown.",
-   "symbol": "ARBUSD"
+   "symbol": "ARBUSD",
+   "price": 0.10708,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "daily_trend": "range",
+   "4h_swing_high_above": 0.10728,
+   "4h_swing_low_below": 0.10589,
+   "1h_sweep": {
+    "type": "swept_high",
+    "level": 0.11015,
+    "time": "2026-12-22 23:00:00+00:00"
+   },
+   "fresh_15m_zones": 3,
+   "zones_dropped": "none dropped",
+   "setups": [
+    {
+     "strategy": "A",
+     "direction": "SELL",
+     "entry": 0.1161,
+     "stop": 0.11782,
+     "target": 0.10589,
+     "rr": 5.43,
+     "rr_gross": 5.95,
+     "break_even_win_rate": 0.156,
+     "score": 6,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 2,
+      "zone": 2,
+      "rr": 1
+     },
+     "why": "daily trend range; 1H liquidity swept; fresh 15m supply zone, move 3.8x average; RR 5.4 after costs",
+     "zone_formed": "2026-12-20 14:00:00+00:00",
+     "zone_far": 0.11766,
+     "distance_in_daily_ranges": 1.28,
+     "tp1": 0.11438,
+     "entry_zone": [
+      0.1161,
+      0.11766
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.10521,
+     "stop": 0.10445,
+     "target": 0.10728,
+     "rr": 2.2,
+     "rr_gross": 2.73,
+     "break_even_win_rate": 0.313,
+     "score": 3,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 2,
+      "rr": 0
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 5.9x average; RR 2.2 after costs",
+     "zone_formed": "2026-12-23 17:30:00+00:00",
+     "zone_far": 0.10452,
+     "distance_in_daily_ranges": 0.27,
+     "tp1": 0.10597,
+     "entry_zone": [
+      0.10452,
+      0.10521
+     ],
+     "time_limit_hours": 48
+    },
+    {
+     "strategy": "A",
+     "direction": "BUY",
+     "entry": 0.10069,
+     "stop": 0.1,
+     "target": 0.10728,
+     "rr": 7.95,
+     "rr_gross": 9.51,
+     "break_even_win_rate": 0.112,
+     "score": 3,
+     "score_parts": {
+      "trend": 1,
+      "sweep": 0,
+      "zone": 1,
+      "rr": 1
+     },
+     "why": "daily trend range; no 1H sweep yet; fresh 15m demand zone, move 2.1x average; RR 7.9 after costs",
+     "zone_formed": "2026-12-22 19:45:00+00:00",
+     "zone_far": 0.10006,
+     "distance_in_daily_ranges": 0.91,
+     "tp1": 0.10138,
+     "entry_zone": [
+      0.10006,
+      0.10069
+     ],
+     "time_limit_hours": 48
+    }
+   ],
+   "note": ""
   }
  ],
  "jaybe": [
@@ -173,19 +1252,49 @@
    "symbol": "EURUSD",
    "strategy": "B",
    "setups": [],
-   "error": "EURUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "down",
+   "zone_1h": {
+    "top": 1.07216,
+    "bottom": 1.07089,
+    "bos_at": "2026-12-23 13:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 1.06781,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "GBPUSD",
    "strategy": "B",
    "setups": [],
-   "error": "GBPUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "down",
+   "zone_1h": {
+    "top": 1.28125,
+    "bottom": 1.27846,
+    "bos_at": "2026-12-23 13:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 1.27509,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "AUDUSD",
    "strategy": "B",
    "setups": [],
-   "error": "AUDUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.6499,
+    "bottom": 0.6483,
+    "bos_at": "2026-12-23 17:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.65041,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "XAUUSD",
@@ -199,8 +1308,8 @@
     "bos_at": "2026-12-23 16:00:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 3634.6001,
-   "as_of": "2026-12-23 18:45:00-05:00",
+   "price": 3633.80005,
+   "as_of": "2026-12-23 19:00:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
@@ -215,147 +1324,337 @@
     "bos_at": "2026-12-23 15:00:00-05:00"
    },
    "reason": "waiting for price to come back to the 1H zone",
-   "price": 42.17,
-   "as_of": "2026-12-23 18:45:00-05:00",
+   "price": 42.205,
+   "as_of": "2026-12-23 19:00:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
    "symbol": "BTCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BTCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 43054.53906,
+    "bottom": 42485.35938,
+    "bos_at": "2026-12-22 22:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 46957.76953,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "ETHUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ETHUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 1454.67004,
+    "bottom": 1446.90002,
+    "bos_at": "2026-12-22 22:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 1525.42004,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "SOLUSD",
    "strategy": "B",
    "setups": [],
-   "error": "SOLUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 59.1,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "XRPUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XRPUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.7385,
+    "bottom": 0.7346,
+    "bos_at": "2026-12-22 21:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.7735,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "BNBUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BNBUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 453.25,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "DOGEUSD",
    "strategy": "B",
    "setups": [],
-   "error": "DOGEUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.04304,
+    "bottom": 0.04255,
+    "bos_at": "2026-12-22 21:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.04968,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "ADAUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ADAUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.12296,
+    "bottom": 0.12171,
+    "bos_at": "2026-12-22 22:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.12784,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "LTCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "LTCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 42.185,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "LINKUSD",
    "strategy": "B",
    "setups": [],
-   "error": "LINKUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 8,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 7.548,
+    "bottom": 7.471,
+    "bos_at": "2026-12-22 22:00:00+00:00"
+   },
+   "reason": "the entry was already reached after the shift",
+   "price": 7.708,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "AVAXUSD",
    "strategy": "B",
    "setups": [],
-   "error": "AVAXUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 5.853,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "DOTUSD",
    "strategy": "B",
    "setups": [],
-   "error": "DOTUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 0.5576,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "BCHUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BCHUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 176.17999,
+    "bottom": 174.84,
+    "bos_at": "2026-12-22 21:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 182.75999,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "TRXUSD",
    "strategy": "B",
    "setups": [],
-   "error": "TRXUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.2775,
+    "bottom": 0.27676,
+    "bos_at": "2026-12-23 03:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.28434,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "XLMUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XLMUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.11045,
+    "bottom": 0.10987,
+    "bos_at": "2026-12-22 20:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.11498,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "ATOMUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ATOMUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 8,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.9594,
+    "bottom": 0.9428,
+    "bos_at": "2026-12-23 04:00:00+00:00"
+   },
+   "reason": "the entry was already reached after the shift",
+   "price": 0.9526,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "ETCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ETCUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 4.74,
+    "bottom": 4.7,
+    "bos_at": "2026-12-22 21:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 4.936,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "FILUSD",
    "strategy": "B",
    "setups": [],
-   "error": "FILUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.4226,
+    "bottom": 0.4169,
+    "bos_at": "2026-12-22 20:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.4433,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "HBARUSD",
    "strategy": "B",
    "setups": [],
-   "error": "HBARUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.04406,
+    "bottom": 0.04377,
+    "bos_at": "2026-12-22 20:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.04557,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "NEARUSD",
    "strategy": "B",
    "setups": [],
-   "error": "NEARUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 2.201,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "SUIUSD",
    "strategy": "B",
    "setups": [],
-   "error": "SUIUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 0.5713,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "UNIUSD",
    "strategy": "B",
    "setups": [],
-   "error": "UNIUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 4,
+   "trend_1h": "up",
+   "reason": "the move that broke structure was not impulsive",
+   "price": 4.3573,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "APTUSD",
    "strategy": "B",
    "setups": [],
-   "error": "APTUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.3387,
+    "bottom": 0.335,
+    "bos_at": "2026-12-23 17:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.3448,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   },
   {
    "symbol": "ARBUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ARBUSD: STALE DATA. The latest candle is 196 minutes old (2026-12-23 20:45:00+00:00), so no setups are shown."
+   "step": 5,
+   "trend_1h": "up",
+   "zone_1h": {
+    "top": 0.10427,
+    "bottom": 0.1026,
+    "bos_at": "2026-12-23 17:00:00+00:00"
+   },
+   "reason": "waiting for price to come back to the 1H zone",
+   "price": 0.10708,
+   "as_of": "2026-12-24 00:00:00+00:00",
+   "note": ""
   }
  ],
  "alerts_from": [],
@@ -403,8 +1702,8 @@
     "t_stat": -8.75,
     "signals_not_filled": 0
    },
-   "tracked": 219,
-   "waiting": 4
+   "tracked": 220,
+   "waiting": 5
   },
   "A_strict": {
    "hold": {
@@ -2703,6 +4002,26 @@
  },
  "edge_signals": [],
  "ledger": [
+  {
+   "strategy": "A",
+   "symbol": "AVAXUSD",
+   "direction": "BUY",
+   "entry": 5.764,
+   "stop": 5.7387,
+   "target": 5.88,
+   "zone_far": 5.741,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-24 00:15:44.845231+00:00",
+   "status": "pending",
+   "filled_at": null,
+   "closed_at": null,
+   "r_swift": null,
+   "r_twin": null,
+   "swift_status": null,
+   "id": "7c4518"
+  },
   {
    "strategy": "A",
    "symbol": "APTUSD",
