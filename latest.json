@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-24T21:30:48+00:00",
+ "scanned_at": "2026-12-24T21:42:19+00:00",
  "results": [
   {
    "symbol": "EURUSD",
@@ -81,11 +81,11 @@
    "note": ""
   },
   {
-   "error": "XAUUSD: STALE DATA. The latest candle is 226 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown.",
+   "error": "XAUUSD: STALE DATA. The latest candle is 237 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown.",
    "symbol": "XAUUSD"
   },
   {
-   "error": "XAGUSD: STALE DATA. The latest candle is 226 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown.",
+   "error": "XAGUSD: STALE DATA. The latest candle is 237 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown.",
    "symbol": "XAGUSD"
   },
   {
@@ -1212,13 +1212,13 @@
    "symbol": "XAUUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XAUUSD: STALE DATA. The latest candle is 226 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown."
+   "error": "XAUUSD: STALE DATA. The latest candle is 237 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown."
   },
   {
    "symbol": "XAGUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XAGUSD: STALE DATA. The latest candle is 226 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown."
+   "error": "XAGUSD: STALE DATA. The latest candle is 237 minutes old (2026-12-24 12:45:00-05:00), so no setups are shown."
   },
   {
    "symbol": "BTCUSD",
