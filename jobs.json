@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-23T23:12:21+00:00",
+ "scanned_at": "2026-12-24T06:21:27+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -25,6 +25,32 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Android Personal Account Rater",
+   "company": "Turing",
+   "url": "https://himalayas.app/companies/turing/jobs/android-personal-account-rater?utm_source=api",
+   "source": "Himalayas",
+   "location": "Afghanistan, Algeria, Angola, Armenia, Azerbaijan, Bahrain, Bangladesh, Benin, Bhutan, Botswana, British Indian Ocean Territory, Brunei Darussalam, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Central African Republic, Chad, China, Comoros, Congo, Congo, The Democratic Republic of the, C\u00f4te d'Ivoire, Djibouti, Egypt, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Gabon, Gambia, Georgia, Ghana, Guinea, Guinea-Bissau, Hong Kong, India, Indonesia, Iran, Iraq, Israel, Japan, Jordan, Kazakhstan, Kenya, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Lebanon, Lesotho, Liberia, Libya, Macao, Madagascar, Malawi, Malaysia, Maldives, Mali, Mauritania, Mauritius, Mayotte, Mongolia, Morocco, Mozambique, Myanmar, Namibia, Nepal, Niger, Nigeria, Oman, Pakistan, Palestine, State of, Philippines, Qatar, Russian Federation, Rwanda, R\u00e9union, Saint Helena, Ascension and Tristan da Cunha, Sao Tome and Principe, Saudi Arabia, Senegal, Seychelles, Sierra Leone, Singapore, Somalia, South Africa, South Korea, South Sudan, Sri Lanka, Sudan, Syrian Arab Republic, Taiwan, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Tunisia, Turkey, Turkmenistan, Uganda, United Arab Emirates, Uzbekistan, Vietnam, Western Sahara, Yemen, Zambia, Zimbabwe",
+   "posted": "2026-12-23T22:27:30+00:00",
+   "tags": [
+    "Mid-level",
+    "AI-Rater",
+    "AI-Evaluation-Specialist",
+    "Data-Annotator",
+    "Data-Quality-Specialist"
+   ],
+   "group": "AI training",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'rater' in the title; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-24T06:21:27+00:00"
+  },
+  {
    "title": "Full-Time Video Editor (Remote, Overseas)",
    "company": "Awe Inspired",
    "url": "https://weworkremotely.com/remote-jobs/awe-inspired-full-time-video-editor-remote-overseas?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
@@ -45,35 +71,6 @@
    },
    "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
-  },
-  {
-   "title": "iGaming content writer - US",
-   "company": "North Star Network",
-   "url": "https://himalayas.app/companies/north-star-network/jobs/igaming-content-writer-us?utm_source=api",
-   "source": "Himalayas",
-   "location": "United States",
-   "posted": "2026-12-23T19:34:11+00:00",
-   "tags": [
-    "Mid-level",
-    "IGaming-Content-Writer",
-    "Content-Writer",
-    "SEO-Content-Writer",
-    "Sports-Betting-Writer",
-    "IGaming-Writer",
-    "Casino-Content-Writer",
-    "IGaming-Content"
-   ],
-   "group": "Generalist",
-   "score": 7,
-   "age_days": 0,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 0,
-    "fresh": 2
-   },
-   "why": "'content writer' in the title; open to Africa/EMEA/Nigeria; no entry-level signs; posted 0 days ago",
-   "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
    "title": "Video Editor",
@@ -121,6 +118,56 @@
    },
    "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 4 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
+  },
+  {
+   "title": "Humanitarian Aid Representative",
+   "company": "micro1",
+   "url": "https://himalayas.app/companies/micro1/jobs/humanitarian-aid-representative?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-24T00:20:24+00:00",
+   "tags": [
+    "Mid-level",
+    "Humanitarian-Aid-Worker",
+    "Humanitarian-Aid"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'model evaluat' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-24T06:21:27+00:00"
+  },
+  {
+   "title": "Corporate Designer - Aesthetics Specialist",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/corporate-designer-aesthetics-specialist?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-23T23:17:05+00:00",
+   "tags": [
+    "Mid-level",
+    "Corporate-Designer",
+    "Visual-Designer",
+    "Graphic-Designer",
+    "Presentation-Designer"
+   ],
+   "group": "Annotation",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'labelling' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-24T06:21:27+00:00"
   },
   {
    "title": "Freelance Writer",
@@ -202,14 +249,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 21,
+   "age_days": 22,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 21 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 22 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -224,14 +271,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 21,
+   "age_days": 22,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 21 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 22 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
