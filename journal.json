@@ -6245,6 +6245,25 @@
    "twin_status": "open",
    "filled_at": "2026-12-25 07:45:00+00:00",
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XRPUSD",
+   "direction": "BUY",
+   "entry": 0.8154,
+   "stop": 0.81243,
+   "target": 0.8236,
+   "rr": 2.08,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-25 08:15:38.728985+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.8127
   }
  ],
  "gate": [],
