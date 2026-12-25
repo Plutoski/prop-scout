@@ -5913,15 +5913,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-24 18:45:34.054162+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.063,
    "zone_far": 49867.89844,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-24 22:30:00+00:00",
    "closed_at": null
   },
   {
@@ -5982,15 +5982,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-24 20:00:40.634688+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.217,
    "zone_far": 1572.25,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-24 22:15:00+00:00",
    "closed_at": null
   },
   {
@@ -6032,8 +6032,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 48324.87891
+   "r_twin": -1.172,
+   "zone_far": 48324.87891,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -6051,8 +6055,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 457.91
+   "r_twin": -1.255,
+   "zone_far": 457.91,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -6071,7 +6079,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 2.1743
+   "zone_far": 2.1743,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -6090,7 +6102,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 4.376
+   "zone_far": 4.376,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
