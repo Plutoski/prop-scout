@@ -6816,6 +6816,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.11215999722480774
+  },
+  {
+   "strategy": "A",
+   "symbol": "XRPUSD",
+   "direction": "SELL",
+   "entry": 0.82,
+   "stop": 0.82341,
+   "target": 0.792,
+   "rr": 6.73,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-25 15:00:45.789916+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.8231
   }
  ],
  "gate": [],
