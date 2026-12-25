@@ -6263,7 +6263,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.8127
+   "zone_far": 0.8127,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -6321,6 +6325,44 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.10747
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "BUY",
+   "entry": 0.05026,
+   "stop": 0.05008,
+   "target": 0.05079,
+   "rr": 2.27,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-25 08:45:44.977466+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.0501
+  },
+  {
+   "strategy": "A",
+   "symbol": "ARBUSD",
+   "direction": "BUY",
+   "entry": 0.10886,
+   "stop": 0.10844,
+   "target": 0.1113,
+   "rr": 4.21,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-25 08:45:44.977466+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10848
   }
  ],
  "gate": [],
