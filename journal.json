@@ -7648,6 +7648,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XRPUSD",
+   "direction": "SELL",
+   "entry": 0.807,
+   "stop": 0.81096,
+   "target": 0.7924,
+   "rr": 3.03,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-26 05:15:56.658254+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.8106
   }
  ],
  "gate": [],
