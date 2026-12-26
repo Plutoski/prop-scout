@@ -7316,12 +7316,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 01:45:36.374730+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 4.4515
+   "zone_far": 4.4515,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-26 02:00:00+00:00",
+   "closed_at": null
   }
  ],
  "gate": [],
