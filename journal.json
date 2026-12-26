@@ -7828,6 +7828,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 49691.25
+  },
+  {
+   "strategy": "A",
+   "symbol": "ADAUSD",
+   "direction": "SELL",
+   "entry": 0.12747,
+   "stop": 0.12779,
+   "target": 0.12624,
+   "rr": 2.68,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-26 21:45:41.009202+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.12776
   }
  ],
  "gate": [],
