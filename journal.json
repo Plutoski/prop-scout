@@ -7707,12 +7707,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 10:15:39.119480+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 186.8
+   "zone_far": 186.8,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
