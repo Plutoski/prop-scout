@@ -7684,16 +7684,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 07:30:43.307668+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.327,
+   "r_jaybe": -1.327,
+   "r_swift": -1.327,
    "r_twin": -1.327,
    "zone_far": 5.731,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "loss",
    "filled_at": "2026-12-26 08:00:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-26 09:15:00+00:00"
   }
  ],
  "gate": [],
