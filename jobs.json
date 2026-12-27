@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-27T13:35:27+00:00",
+ "scanned_at": "2026-12-27T22:26:28+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -47,82 +47,6 @@
    "first_seen": "2026-12-22T23:17:08+00:00"
   },
   {
-   "title": "Python Coding AI Trainer",
-   "company": "Code4AI",
-   "url": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-19T19:09:12+00:00",
-   "tags": [
-    "All Other Remote"
-   ],
-   "group": "AI training",
-   "score": 7,
-   "age_days": 7,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 1
-   },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 7 days ago",
-   "first_seen": "2026-12-19T21:28:06+00:00"
-  },
-  {
-   "title": "Cyber Security Analyst | Upto $2150 Part-time",
-   "company": "Mercor",
-   "url": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
-   "source": "Himalayas",
-   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
-   "posted": "2026-12-27T11:22:43+00:00",
-   "tags": [
-    "Mid-level",
-    "Cybersecurity-Analyst",
-    "Security-Analyst",
-    "SOC-Analyst",
-    "Cybersecurity-Specialist",
-    "Information-Security-Analyst"
-   ],
-   "group": "Annotation",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'annotat' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-27T13:35:27+00:00"
-  },
-  {
-   "title": "Bilingual Content Analyst - Fully Remote | Upto $20/hr Part-time",
-   "company": "Mercor",
-   "url": "https://himalayas.app/companies/mercor/jobs/bilingual-content-analyst-fully-remote-upto-20-hr-part-time?utm_source=api",
-   "source": "Himalayas",
-   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
-   "posted": "2026-12-27T06:56:46+00:00",
-   "tags": [
-    "Entry-level",
-    "Content-Analyst",
-    "Data-Analyst",
-    "AI-Training",
-    "NLP-Data-Analyst",
-    "Annotation-Specialist"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'rlhf' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-27T13:35:27+00:00"
-  },
-  {
    "title": "Video Editor",
    "company": "Awe Inspired",
    "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
@@ -148,6 +72,28 @@
    "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
+   "title": "Python Coding AI Trainer",
+   "company": "Code4AI",
+   "url": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-19T19:09:12+00:00",
+   "tags": [
+    "All Other Remote"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 8,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 0
+   },
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 8 days ago",
+   "first_seen": "2026-12-19T21:28:06+00:00"
+  },
+  {
    "title": "Freelance Writer",
    "company": "IAPWE",
    "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
@@ -160,14 +106,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 22,
+   "age_days": 23,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 22 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 23 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -183,14 +129,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 24,
+   "age_days": 25,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 24 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 25 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -205,14 +151,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 25,
+   "age_days": 26,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 25 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 26 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
