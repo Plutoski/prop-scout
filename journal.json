@@ -7826,10 +7826,10 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": -1.13,
+   "r_twin": null,
    "zone_far": 49691.25,
    "swift_status": "pending",
-   "twin_status": "loss",
+   "twin_status": "open",
    "filled_at": null,
    "closed_at": null
   },
