@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-27T05:57:53+00:00",
+ "scanned_at": "2026-12-27T13:35:27+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -67,6 +67,60 @@
    },
    "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 7 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
+  },
+  {
+   "title": "Cyber Security Analyst | Upto $2150 Part-time",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/cyber-security-analyst-upto-2150-part-time?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-27T11:22:43+00:00",
+   "tags": [
+    "Mid-level",
+    "Cybersecurity-Analyst",
+    "Security-Analyst",
+    "SOC-Analyst",
+    "Cybersecurity-Specialist",
+    "Information-Security-Analyst"
+   ],
+   "group": "Annotation",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'annotat' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-27T13:35:27+00:00"
+  },
+  {
+   "title": "Bilingual Content Analyst - Fully Remote | Upto $20/hr Part-time",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/bilingual-content-analyst-fully-remote-upto-20-hr-part-time?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-27T06:56:46+00:00",
+   "tags": [
+    "Entry-level",
+    "Content-Analyst",
+    "Data-Analyst",
+    "AI-Training",
+    "NLP-Data-Analyst",
+    "Annotation-Specialist"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'rlhf' in the description; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-27T13:35:27+00:00"
   },
   {
    "title": "Video Editor",
