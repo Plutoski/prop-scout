@@ -7477,8 +7477,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 04:15:33.094549+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "win",
+   "r_hold": 3.731,
    "r_jaybe": 0.327,
    "r_swift": 0.327,
    "r_twin": -1.173,
@@ -7486,7 +7486,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-26 13:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-27 23:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -7638,8 +7638,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 04:30:38.439404+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "win",
+   "r_hold": 3.754,
    "r_jaybe": 0.332,
    "r_swift": 0.332,
    "r_twin": -1.168,
@@ -7647,7 +7647,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-26 13:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-27 23:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -7661,8 +7661,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-26 05:15:56.658254+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "win",
+   "r_hold": 3.524,
    "r_jaybe": 0.337,
    "r_swift": 0.337,
    "r_twin": -1.163,
@@ -7670,7 +7670,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-26 13:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-27 23:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -8512,14 +8512,14 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-27 21:00:50.450382+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 5.815,
-   "swift_status": "pending",
-   "twin_status": "pending",
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
    "filled_at": null,
    "closed_at": null
   },
@@ -8627,12 +8627,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-27 22:45:36.422426+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.5412
+   "r_twin": -1.223,
+   "zone_far": 0.5412,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
