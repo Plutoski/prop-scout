@@ -1,7 +1,10 @@
 {
- "generated": "2026-12-20T11:32:31+00:00",
+ "skipped_markets": {
+  "XAGUSD": "no usable history from the data source"
+ },
+ "generated": "2026-12-27T12:21:37+00:00",
  "data_from": "2024-12-01 00:00:00+00:00",
- "data_to": "2026-12-19 23:45:00+00:00",
+ "data_to": "2026-12-26 23:45:00+00:00",
  "markets": [
   "ADAUSD",
   "APTUSD",
@@ -36,17 +39,17 @@
  "dev_days_to": "2026-12-18",
  "strategies": {
   "A_all": {
-   "setups_found": 16380,
+   "setups_found": 16617,
    "hold": {
     "fair_test": {
-     "trades": 1405,
-     "win_rate": 0.17,
-     "avg_r": -0.151,
-     "total_r": -212.21,
+     "trades": 1419,
+     "win_rate": 0.172,
+     "avg_r": -0.142,
+     "total_r": -201.55,
      "worst_drawdown_r": -225.14,
      "worst_losing_streak": 26,
-     "t_stat": -2.08,
-     "signals_not_filled": 8809
+     "t_stat": -1.96,
+     "signals_not_filled": 8950
     },
     "dev_days": {
      "trades": 5,
@@ -67,27 +70,27 @@
       "worst_drawdown_r": -25.12,
       "worst_losing_streak": 16,
       "t_stat": -0.21,
-      "signals_not_filled": 458
+      "signals_not_filled": 469
      },
      "APTUSD": {
-      "trades": 61,
-      "win_rate": 0.164,
-      "avg_r": -0.226,
-      "total_r": -13.76,
-      "worst_drawdown_r": -19.54,
+      "trades": 62,
+      "win_rate": 0.161,
+      "avg_r": -0.242,
+      "total_r": -15.03,
+      "worst_drawdown_r": -20.54,
       "worst_losing_streak": 10,
-      "t_stat": -0.65,
-      "signals_not_filled": 379
+      "t_stat": -0.71,
+      "signals_not_filled": 382
      },
      "ARBUSD": {
-      "trades": 76,
-      "win_rate": 0.132,
-      "avg_r": -0.485,
-      "total_r": -36.85,
-      "worst_drawdown_r": -38.75,
+      "trades": 79,
+      "win_rate": 0.127,
+      "avg_r": -0.511,
+      "total_r": -40.33,
+      "worst_drawdown_r": -42.23,
       "worst_losing_streak": 15,
-      "t_stat": -2.08,
-      "signals_not_filled": 358
+      "t_stat": -2.27,
+      "signals_not_filled": 364
      },
      "ATOMUSD": {
       "trades": 36,
@@ -97,7 +100,7 @@
       "worst_drawdown_r": -14.86,
       "worst_losing_streak": 12,
       "t_stat": -0.23,
-      "signals_not_filled": 256
+      "signals_not_filled": 260
      },
      "AUDUSD": {
       "trades": 36,
@@ -107,17 +110,17 @@
       "worst_drawdown_r": -13.52,
       "worst_losing_streak": 11,
       "t_stat": -0.65,
-      "signals_not_filled": 145
+      "signals_not_filled": 144
      },
      "AVAXUSD": {
-      "trades": 55,
-      "win_rate": 0.291,
-      "avg_r": 0.774,
-      "total_r": 42.59,
+      "trades": 57,
+      "win_rate": 0.281,
+      "avg_r": 0.706,
+      "total_r": 40.22,
       "worst_drawdown_r": -11.03,
       "worst_losing_streak": 9,
-      "t_stat": 1.57,
-      "signals_not_filled": 374
+      "t_stat": 1.48,
+      "signals_not_filled": 379
      },
      "BCHUSD": {
       "trades": 63,
@@ -127,27 +130,27 @@
       "worst_drawdown_r": -24.3,
       "worst_losing_streak": 14,
       "t_stat": 0.5,
-      "signals_not_filled": 342
+      "signals_not_filled": 350
      },
      "BNBUSD": {
-      "trades": 40,
-      "win_rate": 0.125,
-      "avg_r": -0.456,
-      "total_r": -18.23,
-      "worst_drawdown_r": -29.99,
+      "trades": 42,
+      "win_rate": 0.119,
+      "avg_r": -0.494,
+      "total_r": -20.75,
+      "worst_drawdown_r": -31.2,
       "worst_losing_streak": 15,
-      "t_stat": -1.22,
-      "signals_not_filled": 239
+      "t_stat": -1.39,
+      "signals_not_filled": 248
      },
      "BTCUSD": {
       "trades": 85,
-      "win_rate": 0.153,
-      "avg_r": -0.051,
-      "total_r": -4.37,
+      "win_rate": 0.165,
+      "avg_r": 0.003,
+      "total_r": 0.24,
       "worst_drawdown_r": -24.05,
       "worst_losing_streak": 14,
-      "t_stat": -0.16,
-      "signals_not_filled": 447
+      "t_stat": 0.01,
+      "signals_not_filled": 456
      },
      "DOGEUSD": {
       "trades": 61,
@@ -157,27 +160,27 @@
       "worst_drawdown_r": -22.67,
       "worst_losing_streak": 11,
       "t_stat": -0.9,
-      "signals_not_filled": 434
+      "signals_not_filled": 442
      },
      "DOTUSD": {
-      "trades": 51,
-      "win_rate": 0.118,
-      "avg_r": -0.589,
-      "total_r": -30.05,
+      "trades": 52,
+      "win_rate": 0.135,
+      "avg_r": -0.521,
+      "total_r": -27.11,
       "worst_drawdown_r": -33.65,
       "worst_losing_streak": 17,
-      "t_stat": -2.32,
-      "signals_not_filled": 372
+      "t_stat": -2.02,
+      "signals_not_filled": 382
      },
      "ETCUSD": {
-      "trades": 36,
-      "win_rate": 0.194,
-      "avg_r": 0.761,
-      "total_r": 27.39,
+      "trades": 37,
+      "win_rate": 0.216,
+      "avg_r": 1.003,
+      "total_r": 37.12,
       "worst_drawdown_r": -10.08,
       "worst_losing_streak": 7,
-      "t_stat": 0.82,
-      "signals_not_filled": 248
+      "t_stat": 1.08,
+      "signals_not_filled": 255
      },
      "ETHUSD": {
       "trades": 41,
@@ -187,17 +190,17 @@
       "worst_drawdown_r": -24.61,
       "worst_losing_streak": 12,
       "t_stat": -2.52,
-      "signals_not_filled": 289
+      "signals_not_filled": 294
      },
      "EURUSD": {
       "trades": 44,
       "win_rate": 0.068,
-      "avg_r": -0.745,
-      "total_r": -32.8,
-      "worst_drawdown_r": -33.93,
-      "worst_losing_streak": 26,
-      "t_stat": -2.52,
-      "signals_not_filled": 219
+      "avg_r": -0.743,
+      "total_r": -32.71,
+      "worst_drawdown_r": -35.13,
+      "worst_losing_streak": 27,
+      "t_stat": -2.51,
+      "signals_not_filled": 218
      },
      "FILUSD": {
       "trades": 53,
@@ -207,7 +210,7 @@
       "worst_drawdown_r": -32.62,
       "worst_losing_streak": 21,
       "t_stat": -2.5,
-      "signals_not_filled": 346
+      "signals_not_filled": 356
      },
      "GBPUSD": {
       "trades": 30,
@@ -217,7 +220,7 @@
       "worst_drawdown_r": -8.45,
       "worst_losing_streak": 5,
       "t_stat": -0.59,
-      "signals_not_filled": 214
+      "signals_not_filled": 211
      },
      "HBARUSD": {
       "trades": 42,
@@ -227,7 +230,7 @@
       "worst_drawdown_r": -22.98,
       "worst_losing_streak": 12,
       "t_stat": -1.03,
-      "signals_not_filled": 301
+      "signals_not_filled": 305
      },
      "LINKUSD": {
       "trades": 49,
@@ -237,7 +240,7 @@
       "worst_drawdown_r": -24.31,
       "worst_losing_streak": 9,
       "t_stat": -0.45,
-      "signals_not_filled": 355
+      "signals_not_filled": 357
      },
      "LTCUSD": {
       "trades": 34,
@@ -247,7 +250,7 @@
       "worst_drawdown_r": -16.85,
       "worst_losing_streak": 12,
       "t_stat": -1.15,
-      "signals_not_filled": 315
+      "signals_not_filled": 318
      },
      "NEARUSD": {
       "trades": 69,
@@ -257,7 +260,7 @@
       "worst_drawdown_r": -49.1,
       "worst_losing_streak": 16,
       "t_stat": -3.31,
-      "signals_not_filled": 386
+      "signals_not_filled": 390
      },
      "SOLUSD": {
       "trades": 51,
@@ -267,7 +270,7 @@
       "worst_drawdown_r": -9.56,
       "worst_losing_streak": 8,
       "t_stat": 1.32,
-      "signals_not_filled": 386
+      "signals_not_filled": 398
      },
      "SUIUSD": {
       "trades": 55,
@@ -277,7 +280,7 @@
       "worst_drawdown_r": -39.33,
       "worst_losing_streak": 14,
       "t_stat": -1.16,
-      "signals_not_filled": 344
+      "signals_not_filled": 352
      },
      "TRXUSD": {
       "trades": 5,
@@ -297,37 +300,37 @@
       "worst_drawdown_r": -22.71,
       "worst_losing_streak": 12,
       "t_stat": 0.54,
-      "signals_not_filled": 398
+      "signals_not_filled": 405
      },
      "XAUUSD": {
-      "trades": 102,
-      "win_rate": 0.176,
-      "avg_r": -0.04,
-      "total_r": -4.07,
-      "worst_drawdown_r": -26.05,
+      "trades": 104,
+      "win_rate": 0.183,
+      "avg_r": -0.028,
+      "total_r": -2.93,
+      "worst_drawdown_r": -24.64,
       "worst_losing_streak": 15,
-      "t_stat": -0.16,
+      "t_stat": -0.12,
       "signals_not_filled": 368
      },
      "XLMUSD": {
-      "trades": 55,
-      "win_rate": 0.273,
-      "avg_r": 0.279,
-      "total_r": 15.32,
+      "trades": 56,
+      "win_rate": 0.268,
+      "avg_r": 0.251,
+      "total_r": 14.06,
       "worst_drawdown_r": -14.9,
       "worst_losing_streak": 8,
-      "t_stat": 0.8,
-      "signals_not_filled": 361
+      "t_stat": 0.74,
+      "signals_not_filled": 364
      },
      "XRPUSD": {
-      "trades": 45,
-      "win_rate": 0.178,
-      "avg_r": -0.344,
-      "total_r": -15.46,
+      "trades": 46,
+      "win_rate": 0.196,
+      "avg_r": -0.27,
+      "total_r": -12.42,
       "worst_drawdown_r": -21.96,
       "worst_losing_streak": 12,
-      "t_stat": -1.19,
-      "signals_not_filled": 382
+      "t_stat": -0.93,
+      "signals_not_filled": 390
      }
     },
     "by_quarter": {
@@ -343,13 +346,13 @@
      },
      "2025-Q1": {
       "trades": 178,
-      "win_rate": 0.163,
-      "avg_r": -0.088,
-      "total_r": -15.67,
-      "worst_drawdown_r": -42.12,
+      "win_rate": 0.169,
+      "avg_r": -0.068,
+      "total_r": -12.16,
+      "worst_drawdown_r": -38.6,
       "worst_losing_streak": 18,
-      "t_stat": -0.37,
-      "signals_not_filled": 1302
+      "t_stat": -0.29,
+      "signals_not_filled": 1295
      },
      "2025-Q2": {
       "trades": 180,
@@ -412,27 +415,27 @@
       "signals_not_filled": 963
      },
      "2026-Q4": {
-      "trades": 154,
-      "win_rate": 0.162,
-      "avg_r": -0.161,
-      "total_r": -24.74,
+      "trades": 168,
+      "win_rate": 0.173,
+      "avg_r": -0.105,
+      "total_r": -17.6,
       "worst_drawdown_r": -48.54,
       "worst_losing_streak": 24,
-      "t_stat": -0.76,
-      "signals_not_filled": 866
+      "t_stat": -0.51,
+      "signals_not_filled": 1014
      }
     }
    },
    "jaybe": {
     "fair_test": {
-     "trades": 1405,
+     "trades": 1419,
      "win_rate": 0.491,
-     "avg_r": -0.179,
-     "total_r": -252.09,
-     "worst_drawdown_r": -252.26,
+     "avg_r": -0.178,
+     "total_r": -253.29,
+     "worst_drawdown_r": -253.29,
      "worst_losing_streak": 11,
      "t_stat": -4.7,
-     "signals_not_filled": 8809
+     "signals_not_filled": 8950
     },
     "dev_days": {
      "trades": 5,
@@ -453,27 +456,27 @@
       "worst_drawdown_r": -24.47,
       "worst_losing_streak": 5,
       "t_stat": -1.89,
-      "signals_not_filled": 458
+      "signals_not_filled": 469
      },
      "APTUSD": {
-      "trades": 61,
-      "win_rate": 0.574,
-      "avg_r": 0.059,
-      "total_r": 3.63,
-      "worst_drawdown_r": -7.4,
+      "trades": 62,
+      "win_rate": 0.565,
+      "avg_r": 0.038,
+      "total_r": 2.36,
+      "worst_drawdown_r": -7.81,
       "worst_losing_streak": 3,
-      "t_stat": 0.29,
-      "signals_not_filled": 379
+      "t_stat": 0.19,
+      "signals_not_filled": 382
      },
      "ARBUSD": {
-      "trades": 76,
-      "win_rate": 0.487,
-      "avg_r": -0.306,
-      "total_r": -23.29,
-      "worst_drawdown_r": -29.89,
+      "trades": 79,
+      "win_rate": 0.481,
+      "avg_r": -0.32,
+      "total_r": -25.26,
+      "worst_drawdown_r": -31.54,
       "worst_losing_streak": 4,
-      "t_stat": -2.36,
-      "signals_not_filled": 358
+      "t_stat": -2.54,
+      "signals_not_filled": 364
      },
      "ATOMUSD": {
       "trades": 36,
@@ -483,7 +486,7 @@
       "worst_drawdown_r": -14.31,
       "worst_losing_streak": 8,
       "t_stat": -2.48,
-      "signals_not_filled": 256
+      "signals_not_filled": 260
      },
      "AUDUSD": {
       "trades": 36,
@@ -493,17 +496,17 @@
       "worst_drawdown_r": -12.89,
       "worst_losing_streak": 4,
       "t_stat": -1.39,
-      "signals_not_filled": 145
+      "signals_not_filled": 144
      },
      "AVAXUSD": {
-      "trades": 55,
-      "win_rate": 0.564,
-      "avg_r": 0.107,
-      "total_r": 5.89,
+      "trades": 57,
+      "win_rate": 0.561,
+      "avg_r": 0.088,
+      "total_r": 5.02,
       "worst_drawdown_r": -8.04,
       "worst_losing_streak": 5,
-      "t_stat": 0.47,
-      "signals_not_filled": 374
+      "t_stat": 0.4,
+      "signals_not_filled": 379
      },
      "BCHUSD": {
       "trades": 63,
@@ -513,27 +516,27 @@
       "worst_drawdown_r": -10.05,
       "worst_losing_streak": 7,
       "t_stat": 0.58,
-      "signals_not_filled": 342
+      "signals_not_filled": 350
      },
      "BNBUSD": {
-      "trades": 40,
-      "win_rate": 0.45,
-      "avg_r": -0.317,
-      "total_r": -12.67,
-      "worst_drawdown_r": -17.47,
+      "trades": 42,
+      "win_rate": 0.429,
+      "avg_r": -0.362,
+      "total_r": -15.2,
+      "worst_drawdown_r": -20.0,
       "worst_losing_streak": 8,
-      "t_stat": -1.45,
-      "signals_not_filled": 239
+      "t_stat": -1.72,
+      "signals_not_filled": 248
      },
      "BTCUSD": {
       "trades": 85,
-      "win_rate": 0.388,
-      "avg_r": -0.195,
-      "total_r": -16.57,
+      "win_rate": 0.4,
+      "avg_r": -0.157,
+      "total_r": -13.31,
       "worst_drawdown_r": -21.87,
       "worst_losing_streak": 7,
-      "t_stat": -1.04,
-      "signals_not_filled": 447
+      "t_stat": -0.83,
+      "signals_not_filled": 456
      },
      "DOGEUSD": {
       "trades": 61,
@@ -543,27 +546,27 @@
       "worst_drawdown_r": -14.74,
       "worst_losing_streak": 4,
       "t_stat": -0.89,
-      "signals_not_filled": 434
+      "signals_not_filled": 442
      },
      "DOTUSD": {
-      "trades": 51,
-      "win_rate": 0.412,
-      "avg_r": -0.371,
-      "total_r": -18.94,
+      "trades": 52,
+      "win_rate": 0.423,
+      "avg_r": -0.329,
+      "total_r": -17.1,
       "worst_drawdown_r": -20.22,
       "worst_losing_streak": 6,
-      "t_stat": -2.18,
-      "signals_not_filled": 372
+      "t_stat": -1.91,
+      "signals_not_filled": 382
      },
      "ETCUSD": {
-      "trades": 36,
-      "win_rate": 0.528,
-      "avg_r": 0.339,
-      "total_r": 12.19,
+      "trades": 37,
+      "win_rate": 0.541,
+      "avg_r": 0.336,
+      "total_r": 12.42,
       "worst_drawdown_r": -8.05,
       "worst_losing_streak": 2,
-      "t_stat": 0.69,
-      "signals_not_filled": 248
+      "t_stat": 0.7,
+      "signals_not_filled": 255
      },
      "ETHUSD": {
       "trades": 41,
@@ -573,17 +576,17 @@
       "worst_drawdown_r": -15.35,
       "worst_losing_streak": 5,
       "t_stat": -2.37,
-      "signals_not_filled": 289
+      "signals_not_filled": 294
      },
      "EURUSD": {
       "trades": 44,
       "win_rate": 0.386,
-      "avg_r": -0.499,
-      "total_r": -21.95,
-      "worst_drawdown_r": -21.95,
+      "avg_r": -0.497,
+      "total_r": -21.86,
+      "worst_drawdown_r": -22.93,
       "worst_losing_streak": 5,
-      "t_stat": -2.74,
-      "signals_not_filled": 219
+      "t_stat": -2.73,
+      "signals_not_filled": 218
      },
      "FILUSD": {
       "trades": 53,
@@ -593,7 +596,7 @@
       "worst_drawdown_r": -18.38,
       "worst_losing_streak": 5,
       "t_stat": -1.97,
-      "signals_not_filled": 346
+      "signals_not_filled": 356
      },
      "GBPUSD": {
       "trades": 30,
@@ -603,7 +606,7 @@
       "worst_drawdown_r": -3.52,
       "worst_losing_streak": 3,
       "t_stat": 0.38,
-      "signals_not_filled": 214
+      "signals_not_filled": 211
      },
      "HBARUSD": {
       "trades": 42,
@@ -613,7 +616,7 @@
       "worst_drawdown_r": -16.87,
       "worst_losing_streak": 3,
       "t_stat": -2.15,
-      "signals_not_filled": 301
+      "signals_not_filled": 305
      },
      "LINKUSD": {
       "trades": 49,
@@ -623,7 +626,7 @@
       "worst_drawdown_r": -18.03,
       "worst_losing_streak": 5,
       "t_stat": -1.86,
-      "signals_not_filled": 355
+      "signals_not_filled": 357
      },
      "LTCUSD": {
       "trades": 34,
@@ -633,7 +636,7 @@
       "worst_drawdown_r": -12.29,
       "worst_losing_streak": 7,
       "t_stat": -1.35,
-      "signals_not_filled": 315
+      "signals_not_filled": 318
      },
      "NEARUSD": {
       "trades": 69,
@@ -643,7 +646,7 @@
       "worst_drawdown_r": -23.05,
       "worst_losing_streak": 6,
       "t_stat": -2.74,
-      "signals_not_filled": 386
+      "signals_not_filled": 390
      },
      "SOLUSD": {
       "trades": 51,
@@ -653,7 +656,7 @@
       "worst_drawdown_r": -8.06,
       "worst_losing_streak": 5,
       "t_stat": 0.45,
-      "signals_not_filled": 386
+      "signals_not_filled": 398
      },
      "SUIUSD": {
       "trades": 55,
@@ -663,7 +666,7 @@
       "worst_drawdown_r": -16.18,
       "worst_losing_streak": 3,
       "t_stat": -1.73,
-      "signals_not_filled": 344
+      "signals_not_filled": 352
      },
      "TRXUSD": {
       "trades": 5,
@@ -683,37 +686,37 @@
       "worst_drawdown_r": -14.76,
       "worst_losing_streak": 3,
       "t_stat": 0.2,
-      "signals_not_filled": 398
+      "signals_not_filled": 405
      },
      "XAUUSD": {
-      "trades": 102,
+      "trades": 104,
       "win_rate": 0.471,
-      "avg_r": -0.097,
-      "total_r": -9.89,
+      "avg_r": -0.101,
+      "total_r": -10.52,
       "worst_drawdown_r": -13.24,
       "worst_losing_streak": 7,
-      "t_stat": -0.72,
+      "t_stat": -0.76,
       "signals_not_filled": 368
      },
      "XLMUSD": {
-      "trades": 55,
-      "win_rate": 0.455,
-      "avg_r": -0.143,
-      "total_r": -7.88,
+      "trades": 56,
+      "win_rate": 0.446,
+      "avg_r": -0.163,
+      "total_r": -9.14,
       "worst_drawdown_r": -15.93,
       "worst_losing_streak": 8,
-      "t_stat": -0.74,
-      "signals_not_filled": 361
+      "t_stat": -0.85,
+      "signals_not_filled": 364
      },
      "XRPUSD": {
-      "trades": 45,
-      "win_rate": 0.444,
-      "avg_r": -0.35,
-      "total_r": -15.76,
+      "trades": 46,
+      "win_rate": 0.457,
+      "avg_r": -0.301,
+      "total_r": -13.84,
       "worst_drawdown_r": -18.14,
       "worst_losing_streak": 4,
-      "t_stat": -2.04,
-      "signals_not_filled": 382
+      "t_stat": -1.72,
+      "signals_not_filled": 390
      }
     },
     "by_quarter": {
@@ -729,13 +732,13 @@
      },
      "2025-Q1": {
       "trades": 178,
-      "win_rate": 0.494,
-      "avg_r": -0.136,
-      "total_r": -24.17,
-      "worst_drawdown_r": -27.35,
+      "win_rate": 0.5,
+      "avg_r": -0.126,
+      "total_r": -22.43,
+      "worst_drawdown_r": -25.61,
       "worst_losing_streak": 4,
-      "t_stat": -1.14,
-      "signals_not_filled": 1302
+      "t_stat": -1.06,
+      "signals_not_filled": 1295
      },
      "2025-Q2": {
       "trades": 180,
@@ -798,14 +801,14 @@
       "signals_not_filled": 963
      },
      "2026-Q4": {
-      "trades": 154,
-      "win_rate": 0.513,
+      "trades": 168,
+      "win_rate": 0.506,
       "avg_r": -0.21,
-      "total_r": -32.35,
-      "worst_drawdown_r": -34.96,
+      "total_r": -35.29,
+      "worst_drawdown_r": -37.73,
       "worst_losing_streak": 11,
-      "t_stat": -2.08,
-      "signals_not_filled": 866
+      "t_stat": -2.16,
+      "signals_not_filled": 1014
      }
     }
    },
@@ -816,24 +819,24 @@
    },
    "verdict": {
     "best_management": "hold",
-    "fair_trades": 1405,
-    "avg_r": -0.151,
+    "fair_trades": 1419,
+    "avg_r": -0.142,
     "beats_baselines": false,
     "why": "not better than the baselines after costs"
    }
   },
   "A_strict": {
-   "setups_found": 2007,
+   "setups_found": 2047,
    "hold": {
     "fair_test": {
-     "trades": 625,
-     "win_rate": 0.142,
-     "avg_r": -0.187,
-     "total_r": -117.11,
+     "trades": 631,
+     "win_rate": 0.141,
+     "avg_r": -0.197,
+     "total_r": -124.23,
      "worst_drawdown_r": -164.81,
      "worst_losing_streak": 25,
-     "t_stat": -1.75,
-     "signals_not_filled": 1110
+     "t_stat": -1.85,
+     "signals_not_filled": 1141
     },
     "dev_days": {
      "trades": 1,
@@ -854,7 +857,7 @@
       "worst_drawdown_r": -11.61,
       "worst_losing_streak": 10,
       "t_stat": -0.77,
-      "signals_not_filled": 41
+      "signals_not_filled": 42
      },
      "APTUSD": {
       "trades": 26,
@@ -864,7 +867,7 @@
       "worst_drawdown_r": -11.89,
       "worst_losing_streak": 10,
       "t_stat": 0.14,
-      "signals_not_filled": 38
+      "signals_not_filled": 39
      },
      "ARBUSD": {
       "trades": 39,
@@ -884,7 +887,7 @@
       "worst_drawdown_r": -14.39,
       "worst_losing_streak": 12,
       "t_stat": 0.34,
-      "signals_not_filled": 34
+      "signals_not_filled": 35
      },
      "AUDUSD": {
       "trades": 12,
@@ -904,17 +907,17 @@
       "worst_drawdown_r": -14.48,
       "worst_losing_streak": 12,
       "t_stat": 0.25,
-      "signals_not_filled": 48
+      "signals_not_filled": 49
      },
      "BCHUSD": {
-      "trades": 35,
-      "win_rate": 0.143,
-      "avg_r": -0.233,
-      "total_r": -8.14,
+      "trades": 36,
+      "win_rate": 0.139,
+      "avg_r": -0.261,
+      "total_r": -9.41,
       "worst_drawdown_r": -21.39,
       "worst_losing_streak": 12,
-      "t_stat": -0.55,
-      "signals_not_filled": 60
+      "t_stat": -0.63,
+      "signals_not_filled": 61
      },
      "BNBUSD": {
       "trades": 26,
@@ -924,7 +927,7 @@
       "worst_drawdown_r": -31.8,
       "worst_losing_streak": 26,
       "t_stat": -84.15,
-      "signals_not_filled": 35
+      "signals_not_filled": 38
      },
      "BTCUSD": {
       "trades": 40,
@@ -934,7 +937,7 @@
       "worst_drawdown_r": -26.9,
       "worst_losing_streak": 23,
       "t_stat": -0.63,
-      "signals_not_filled": 70
+      "signals_not_filled": 72
      },
      "DOGEUSD": {
       "trades": 33,
@@ -944,7 +947,7 @@
       "worst_drawdown_r": -11.36,
       "worst_losing_streak": 10,
       "t_stat": -0.41,
-      "signals_not_filled": 68
+      "signals_not_filled": 71
      },
      "DOTUSD": {
       "trades": 18,
@@ -954,7 +957,7 @@
       "worst_drawdown_r": -10.33,
       "worst_losing_streak": 9,
       "t_stat": 0.59,
-      "signals_not_filled": 39
+      "signals_not_filled": 41
      },
      "ETCUSD": {
       "trades": 16,
@@ -964,7 +967,7 @@
       "worst_drawdown_r": -17.16,
       "worst_losing_streak": 14,
       "t_stat": -0.99,
-      "signals_not_filled": 25
+      "signals_not_filled": 27
      },
      "ETHUSD": {
       "trades": 21,
@@ -987,14 +990,14 @@
       "signals_not_filled": 28
      },
      "FILUSD": {
-      "trades": 17,
-      "win_rate": 0.176,
-      "avg_r": -0.133,
-      "total_r": -2.25,
+      "trades": 18,
+      "win_rate": 0.167,
+      "avg_r": -0.195,
+      "total_r": -3.51,
       "worst_drawdown_r": -11.92,
       "worst_losing_streak": 7,
-      "t_stat": -0.23,
-      "signals_not_filled": 50
+      "t_stat": -0.36,
+      "signals_not_filled": 51
      },
      "GBPUSD": {
       "trades": 13,
@@ -1014,7 +1017,7 @@
       "worst_drawdown_r": -6.04,
       "worst_losing_streak": 5,
       "t_stat": 0.5,
-      "signals_not_filled": 21
+      "signals_not_filled": 22
      },
      "LINKUSD": {
       "trades": 14,
@@ -1024,7 +1027,7 @@
       "worst_drawdown_r": -8.49,
       "worst_losing_streak": 7,
       "t_stat": -0.09,
-      "signals_not_filled": 49
+      "signals_not_filled": 51
      },
      "LTCUSD": {
       "trades": 20,
@@ -1034,7 +1037,7 @@
       "worst_drawdown_r": -11.05,
       "worst_losing_streak": 9,
       "t_stat": -0.08,
-      "signals_not_filled": 27
+      "signals_not_filled": 29
      },
      "NEARUSD": {
       "trades": 36,
@@ -1044,26 +1047,26 @@
       "worst_drawdown_r": -14.27,
       "worst_losing_streak": 12,
       "t_stat": 0.72,
-      "signals_not_filled": 34
+      "signals_not_filled": 35
      },
      "SOLUSD": {
-      "trades": 20,
-      "win_rate": 0.1,
-      "avg_r": -0.005,
-      "total_r": -0.09,
-      "worst_drawdown_r": -20.46,
-      "worst_losing_streak": 17,
-      "t_stat": -0.01,
-      "signals_not_filled": 48
+      "trades": 21,
+      "win_rate": 0.095,
+      "avg_r": -0.058,
+      "total_r": -1.23,
+      "worst_drawdown_r": -21.59,
+      "worst_losing_streak": 18,
+      "t_stat": -0.07,
+      "signals_not_filled": 50
      },
      "SUIUSD": {
-      "trades": 26,
-      "win_rate": 0.038,
-      "avg_r": -0.778,
-      "total_r": -20.23,
-      "worst_drawdown_r": -21.42,
-      "worst_losing_streak": 18,
-      "t_stat": -1.95,
+      "trades": 27,
+      "win_rate": 0.037,
+      "avg_r": -0.792,
+      "total_r": -21.4,
+      "worst_drawdown_r": -22.58,
+      "worst_losing_streak": 19,
+      "t_stat": -2.06,
       "signals_not_filled": 53
      },
      "TRXUSD": {
@@ -1084,16 +1087,16 @@
       "worst_drawdown_r": -10.8,
       "worst_losing_streak": 9,
       "t_stat": -0.27,
-      "signals_not_filled": 50
+      "signals_not_filled": 52
      },
      "XAUUSD": {
-      "trades": 28,
-      "win_rate": 0.036,
-      "avg_r": -0.875,
-      "total_r": -24.51,
+      "trades": 29,
+      "win_rate": 0.034,
+      "avg_r": -0.882,
+      "total_r": -25.57,
       "worst_drawdown_r": -26.47,
       "worst_losing_streak": 24,
-      "t_stat": -3.94,
+      "t_stat": -4.12,
       "signals_not_filled": 53
      },
      "XLMUSD": {
@@ -1107,14 +1110,14 @@
       "signals_not_filled": 39
      },
      "XRPUSD": {
-      "trades": 22,
-      "win_rate": 0.136,
-      "avg_r": -0.446,
-      "total_r": -9.81,
+      "trades": 23,
+      "win_rate": 0.13,
+      "avg_r": -0.48,
+      "total_r": -11.05,
       "worst_drawdown_r": -15.77,
       "worst_losing_streak": 11,
-      "t_stat": -1.08,
-      "signals_not_filled": 53
+      "t_stat": -1.21,
+      "signals_not_filled": 56
      }
     },
     "by_quarter": {
@@ -1199,14 +1202,14 @@
       "signals_not_filled": 116
      },
      "2026-Q4": {
-      "trades": 87,
-      "win_rate": 0.161,
-      "avg_r": -0.009,
-      "total_r": -0.75,
-      "worst_drawdown_r": -23.21,
+      "trades": 93,
+      "win_rate": 0.151,
+      "avg_r": -0.085,
+      "total_r": -7.87,
+      "worst_drawdown_r": -28.73,
       "worst_losing_streak": 15,
-      "t_stat": -0.03,
-      "signals_not_filled": 152
+      "t_stat": -0.3,
+      "signals_not_filled": 183
      }
     }
    },
@@ -11046,6 +11049,28 @@
      "score": 7
     },
     {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-18 13:30:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-18 07:45:00+00:00",
+     "symbol": "GBPUSD",
+     "direction": "SELL",
+     "rr": 6.04,
+     "score": 7
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-18 16:30:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-18 15:00:00+00:00",
+     "symbol": "GBPUSD",
+     "direction": "SELL",
+     "rr": 5.04,
+     "score": 7
+    },
+    {
      "status": "loss",
      "r": -1.273,
      "filled_at": "2026-12-19 21:30:00+00:00",
@@ -11054,6 +11079,94 @@
      "symbol": "XLMUSD",
      "direction": "SELL",
      "rr": 4.96,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.237,
+     "filled_at": "2026-12-21 20:45:00+00:00",
+     "closed_at": "2026-12-21 21:45:00+00:00",
+     "created": "2026-12-21 20:45:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "SELL",
+     "rr": 5.24,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.258,
+     "filled_at": "2026-12-21 21:00:00+00:00",
+     "closed_at": "2026-12-21 22:30:00+00:00",
+     "created": "2026-12-20 22:00:00+00:00",
+     "symbol": "FILUSD",
+     "direction": "SELL",
+     "rr": 11.06,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.056,
+     "filled_at": "2026-12-22 03:15:00+00:00",
+     "closed_at": "2026-12-22 03:15:00+00:00",
+     "created": "2026-12-22 01:15:00+00:00",
+     "symbol": "XAUUSD",
+     "direction": "SELL",
+     "rr": 3.07,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.268,
+     "filled_at": "2026-12-22 19:45:00+00:00",
+     "closed_at": "2026-12-22 19:45:00+00:00",
+     "created": "2026-12-22 16:30:00+00:00",
+     "symbol": "BCHUSD",
+     "direction": "SELL",
+     "rr": 4.57,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.133,
+     "filled_at": "2026-12-24 18:15:00+00:00",
+     "closed_at": "2026-12-24 18:30:00+00:00",
+     "created": "2026-12-24 15:15:00+00:00",
+     "symbol": "SOLUSD",
+     "direction": "BUY",
+     "rr": 4.65,
+     "score": 7
+    },
+    {
+     "status": "loss",
+     "r": -1.162,
+     "filled_at": "2026-12-24 18:15:00+00:00",
+     "closed_at": "2026-12-24 18:45:00+00:00",
+     "created": "2026-12-24 15:15:00+00:00",
+     "symbol": "SUIUSD",
+     "direction": "BUY",
+     "rr": 3.65,
+     "score": 7
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-25 22:00:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-25 13:30:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 8.63,
+     "score": 7
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-26 13:00:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-26 04:15:00+00:00",
+     "symbol": "XLMUSD",
+     "direction": "SELL",
+     "rr": 3.72,
      "score": 7
     },
     {
@@ -11512,6 +11625,17 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-24 05:45:00+00:00",
+     "symbol": "ADAUSD",
+     "direction": "BUY",
+     "rr": 5.36,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-12 03:30:00+00:00",
      "symbol": "APTUSD",
      "direction": "SELL",
@@ -11923,6 +12047,17 @@
      "symbol": "APTUSD",
      "direction": "SELL",
      "rr": 3.86,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "APTUSD",
+     "direction": "BUY",
+     "rr": 4.56,
      "score": 7
     },
     {
@@ -12795,6 +12930,17 @@
      "score": 8
     },
     {
+     "status": "expired",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 15:15:00+00:00",
+     "symbol": "ATOMUSD",
+     "direction": "SELL",
+     "rr": 5.54,
+     "score": 7
+    },
+    {
      "status": "cancelled",
      "r": null,
      "filled_at": null,
@@ -13503,6 +13649,17 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-21 11:15:00+00:00",
+     "symbol": "AVAXUSD",
+     "direction": "SELL",
+     "rr": 6.45,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-07 15:15:00+00:00",
      "symbol": "BCHUSD",
      "direction": "SELL",
@@ -14163,6 +14320,17 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-21 08:30:00+00:00",
+     "symbol": "BCHUSD",
+     "direction": "SELL",
+     "rr": 2.33,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-20 07:00:00+00:00",
      "symbol": "BNBUSD",
      "direction": "BUY",
@@ -14541,6 +14709,39 @@
      "symbol": "BNBUSD",
      "direction": "SELL",
      "rr": 5.7,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 14:30:00+00:00",
+     "symbol": "BNBUSD",
+     "direction": "SELL",
+     "rr": 2.83,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "BNBUSD",
+     "direction": "BUY",
+     "rr": 4.96,
+     "score": 7
+    },
+    {
+     "status": "expired",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 13:30:00+00:00",
+     "symbol": "BNBUSD",
+     "direction": "SELL",
+     "rr": 8.37,
      "score": 7
     },
     {
@@ -15318,6 +15519,28 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 22:00:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 3.18,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "BUY",
+     "rr": 9.42,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-05 08:30:00+00:00",
      "symbol": "DOGEUSD",
      "direction": "SELL",
@@ -16066,6 +16289,39 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 13:30:00+00:00",
+     "symbol": "DOGEUSD",
+     "direction": "BUY",
+     "rr": 3.74,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:30:00+00:00",
+     "symbol": "DOGEUSD",
+     "direction": "BUY",
+     "rr": 6.87,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "DOGEUSD",
+     "direction": "BUY",
+     "rr": 3.14,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-02-02 10:45:00+00:00",
      "symbol": "DOTUSD",
      "direction": "SELL",
@@ -16495,6 +16751,28 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 14:30:00+00:00",
+     "symbol": "DOTUSD",
+     "direction": "SELL",
+     "rr": 3.28,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-21 08:45:00+00:00",
+     "symbol": "DOTUSD",
+     "direction": "SELL",
+     "rr": 3.4,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-20 17:45:00+00:00",
      "symbol": "ETCUSD",
      "direction": "SELL",
@@ -16763,6 +17041,28 @@
      "symbol": "ETCUSD",
      "direction": "SELL",
      "rr": 3.0,
+     "score": 7
+    },
+    {
+     "status": "expired",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-21 09:00:00+00:00",
+     "symbol": "ETCUSD",
+     "direction": "SELL",
+     "rr": 9.46,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "ETCUSD",
+     "direction": "BUY",
+     "rr": 3.75,
      "score": 7
     },
     {
@@ -18141,7 +18441,7 @@
      "score": 7
     },
     {
-     "status": "pending",
+     "status": "cancelled",
      "r": null,
      "filled_at": null,
      "closed_at": null,
@@ -18750,6 +19050,17 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 14:30:00+00:00",
+     "symbol": "HBARUSD",
+     "direction": "SELL",
+     "rr": 2.18,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-07 15:15:00+00:00",
      "symbol": "LINKUSD",
      "direction": "SELL",
@@ -19289,6 +19600,28 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 14:30:00+00:00",
+     "symbol": "LINKUSD",
+     "direction": "SELL",
+     "rr": 4.56,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-26 03:15:00+00:00",
+     "symbol": "LINKUSD",
+     "direction": "SELL",
+     "rr": 3.49,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2024-12-31 08:45:00+00:00",
      "symbol": "LTCUSD",
      "direction": "BUY",
@@ -19579,6 +19912,28 @@
      "symbol": "LTCUSD",
      "direction": "SELL",
      "rr": 2.35,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 05:45:00+00:00",
+     "symbol": "LTCUSD",
+     "direction": "SELL",
+     "rr": 3.36,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 11:15:00+00:00",
+     "symbol": "LTCUSD",
+     "direction": "SELL",
+     "rr": 4.1,
      "score": 7
     },
     {
@@ -19953,6 +20308,17 @@
      "symbol": "NEARUSD",
      "direction": "SELL",
      "rr": 3.45,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 14:30:00+00:00",
+     "symbol": "NEARUSD",
+     "direction": "SELL",
+     "rr": 2.33,
      "score": 7
     },
     {
@@ -20492,6 +20858,28 @@
      "symbol": "SOLUSD",
      "direction": "SELL",
      "rr": 6.49,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-21 11:30:00+00:00",
+     "symbol": "SOLUSD",
+     "direction": "SELL",
+     "rr": 5.78,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "SOLUSD",
+     "direction": "BUY",
+     "rr": 5.76,
      "score": 7
     },
     {
@@ -21692,6 +22080,28 @@
      "direction": "SELL",
      "rr": 9.96,
      "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "UNIUSD",
+     "direction": "BUY",
+     "rr": 3.13,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-23 18:00:00+00:00",
+     "symbol": "UNIUSD",
+     "direction": "BUY",
+     "rr": 4.39,
+     "score": 7
     },
     {
      "status": "cancelled",
@@ -23287,27 +23697,60 @@
      "direction": "SELL",
      "rr": 2.1,
      "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 22:30:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "SELL",
+     "rr": 2.16,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-21 10:30:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "SELL",
+     "rr": 5.62,
+     "score": 7
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 20:45:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "BUY",
+     "rr": 11.05,
+     "score": 7
     }
    ],
    "jaybe": {
     "fair_test": {
-     "trades": 625,
-     "win_rate": 0.488,
-     "avg_r": -0.212,
-     "total_r": -132.33,
-     "worst_drawdown_r": -136.96,
+     "trades": 631,
+     "win_rate": 0.485,
+     "avg_r": -0.219,
+     "total_r": -137.94,
+     "worst_drawdown_r": -142.43,
      "worst_losing_streak": 11,
-     "t_stat": -4.01,
-     "signals_not_filled": 1110
+     "t_stat": -4.17,
+     "signals_not_filled": 1141
     },
     "dev_days": {
-     "trades": 1,
-     "win_rate": 0.0,
-     "avg_r": -1.205,
-     "total_r": -1.21,
+     "trades": 2,
+     "win_rate": 0.5,
+     "avg_r": -0.425,
+     "total_r": -0.85,
      "worst_drawdown_r": -1.21,
      "worst_losing_streak": 1,
-     "t_stat": 0.0,
+     "t_stat": -0.54,
      "signals_not_filled": 1
     },
     "by_market": {
@@ -23319,7 +23762,7 @@
       "worst_drawdown_r": -16.37,
       "worst_losing_streak": 5,
       "t_stat": -2.53,
-      "signals_not_filled": 41
+      "signals_not_filled": 42
      },
      "APTUSD": {
       "trades": 26,
@@ -23329,7 +23772,7 @@
       "worst_drawdown_r": -4.98,
       "worst_losing_streak": 2,
       "t_stat": 0.2,
-      "signals_not_filled": 38
+      "signals_not_filled": 39
      },
      "ARBUSD": {
       "trades": 39,
@@ -23349,7 +23792,7 @@
       "worst_drawdown_r": -2.78,
       "worst_losing_streak": 1,
       "t_stat": -0.08,
-      "signals_not_filled": 34
+      "signals_not_filled": 35
      },
      "AUDUSD": {
       "trades": 12,
@@ -23369,17 +23812,17 @@
       "worst_drawdown_r": -8.51,
       "worst_losing_streak": 5,
       "t_stat": -0.51,
-      "signals_not_filled": 48
+      "signals_not_filled": 49
      },
      "BCHUSD": {
-      "trades": 35,
-      "win_rate": 0.4,
-      "avg_r": -0.308,
-      "total_r": -10.77,
+      "trades": 36,
+      "win_rate": 0.389,
+      "avg_r": -0.334,
+      "total_r": -12.04,
       "worst_drawdown_r": -16.17,
       "worst_losing_streak": 5,
-      "t_stat": -1.32,
-      "signals_not_filled": 60
+      "t_stat": -1.46,
+      "signals_not_filled": 61
      },
      "BNBUSD": {
       "trades": 26,
@@ -23389,7 +23832,7 @@
       "worst_drawdown_r": -10.8,
       "worst_losing_streak": 4,
       "t_stat": -2.73,
-      "signals_not_filled": 35
+      "signals_not_filled": 38
      },
      "BTCUSD": {
       "trades": 40,
@@ -23399,7 +23842,7 @@
       "worst_drawdown_r": -18.13,
       "worst_losing_streak": 10,
       "t_stat": -1.62,
-      "signals_not_filled": 70
+      "signals_not_filled": 72
      },
      "DOGEUSD": {
       "trades": 33,
@@ -23409,7 +23852,7 @@
       "worst_drawdown_r": -6.55,
       "worst_losing_streak": 5,
       "t_stat": 0.33,
-      "signals_not_filled": 68
+      "signals_not_filled": 71
      },
      "DOTUSD": {
       "trades": 18,
@@ -23419,7 +23862,7 @@
       "worst_drawdown_r": -7.6,
       "worst_losing_streak": 4,
       "t_stat": -0.78,
-      "signals_not_filled": 39
+      "signals_not_filled": 41
      },
      "ETCUSD": {
       "trades": 16,
@@ -23429,7 +23872,7 @@
       "worst_drawdown_r": -4.9,
       "worst_losing_streak": 2,
       "t_stat": 0.35,
-      "signals_not_filled": 25
+      "signals_not_filled": 27
      },
      "ETHUSD": {
       "trades": 21,
@@ -23452,14 +23895,14 @@
       "signals_not_filled": 28
      },
      "FILUSD": {
-      "trades": 17,
-      "win_rate": 0.529,
-      "avg_r": 0.053,
-      "total_r": 0.9,
+      "trades": 18,
+      "win_rate": 0.556,
+      "avg_r": 0.064,
+      "total_r": 1.15,
       "worst_drawdown_r": -5.24,
       "worst_losing_streak": 2,
-      "t_stat": 0.15,
-      "signals_not_filled": 50
+      "t_stat": 0.18,
+      "signals_not_filled": 51
      },
      "GBPUSD": {
       "trades": 13,
@@ -23479,7 +23922,7 @@
       "worst_drawdown_r": -4.62,
       "worst_losing_streak": 3,
       "t_stat": 0.51,
-      "signals_not_filled": 21
+      "signals_not_filled": 22
      },
      "LINKUSD": {
       "trades": 14,
@@ -23489,7 +23932,7 @@
       "worst_drawdown_r": -4.59,
       "worst_losing_streak": 3,
       "t_stat": -0.71,
-      "signals_not_filled": 49
+      "signals_not_filled": 51
      },
      "LTCUSD": {
       "trades": 20,
@@ -23499,7 +23942,7 @@
       "worst_drawdown_r": -8.05,
       "worst_losing_streak": 5,
       "t_stat": -1.1,
-      "signals_not_filled": 27
+      "signals_not_filled": 29
      },
      "NEARUSD": {
       "trades": 36,
@@ -23509,26 +23952,26 @@
       "worst_drawdown_r": -5.95,
       "worst_losing_streak": 2,
       "t_stat": 0.53,
-      "signals_not_filled": 34
+      "signals_not_filled": 35
      },
      "SOLUSD": {
-      "trades": 20,
-      "win_rate": 0.6,
-      "avg_r": 0.245,
-      "total_r": 4.9,
-      "worst_drawdown_r": -6.27,
+      "trades": 21,
+      "win_rate": 0.571,
+      "avg_r": 0.179,
+      "total_r": 3.76,
+      "worst_drawdown_r": -6.8,
       "worst_losing_streak": 4,
-      "t_stat": 0.5,
-      "signals_not_filled": 48
+      "t_stat": 0.38,
+      "signals_not_filled": 50
      },
      "SUIUSD": {
-      "trades": 26,
-      "win_rate": 0.462,
-      "avg_r": -0.304,
-      "total_r": -7.89,
-      "worst_drawdown_r": -10.09,
+      "trades": 27,
+      "win_rate": 0.444,
+      "avg_r": -0.335,
+      "total_r": -9.05,
+      "worst_drawdown_r": -10.58,
       "worst_losing_streak": 2,
-      "t_stat": -1.16,
+      "t_stat": -1.32,
       "signals_not_filled": 53
      },
      "TRXUSD": {
@@ -23549,16 +23992,16 @@
       "worst_drawdown_r": -10.31,
       "worst_losing_streak": 5,
       "t_stat": -1.9,
-      "signals_not_filled": 50
+      "signals_not_filled": 52
      },
      "XAUUSD": {
-      "trades": 28,
-      "win_rate": 0.321,
-      "avg_r": -0.521,
-      "total_r": -14.58,
-      "worst_drawdown_r": -15.39,
+      "trades": 29,
+      "win_rate": 0.31,
+      "avg_r": -0.539,
+      "total_r": -15.63,
+      "worst_drawdown_r": -16.45,
       "worst_losing_streak": 7,
-      "t_stat": -2.78,
+      "t_stat": -2.97,
       "signals_not_filled": 53
      },
      "XLMUSD": {
@@ -23572,14 +24015,14 @@
       "signals_not_filled": 39
      },
      "XRPUSD": {
-      "trades": 22,
-      "win_rate": 0.364,
-      "avg_r": -0.632,
-      "total_r": -13.91,
-      "worst_drawdown_r": -13.91,
+      "trades": 23,
+      "win_rate": 0.348,
+      "avg_r": -0.659,
+      "total_r": -15.15,
+      "worst_drawdown_r": -15.15,
       "worst_losing_streak": 7,
-      "t_stat": -3.86,
-      "signals_not_filled": 53
+      "t_stat": -4.15,
+      "signals_not_filled": 56
      }
     },
     "by_quarter": {
@@ -23664,42 +24107,42 @@
       "signals_not_filled": 116
      },
      "2026-Q4": {
-      "trades": 87,
-      "win_rate": 0.494,
-      "avg_r": -0.204,
-      "total_r": -17.72,
-      "worst_drawdown_r": -23.02,
+      "trades": 93,
+      "win_rate": 0.473,
+      "avg_r": -0.251,
+      "total_r": -23.34,
+      "worst_drawdown_r": -28.5,
       "worst_losing_streak": 5,
-      "t_stat": -1.46,
-      "signals_not_filled": 152
+      "t_stat": -1.9,
+      "signals_not_filled": 183
      }
     }
    },
    "random_baseline": {
     "runs": 50,
-    "avg_r": -0.175,
-    "avg_r_best_5pct": -0.061
+    "avg_r": -0.176,
+    "avg_r_best_5pct": -0.08
    },
    "verdict": {
     "best_management": "hold",
-    "fair_trades": 625,
-    "avg_r": -0.187,
+    "fair_trades": 631,
+    "avg_r": -0.197,
     "beats_baselines": false,
     "why": "not better than the baselines after costs"
    }
   },
   "B": {
-   "setups_found": 1633,
+   "setups_found": 1660,
    "hold": {
     "fair_test": {
-     "trades": 777,
-     "win_rate": 0.208,
-     "avg_r": -0.022,
-     "total_r": -17.29,
+     "trades": 785,
+     "win_rate": 0.209,
+     "avg_r": -0.023,
+     "total_r": -17.94,
      "worst_drawdown_r": -72.0,
      "worst_losing_streak": 24,
-     "t_stat": -0.27,
-     "signals_not_filled": 579
+     "t_stat": -0.28,
+     "signals_not_filled": 594
     },
     "dev_days": {
      "trades": 1,
@@ -23720,7 +24163,7 @@
       "worst_drawdown_r": -11.76,
       "worst_losing_streak": 10,
       "t_stat": 0.51,
-      "signals_not_filled": 21
+      "signals_not_filled": 22
      },
      "APTUSD": {
       "trades": 33,
@@ -23740,17 +24183,17 @@
       "worst_drawdown_r": -6.55,
       "worst_losing_streak": 6,
       "t_stat": 0.19,
-      "signals_not_filled": 29
+      "signals_not_filled": 31
      },
      "ATOMUSD": {
-      "trades": 32,
-      "win_rate": 0.281,
-      "avg_r": 0.779,
-      "total_r": 24.94,
+      "trades": 33,
+      "win_rate": 0.273,
+      "avg_r": 0.72,
+      "total_r": 23.75,
       "worst_drawdown_r": -11.26,
       "worst_losing_streak": 10,
-      "t_stat": 1.37,
-      "signals_not_filled": 21
+      "t_stat": 1.3,
+      "signals_not_filled": 23
      },
      "AUDUSD": {
       "trades": 10,
@@ -23763,14 +24206,14 @@
       "signals_not_filled": 11
      },
      "AVAXUSD": {
-      "trades": 27,
-      "win_rate": 0.222,
-      "avg_r": 0.06,
-      "total_r": 1.63,
+      "trades": 28,
+      "win_rate": 0.214,
+      "avg_r": 0.017,
+      "total_r": 0.49,
       "worst_drawdown_r": -11.32,
       "worst_losing_streak": 10,
-      "t_stat": 0.13,
-      "signals_not_filled": 29
+      "t_stat": 0.04,
+      "signals_not_filled": 30
      },
      "BCHUSD": {
       "trades": 33,
@@ -23793,24 +24236,24 @@
       "signals_not_filled": 21
      },
      "BTCUSD": {
-      "trades": 42,
-      "win_rate": 0.19,
-      "avg_r": -0.091,
-      "total_r": -3.83,
+      "trades": 43,
+      "win_rate": 0.186,
+      "avg_r": -0.116,
+      "total_r": -4.99,
       "worst_drawdown_r": -18.4,
       "worst_losing_streak": 17,
-      "t_stat": -0.27,
-      "signals_not_filled": 21
+      "t_stat": -0.36,
+      "signals_not_filled": 23
      },
      "DOGEUSD": {
-      "trades": 32,
-      "win_rate": 0.188,
-      "avg_r": 0.062,
-      "total_r": 1.99,
-      "worst_drawdown_r": -8.35,
-      "worst_losing_streak": 5,
-      "t_stat": 0.14,
-      "signals_not_filled": 30
+      "trades": 33,
+      "win_rate": 0.182,
+      "avg_r": 0.025,
+      "total_r": 0.83,
+      "worst_drawdown_r": -9.5,
+      "worst_losing_streak": 6,
+      "t_stat": 0.06,
+      "signals_not_filled": 31
      },
      "DOTUSD": {
       "trades": 27,
@@ -23840,7 +24283,7 @@
       "worst_drawdown_r": -9.91,
       "worst_losing_streak": 8,
       "t_stat": 0.8,
-      "signals_not_filled": 26
+      "signals_not_filled": 28
      },
      "EURUSD": {
       "trades": 10,
@@ -23903,13 +24346,13 @@
       "signals_not_filled": 19
      },
      "NEARUSD": {
-      "trades": 43,
-      "win_rate": 0.14,
-      "avg_r": -0.502,
-      "total_r": -21.59,
-      "worst_drawdown_r": -22.03,
+      "trades": 44,
+      "win_rate": 0.136,
+      "avg_r": -0.516,
+      "total_r": -22.73,
+      "worst_drawdown_r": -23.16,
       "worst_losing_streak": 11,
-      "t_stat": -2.14,
+      "t_stat": -2.25,
       "signals_not_filled": 23
      },
      "SOLUSD": {
@@ -23933,13 +24376,13 @@
       "signals_not_filled": 24
      },
      "TRXUSD": {
-      "trades": 18,
-      "win_rate": 0.167,
-      "avg_r": -0.149,
-      "total_r": -2.68,
-      "worst_drawdown_r": -9.84,
+      "trades": 19,
+      "win_rate": 0.158,
+      "avg_r": -0.21,
+      "total_r": -4.0,
+      "worst_drawdown_r": -11.16,
       "worst_losing_streak": 7,
-      "t_stat": -0.25,
+      "t_stat": -0.36,
       "signals_not_filled": 17
      },
      "UNIUSD": {
@@ -23950,26 +24393,26 @@
       "worst_drawdown_r": -6.9,
       "worst_losing_streak": 6,
       "t_stat": -0.04,
-      "signals_not_filled": 24
+      "signals_not_filled": 26
      },
      "XAUUSD": {
-      "trades": 19,
-      "win_rate": 0.0,
-      "avg_r": -1.04,
-      "total_r": -19.76,
+      "trades": 20,
+      "win_rate": 0.05,
+      "avg_r": -0.835,
+      "total_r": -16.71,
       "worst_drawdown_r": -19.76,
       "worst_losing_streak": 19,
-      "t_stat": -233.5,
+      "t_stat": -4.08,
       "signals_not_filled": 9
      },
      "XLMUSD": {
-      "trades": 27,
-      "win_rate": 0.296,
-      "avg_r": 0.48,
-      "total_r": 12.96,
+      "trades": 28,
+      "win_rate": 0.321,
+      "avg_r": 0.584,
+      "total_r": 16.35,
       "worst_drawdown_r": -12.13,
       "worst_losing_streak": 8,
-      "t_stat": 0.89,
+      "t_stat": 1.1,
       "signals_not_filled": 21
      },
      "XRPUSD": {
@@ -23980,7 +24423,7 @@
       "worst_drawdown_r": -19.52,
       "worst_losing_streak": 16,
       "t_stat": -1.75,
-      "signals_not_filled": 25
+      "signals_not_filled": 27
      }
     },
     "by_quarter": {
@@ -24065,14 +24508,14 @@
       "signals_not_filled": 64
      },
      "2026-Q4": {
-      "trades": 84,
-      "win_rate": 0.214,
-      "avg_r": 0.157,
-      "total_r": 13.17,
+      "trades": 92,
+      "win_rate": 0.217,
+      "avg_r": 0.136,
+      "total_r": 12.53,
       "worst_drawdown_r": -19.71,
       "worst_losing_streak": 12,
-      "t_stat": 0.54,
-      "signals_not_filled": 60
+      "t_stat": 0.51,
+      "signals_not_filled": 75
      }
     }
    },
@@ -35639,14 +36082,135 @@
      "score": 8
     },
     {
-     "status": "open",
-     "r": null,
+     "status": "win",
+     "r": 3.395,
      "filled_at": "2026-12-19 11:00:00+00:00",
-     "closed_at": null,
+     "closed_at": "2026-12-21 01:00:00+00:00",
      "created": "2026-12-19 10:30:00+00:00",
      "symbol": "XLMUSD",
      "direction": "SELL",
      "rr": 3.18,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.141,
+     "filled_at": "2026-12-21 08:00:00+00:00",
+     "closed_at": "2026-12-21 08:15:00+00:00",
+     "created": "2026-12-21 05:00:00+00:00",
+     "symbol": "AVAXUSD",
+     "direction": "BUY",
+     "rr": 6.23,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.317,
+     "filled_at": "2026-12-21 20:30:00+00:00",
+     "closed_at": "2026-12-21 23:15:00+00:00",
+     "created": "2026-12-21 15:15:00+00:00",
+     "symbol": "TRXUSD",
+     "direction": "BUY",
+     "rr": 4.08,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.163,
+     "filled_at": "2026-12-22 20:15:00+00:00",
+     "closed_at": "2026-12-22 20:15:00+00:00",
+     "created": "2026-12-22 06:45:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 5.9,
+     "score": 8
+    },
+    {
+     "status": "win",
+     "r": 3.05,
+     "filled_at": "2026-12-23 10:00:00+00:00",
+     "closed_at": "2026-12-23 13:45:00+00:00",
+     "created": "2026-12-23 10:00:00+00:00",
+     "symbol": "XAUUSD",
+     "direction": "SELL",
+     "rr": 2.91,
+     "score": 8
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-23 16:15:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-23 16:15:00+00:00",
+     "symbol": "LINKUSD",
+     "direction": "BUY",
+     "rr": 4.89,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.187,
+     "filled_at": "2026-12-24 13:00:00+00:00",
+     "closed_at": "2026-12-24 15:00:00+00:00",
+     "created": "2026-12-24 12:00:00+00:00",
+     "symbol": "ATOMUSD",
+     "direction": "SELL",
+     "rr": 3.13,
+     "score": 8
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-24 15:00:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-24 13:15:00+00:00",
+     "symbol": "ARBUSD",
+     "direction": "SELL",
+     "rr": 8.26,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.131,
+     "filled_at": "2026-12-25 07:45:00+00:00",
+     "closed_at": "2026-12-25 08:15:00+00:00",
+     "created": "2026-12-25 07:30:00+00:00",
+     "symbol": "NEARUSD",
+     "direction": "SELL",
+     "rr": 4.15,
+     "score": 8
+    },
+    {
+     "status": "loss",
+     "r": -1.153,
+     "filled_at": "2026-12-26 02:45:00+00:00",
+     "closed_at": "2026-12-26 03:45:00+00:00",
+     "created": "2026-12-25 21:45:00+00:00",
+     "symbol": "DOGEUSD",
+     "direction": "BUY",
+     "rr": 5.07,
+     "score": 8
+    },
+    {
+     "status": "open",
+     "r": null,
+     "filled_at": "2026-12-26 07:45:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-25 21:45:00+00:00",
+     "symbol": "NEARUSD",
+     "direction": "BUY",
+     "rr": 2.72,
+     "score": 8
+    },
+    {
+     "status": "skipped_daily_limit",
+     "r": null,
+     "filled_at": "2026-12-26 13:15:00+00:00",
+     "closed_at": null,
+     "created": "2026-12-26 13:15:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "BUY",
+     "rr": 3.16,
      "score": 8
     },
     {
@@ -35878,6 +36442,17 @@
      "symbol": "ADAUSD",
      "direction": "BUY",
      "rr": 3.62,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 13:30:00+00:00",
+     "symbol": "ADAUSD",
+     "direction": "SELL",
+     "rr": 4.26,
      "score": 8
     },
     {
@@ -36387,6 +36962,28 @@
      "score": 8
     },
     {
+     "status": "expired",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 14:45:00+00:00",
+     "symbol": "ARBUSD",
+     "direction": "SELL",
+     "rr": 2.66,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-26 03:00:00+00:00",
+     "symbol": "ARBUSD",
+     "direction": "SELL",
+     "rr": 2.09,
+     "score": 8
+    },
+    {
      "status": "cancelled",
      "r": null,
      "filled_at": null,
@@ -36615,6 +37212,28 @@
      "symbol": "ATOMUSD",
      "direction": "SELL",
      "rr": 2.16,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 15:15:00+00:00",
+     "symbol": "ATOMUSD",
+     "direction": "SELL",
+     "rr": 2.12,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 09:00:00+00:00",
+     "symbol": "ATOMUSD",
+     "direction": "BUY",
+     "rr": 2.65,
      "score": 8
     },
     {
@@ -37055,6 +37674,17 @@
      "symbol": "AVAXUSD",
      "direction": "SELL",
      "rr": 4.55,
+     "score": 8
+    },
+    {
+     "status": "expired",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-23 17:45:00+00:00",
+     "symbol": "AVAXUSD",
+     "direction": "BUY",
+     "rr": 6.64,
      "score": 8
     },
     {
@@ -37788,6 +38418,39 @@
      "r": null,
      "filled_at": null,
      "closed_at": null,
+     "created": "2026-12-20 14:45:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 2.16,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 21:00:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 2.94,
+     "score": 8
+    },
+    {
+     "status": "pending",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-26 21:30:00+00:00",
+     "symbol": "BTCUSD",
+     "direction": "SELL",
+     "rr": 3.31,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
      "created": "2025-01-17 02:30:00+00:00",
      "symbol": "DOGEUSD",
      "direction": "BUY",
@@ -38111,6 +38774,17 @@
      "symbol": "DOGEUSD",
      "direction": "SELL",
      "rr": 2.35,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-25 15:15:00+00:00",
+     "symbol": "DOGEUSD",
+     "direction": "SELL",
+     "rr": 4.69,
      "score": 8
     },
     {
@@ -39013,6 +39687,28 @@
      "symbol": "ETHUSD",
      "direction": "SELL",
      "rr": 2.4,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 21:45:00+00:00",
+     "symbol": "ETHUSD",
+     "direction": "SELL",
+     "rr": 3.37,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-22 05:30:00+00:00",
+     "symbol": "ETHUSD",
+     "direction": "SELL",
+     "rr": 2.03,
      "score": 8
     },
     {
@@ -41436,6 +42132,28 @@
      "score": 8
     },
     {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 13:45:00+00:00",
+     "symbol": "UNIUSD",
+     "direction": "BUY",
+     "rr": 2.57,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-23 16:15:00+00:00",
+     "symbol": "UNIUSD",
+     "direction": "BUY",
+     "rr": 3.57,
+     "score": 8
+    },
+    {
      "status": "expired",
      "r": null,
      "filled_at": null,
@@ -42039,18 +42757,40 @@
      "direction": "BUY",
      "rr": 10.72,
      "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 14:45:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "SELL",
+     "rr": 2.3,
+     "score": 8
+    },
+    {
+     "status": "cancelled",
+     "r": null,
+     "filled_at": null,
+     "closed_at": null,
+     "created": "2026-12-20 21:00:00+00:00",
+     "symbol": "XRPUSD",
+     "direction": "SELL",
+     "rr": 2.28,
+     "score": 8
     }
    ],
    "jaybe": {
     "fair_test": {
-     "trades": 778,
-     "win_rate": 0.508,
-     "avg_r": -0.083,
-     "total_r": -64.19,
-     "worst_drawdown_r": -66.43,
+     "trades": 786,
+     "win_rate": 0.506,
+     "avg_r": -0.088,
+     "total_r": -68.94,
+     "worst_drawdown_r": -69.33,
      "worst_losing_streak": 8,
-     "t_stat": -1.85,
-     "signals_not_filled": 579
+     "t_stat": -1.98,
+     "signals_not_filled": 594
     },
     "dev_days": {
      "trades": 1,
@@ -42071,7 +42811,7 @@
       "worst_drawdown_r": -7.67,
       "worst_losing_streak": 4,
       "t_stat": 0.54,
-      "signals_not_filled": 21
+      "signals_not_filled": 22
      },
      "APTUSD": {
       "trades": 33,
@@ -42091,17 +42831,17 @@
       "worst_drawdown_r": -6.76,
       "worst_losing_streak": 3,
       "t_stat": -0.29,
-      "signals_not_filled": 29
+      "signals_not_filled": 31
      },
      "ATOMUSD": {
-      "trades": 32,
-      "win_rate": 0.531,
-      "avg_r": 0.134,
-      "total_r": 4.3,
+      "trades": 33,
+      "win_rate": 0.545,
+      "avg_r": 0.14,
+      "total_r": 4.61,
       "worst_drawdown_r": -5.99,
       "worst_losing_streak": 2,
-      "t_stat": 0.5,
-      "signals_not_filled": 21
+      "t_stat": 0.54,
+      "signals_not_filled": 23
      },
      "AUDUSD": {
       "trades": 10,
@@ -42114,14 +42854,14 @@
       "signals_not_filled": 11
      },
      "AVAXUSD": {
-      "trades": 27,
-      "win_rate": 0.519,
-      "avg_r": -0.288,
-      "total_r": -7.78,
-      "worst_drawdown_r": -8.6,
+      "trades": 28,
+      "win_rate": 0.5,
+      "avg_r": -0.319,
+      "total_r": -8.92,
+      "worst_drawdown_r": -9.74,
       "worst_losing_streak": 3,
-      "t_stat": -1.7,
-      "signals_not_filled": 29
+      "t_stat": -1.91,
+      "signals_not_filled": 30
      },
      "BCHUSD": {
       "trades": 33,
@@ -42144,24 +42884,24 @@
       "signals_not_filled": 21
      },
      "BTCUSD": {
-      "trades": 42,
-      "win_rate": 0.524,
-      "avg_r": -0.086,
-      "total_r": -3.61,
+      "trades": 43,
+      "win_rate": 0.512,
+      "avg_r": -0.111,
+      "total_r": -4.77,
       "worst_drawdown_r": -10.09,
       "worst_losing_streak": 4,
-      "t_stat": -0.5,
-      "signals_not_filled": 21
+      "t_stat": -0.65,
+      "signals_not_filled": 23
      },
      "DOGEUSD": {
-      "trades": 32,
-      "win_rate": 0.594,
-      "avg_r": -0.06,
-      "total_r": -1.91,
-      "worst_drawdown_r": -3.23,
+      "trades": 33,
+      "win_rate": 0.576,
+      "avg_r": -0.093,
+      "total_r": -3.06,
+      "worst_drawdown_r": -4.27,
       "worst_losing_streak": 3,
-      "t_stat": -0.32,
-      "signals_not_filled": 30
+      "t_stat": -0.5,
+      "signals_not_filled": 31
      },
      "DOTUSD": {
       "trades": 27,
@@ -42191,7 +42931,7 @@
       "worst_drawdown_r": -10.48,
       "worst_losing_streak": 3,
       "t_stat": -1.35,
-      "signals_not_filled": 26
+      "signals_not_filled": 28
      },
      "EURUSD": {
       "trades": 10,
@@ -42254,13 +42994,13 @@
       "signals_not_filled": 19
      },
      "NEARUSD": {
-      "trades": 43,
-      "win_rate": 0.279,
-      "avg_r": -0.455,
-      "total_r": -19.56,
-      "worst_drawdown_r": -19.56,
+      "trades": 45,
+      "win_rate": 0.289,
+      "avg_r": -0.451,
+      "total_r": -20.3,
+      "worst_drawdown_r": -20.69,
       "worst_losing_streak": 6,
-      "t_stat": -2.59,
+      "t_stat": -2.66,
       "signals_not_filled": 23
      },
      "SOLUSD": {
@@ -42284,13 +43024,13 @@
       "signals_not_filled": 24
      },
      "TRXUSD": {
-      "trades": 18,
-      "win_rate": 0.444,
-      "avg_r": -0.458,
-      "total_r": -8.25,
-      "worst_drawdown_r": -8.78,
+      "trades": 19,
+      "win_rate": 0.421,
+      "avg_r": -0.504,
+      "total_r": -9.57,
+      "worst_drawdown_r": -9.88,
       "worst_losing_streak": 3,
-      "t_stat": -1.92,
+      "t_stat": -2.18,
       "signals_not_filled": 17
      },
      "UNIUSD": {
@@ -42301,16 +43041,16 @@
       "worst_drawdown_r": -4.11,
       "worst_losing_streak": 3,
       "t_stat": 0.53,
-      "signals_not_filled": 24
+      "signals_not_filled": 26
      },
      "XAUUSD": {
-      "trades": 19,
-      "win_rate": 0.368,
-      "avg_r": -0.487,
-      "total_r": -9.26,
+      "trades": 20,
+      "win_rate": 0.4,
+      "avg_r": -0.44,
+      "total_r": -8.8,
       "worst_drawdown_r": -10.58,
       "worst_losing_streak": 5,
-      "t_stat": -2.89,
+      "t_stat": -2.64,
       "signals_not_filled": 9
      },
      "XLMUSD": {
@@ -42331,7 +43071,7 @@
       "worst_drawdown_r": -16.46,
       "worst_losing_streak": 9,
       "t_stat": -2.67,
-      "signals_not_filled": 25
+      "signals_not_filled": 27
      }
     },
     "by_quarter": {
@@ -42416,39 +43156,39 @@
       "signals_not_filled": 64
      },
      "2026-Q4": {
-      "trades": 85,
-      "win_rate": 0.506,
-      "avg_r": -0.064,
-      "total_r": -5.47,
-      "worst_drawdown_r": -17.26,
+      "trades": 93,
+      "win_rate": 0.495,
+      "avg_r": -0.11,
+      "total_r": -10.21,
+      "worst_drawdown_r": -20.16,
       "worst_losing_streak": 6,
-      "t_stat": -0.44,
-      "signals_not_filled": 60
+      "t_stat": -0.8,
+      "signals_not_filled": 75
      }
     }
    },
    "random_baseline": {
     "runs": 50,
-    "avg_r": -0.047,
-    "avg_r_best_5pct": 0.069
+    "avg_r": -0.052,
+    "avg_r_best_5pct": 0.03
    },
    "verdict": {
     "best_management": "hold",
-    "fair_trades": 777,
-    "avg_r": -0.022,
+    "fair_trades": 785,
+    "avg_r": -0.023,
     "beats_baselines": false,
     "why": "not better than the baselines after costs"
    }
   }
  },
  "trend_rule_baseline": {
-  "trades": 1428,
-  "win_rate": 0.347,
-  "avg_r": -0.026,
-  "total_r": -36.44,
+  "trades": 1442,
+  "win_rate": 0.348,
+  "avg_r": -0.021,
+  "total_r": -30.45,
   "worst_drawdown_r": -79.02,
   "worst_losing_streak": 18,
-  "t_stat": -0.67,
+  "t_stat": -0.56,
   "signals_not_filled": 0
  },
  "alerts_from": [],
