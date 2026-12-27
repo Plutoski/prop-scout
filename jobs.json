@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-26T22:00:15+00:00",
+ "scanned_at": "2026-12-27T05:57:53+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -35,41 +35,16 @@
     "Design"
    ],
    "group": "Generalist",
-   "score": 8,
-   "age_days": 3,
+   "score": 7,
+   "age_days": 4,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
-    "fresh": 2
+    "fresh": 1
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 3 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 4 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
-  },
-  {
-   "title": "Video Editor",
-   "company": "Awe Inspired",
-   "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
-   "source": "RemoteOK",
-   "location": "Remote",
-   "posted": "2026-12-22T22:51:47+00:00",
-   "tags": [
-    "design",
-    "video",
-    "social media",
-    "ecommerce"
-   ],
-   "group": "Generalist",
-   "score": 7,
-   "age_days": 3,
-   "score_parts": {
-    "role": 3,
-    "location": 1,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 3 days ago",
-   "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
    "title": "Python Coding AI Trainer",
@@ -92,6 +67,31 @@
    },
    "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 7 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
+  },
+  {
+   "title": "Video Editor",
+   "company": "Awe Inspired",
+   "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+   "source": "RemoteOK",
+   "location": "Remote",
+   "posted": "2026-12-22T22:51:47+00:00",
+   "tags": [
+    "design",
+    "video",
+    "social media",
+    "ecommerce"
+   ],
+   "group": "Generalist",
+   "score": 6,
+   "age_days": 4,
+   "score_parts": {
+    "role": 3,
+    "location": 1,
+    "level": 1,
+    "fresh": 1
+   },
+   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 4 days ago",
+   "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
    "title": "Freelance Writer",
@@ -173,14 +173,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 24,
+   "age_days": 25,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 24 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 25 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -195,14 +195,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 24,
+   "age_days": 25,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 24 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 25 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
