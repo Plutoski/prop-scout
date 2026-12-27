@@ -8029,12 +8029,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-27 08:45:39.884590+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 4.5737
+   "zone_far": 4.5737,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
