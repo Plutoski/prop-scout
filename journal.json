@@ -8246,6 +8246,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "UNIUSD",
+   "direction": "BUY",
+   "entry": 4.5803,
+   "stop": 4.56149,
+   "target": 4.6885,
+   "rr": 4.23,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-27 15:45:39.068251+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 4.5632
   }
  ],
  "gate": [],
