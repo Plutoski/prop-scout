@@ -8309,8 +8309,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 49848.98047
+   "r_twin": -1.254,
+   "zone_far": 49848.98047,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8328,8 +8332,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.7999
+   "r_twin": -1.278,
+   "zone_far": 0.7999,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8348,7 +8356,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04861
+   "zone_far": 0.04861,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8366,8 +8378,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.12553
+   "r_twin": -1.183,
+   "zone_far": 0.12553,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8386,7 +8402,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 187.64999
+   "zone_far": 187.64999,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8405,7 +8425,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 2.1928
+   "zone_far": 2.1928,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8423,8 +8447,31 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
+   "r_twin": -1.303,
+   "zone_far": 0.10328,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "BUY",
+   "entry": 49954.37891,
+   "stop": 49832.99648,
+   "target": 50654.32812,
+   "rr": 4.43,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-27 18:45:43.291403+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.10328
+   "zone_far": 49844.03125
   }
  ],
  "gate": [],
