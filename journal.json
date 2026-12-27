@@ -8443,15 +8443,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-27 18:15:50.079486+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.303,
    "zone_far": 0.10328,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-27 20:15:00+00:00",
    "closed_at": null
   },
   {
