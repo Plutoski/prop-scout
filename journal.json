@@ -8771,6 +8771,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.4291
+  },
+  {
+   "strategy": "A",
+   "symbol": "ARBUSD",
+   "direction": "SELL",
+   "entry": 0.0999,
+   "stop": 0.10033,
+   "target": 0.09803,
+   "rr": 3.19,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-28 03:15:41.020002+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10029
   }
  ],
  "gate": [],
