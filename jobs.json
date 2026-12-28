@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-27T22:26:28+00:00",
+ "scanned_at": "2026-12-28T06:54:26+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -25,6 +25,32 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Drug Discovery Scientist - PhD - AI Trainer",
+   "company": "Mercor",
+   "url": "https://himalayas.app/companies/mercor/jobs/drug-discovery-scientist-phd-ai-trainer-3562113197?utm_source=api",
+   "source": "Himalayas",
+   "location": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, C\u00f4te d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+   "posted": "2026-12-28T03:07:20+00:00",
+   "tags": [
+    "Senior",
+    "Drug-Discovery-Specialist",
+    "Research-Scientist",
+    "Medicinal-Chemistry",
+    "Pharmaceutical-Scientist"
+   ],
+   "group": "AI training",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'ai trainer' in the title; open to Africa/EMEA/Nigeria; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-28T06:54:26+00:00"
+  },
+  {
    "title": "Full-Time Video Editor (Remote, Overseas)",
    "company": "Awe Inspired",
    "url": "https://weworkremotely.com/remote-jobs/awe-inspired-full-time-video-editor-remote-overseas?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
@@ -36,14 +62,14 @@
    ],
    "group": "Generalist",
    "score": 7,
-   "age_days": 4,
+   "age_days": 5,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 4 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 5 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
   },
   {
@@ -61,14 +87,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 4,
+   "age_days": 5,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 4 days ago",
+   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 5 days ago",
    "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
@@ -173,14 +199,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 25,
+   "age_days": 26,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 25 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 26 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -195,14 +221,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 25,
+   "age_days": 26,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 25 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 26 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
