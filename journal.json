@@ -8931,7 +8931,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 59.04
+   "zone_far": 59.04,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8945,12 +8949,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 07:30:43.292556+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04771
+   "zone_far": 0.04771,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8964,12 +8972,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 07:30:43.292556+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.5263
+   "r_twin": -1.176,
+   "zone_far": 0.5263,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -8983,12 +8995,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 07:30:43.292556+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 182.24001
+   "r_twin": -1.236,
+   "zone_far": 182.24001,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9002,12 +9018,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 07:30:43.292556+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.5548
+   "r_twin": -1.302,
+   "zone_far": 0.5548,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9026,7 +9046,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.3297
+   "zone_far": 0.3297,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9122,6 +9146,44 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.09804
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOGEUSD",
+   "direction": "SELL",
+   "entry": 0.04755,
+   "stop": 0.04774,
+   "target": 0.04666,
+   "rr": 3.79,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-28 08:00:05.978963+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04772
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOTUSD",
+   "direction": "SELL",
+   "entry": 0.5236,
+   "stop": 0.52668,
+   "target": 0.5128,
+   "rr": 2.85,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-28 08:00:05.978963+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.5264
   }
  ],
  "gate": [],
