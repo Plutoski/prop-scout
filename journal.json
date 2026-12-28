@@ -9271,15 +9271,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 09:45:50.374881+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.321,
    "zone_far": 0.3226,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-28 10:30:00+00:00",
    "closed_at": null
   }
  ],
