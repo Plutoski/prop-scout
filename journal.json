@@ -9994,6 +9994,25 @@
    "twin_status": "cancelled",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XLMUSD",
+   "direction": "BUY",
+   "entry": 0.1093,
+   "stop": 0.10893,
+   "target": 0.11232,
+   "rr": 6.01,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-29 22:53:50.376545+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10896
   }
  ],
  "gate": [],
