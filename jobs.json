@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-29T07:21:51+00:00",
+ "scanned_at": "2026-12-29T20:07:51+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -47,33 +47,6 @@
    "first_seen": "2026-12-22T23:17:08+00:00"
   },
   {
-   "title": "Computational Mathematician (Lean 4)",
-   "company": "micro1",
-   "url": "https://himalayas.app/companies/micro1/jobs/computational-mathematician-lean-4?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-29T03:20:37+00:00",
-   "tags": [
-    "Mid-level",
-    "Computational-Mathematics",
-    "Mathematical-Software-Developer",
-    "Computational-Scientist",
-    "Algorithms-Developer",
-    "Programmer"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-29T07:21:51+00:00"
-  },
-  {
    "title": "$6K Monthly Customer Service Agent",
    "company": "LaBottega USA",
    "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
@@ -94,14 +67,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 5,
+   "age_days": 6,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 1,
     "fresh": 1
    },
-   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 5 days ago",
+   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
    "first_seen": "2026-12-29T07:21:51+00:00"
   },
   {
@@ -141,14 +114,14 @@
    ],
    "group": "AI training",
    "score": 6,
-   "age_days": 9,
+   "age_days": 10,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 9 days ago",
+   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 10 days ago",
    "first_seen": "2026-12-19T21:28:06+00:00"
   },
   {
@@ -164,14 +137,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 24,
+   "age_days": 25,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 24 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 25 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -187,14 +160,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 26,
+   "age_days": 27,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 26 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 27 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -209,14 +182,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 27,
+   "age_days": 28,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 27 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 28 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
