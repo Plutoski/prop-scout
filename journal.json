@@ -8880,15 +8880,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-28 07:15:36.595152+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.426,
-   "swift_status": "pending",
-   "twin_status": "pending",
-   "filled_at": null,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-29 01:15:00+00:00",
    "closed_at": null
   },
   {
@@ -9133,8 +9133,8 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-28 07:45:44.991453+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.271,
    "r_jaybe": 0.229,
    "r_swift": 0.229,
    "r_twin": -1.271,
@@ -9142,7 +9142,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-29 00:00:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-29 01:15:00+00:00"
   },
   {
    "strategy": "A",
@@ -9187,7 +9187,7 @@
    "zone_far": 0.04772,
    "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": "2026-12-29 00:00:00+00:00",
+   "filled_at": "2026-12-28 23:30:00+00:00",
    "closed_at": null
   },
   {
@@ -9626,6 +9626,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "BCHUSD",
+   "direction": "BUY",
+   "entry": 183.86,
+   "stop": 183.013,
+   "target": 186.64,
+   "rr": 2.52,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-29 01:30:49.571411+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 183.09
   }
  ],
  "gate": [],
