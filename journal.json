@@ -9846,16 +9846,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 11:00:50.480531+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.292,
+   "r_jaybe": -1.292,
+   "r_swift": -1.292,
    "r_twin": -1.292,
    "zone_far": 0.914,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "loss",
    "filled_at": "2026-12-29 12:30:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-29 13:15:00+00:00"
   },
   {
    "strategy": "A",
@@ -9879,6 +9879,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XRPUSD",
+   "direction": "SELL",
+   "entry": 0.7583,
+   "stop": 0.76116,
+   "target": 0.7475,
+   "rr": 2.94,
+   "score": 2,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-29 13:30:47.184251+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.7609
   }
  ],
  "gate": [],
