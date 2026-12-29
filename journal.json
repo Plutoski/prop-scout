@@ -9984,12 +9984,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 20:30:40.564840+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 40.178
+   "zone_far": 40.178,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
