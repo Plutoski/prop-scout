@@ -9777,15 +9777,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 08:15:42.275766+00:00",
-   "status": "open",
+   "status": "pending",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 48879.16016,
-   "swift_status": "open",
-   "twin_status": "open",
-   "filled_at": "2026-12-29 08:30:00+00:00",
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
    "closed_at": null
   },
   {
@@ -9915,12 +9915,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-29 16:30:48.050177+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 1.27975
+   "zone_far": 1.27975,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
