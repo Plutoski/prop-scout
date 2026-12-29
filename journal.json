@@ -9971,6 +9971,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "LTCUSD",
+   "direction": "SELL",
+   "entry": 40.016,
+   "stop": 40.1942,
+   "target": 39.49,
+   "rr": 2.23,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-29 20:30:40.564840+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 40.178
   }
  ],
  "gate": [],
