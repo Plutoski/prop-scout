@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-29T08:45:45+00:00",
+ "scanned_at": "2026-12-29T08:52:24+00:00",
  "results": [
   {
    "symbol": "EURUSD",
@@ -54,11 +54,11 @@
   },
   {
    "symbol": "XAUUSD",
-   "price": 3632.30005,
+   "price": 3636.3999,
    "as_of": "2026-12-29 03:30:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 3638.3999,
-   "4h_swing_low_below": 3613.1001,
+   "4h_swing_low_below": 3634.6001,
    "1h_sweep": {
     "type": "swept_low",
     "level": 3621.3999,
@@ -71,7 +71,7 @@
   },
   {
    "symbol": "XAGUSD",
-   "price": 42.965,
+   "price": 43.165,
    "as_of": "2026-12-29 03:30:00-05:00",
    "daily_trend": "down",
    "4h_swing_high_above": 43.175,
@@ -103,7 +103,7 @@
      "why": "daily trend down; no 1H sweep yet; fresh 15m supply zone, move 2.1x average; RR 3.2 after costs",
      "zone_formed": "2026-12-21 00:00:00-05:00",
      "zone_far": 43.61,
-     "distance_in_daily_ranges": 0.79,
+     "distance_in_daily_ranges": 0.49,
      "tp1": 43.379,
      "entry_zone": [
       43.5,
@@ -1156,7 +1156,7 @@
     "bos_at": "2026-12-23 21:00:00-05:00"
    },
    "reason": "A+ setup: all 8 steps passed",
-   "price": 3632.30005,
+   "price": 3636.3999,
    "as_of": "2026-12-29 03:30:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
@@ -1172,7 +1172,7 @@
     "bos_at": "2026-12-28 02:00:00-05:00"
    },
    "reason": "the 15m shift left no fair value gap",
-   "price": 42.965,
+   "price": 43.165,
    "as_of": "2026-12-29 03:30:00-05:00",
    "note": "gold/silver are futures prices, slightly above spot"
   },
