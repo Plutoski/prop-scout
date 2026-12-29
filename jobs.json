@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-28T22:40:39+00:00",
+ "scanned_at": "2026-12-29T07:21:51+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -36,15 +36,73 @@
    ],
    "group": "Generalist",
    "score": 7,
-   "age_days": 5,
+   "age_days": 6,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 5 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 6 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
+  },
+  {
+   "title": "Computational Mathematician (Lean 4)",
+   "company": "micro1",
+   "url": "https://himalayas.app/companies/micro1/jobs/computational-mathematician-lean-4?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-29T03:20:37+00:00",
+   "tags": [
+    "Mid-level",
+    "Computational-Mathematics",
+    "Mathematical-Software-Developer",
+    "Computational-Scientist",
+    "Algorithms-Developer",
+    "Programmer"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-29T07:21:51+00:00"
+  },
+  {
+   "title": "$6K Monthly Customer Service Agent",
+   "company": "LaBottega USA",
+   "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
+   "source": "RemoteOK",
+   "location": "Remote",
+   "posted": "2026-12-23T16:19:41+00:00",
+   "tags": [
+    "customer support",
+    "sales",
+    "virtual assistant",
+    "admin",
+    "marketing",
+    "finance",
+    "exec",
+    "full time",
+    "accounting",
+    "front end"
+   ],
+   "group": "Generalist",
+   "score": 6,
+   "age_days": 5,
+   "score_parts": {
+    "role": 3,
+    "location": 1,
+    "level": 1,
+    "fresh": 1
+   },
+   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 5 days ago",
+   "first_seen": "2026-12-29T07:21:51+00:00"
   },
   {
    "title": "Video Editor",
@@ -61,14 +119,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 5,
+   "age_days": 6,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 5 days ago",
+   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
    "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
@@ -173,14 +231,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 26,
+   "age_days": 27,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 26 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 27 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -195,14 +253,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 26,
+   "age_days": 27,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 26 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 27 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
