@@ -9141,7 +9141,7 @@
    "zone_far": 0.4235,
    "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": "2026-12-29 00:00:00+00:00",
+   "filled_at": "2026-12-29 00:15:00+00:00",
    "closed_at": null
   },
   {
@@ -9363,15 +9363,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 00:15:57.112329+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.513,
-   "swift_status": "pending",
-   "twin_status": "pending",
-   "filled_at": null,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-29 00:45:00+00:00",
    "closed_at": null
   },
   {
@@ -9390,8 +9390,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 48576.57812
+   "r_twin": -1.17,
+   "zone_far": 48576.57812,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9405,12 +9409,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 00:30:44.241837+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 180.42
+   "r_twin": -1.157,
+   "zone_far": 180.42,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9428,8 +9436,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 2.1442
+   "r_twin": -1.233,
+   "zone_far": 2.1442,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -9447,8 +9459,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.097
+   "r_twin": -1.285,
+   "zone_far": 0.097,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
