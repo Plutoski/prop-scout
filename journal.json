@@ -11006,6 +11006,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "B",
+   "symbol": "BNBUSD",
+   "direction": "BUY",
+   "entry": 455.28,
+   "stop": 453.23578,
+   "target": 462.39001,
+   "rr": 2.8,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-30 21:30:57.421287+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 453.6000061035156
   }
  ],
  "gate": [],
