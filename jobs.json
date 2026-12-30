@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-30T06:46:47+00:00",
+ "scanned_at": "2026-12-30T19:42:37+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -25,6 +25,28 @@
  "strong_score": 6,
  "jobs": [
   {
+   "title": "Basque (Euskara) & English | Remote Customer Support | Phone & Email",
+   "company": "Modsquad",
+   "url": "https://weworkremotely.com/remote-jobs/modsquad-basque-euskara-english-remote-customer-support-phone-email?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
+   "source": "We Work Remotely",
+   "location": "Anywhere in the World",
+   "posted": "2026-12-30T19:11:10+00:00",
+   "tags": [
+    "Customer Support"
+   ],
+   "group": "Generalist",
+   "score": 8,
+   "age_days": 0,
+   "score_parts": {
+    "role": 3,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-30T19:42:37+00:00"
+  },
+  {
    "title": "Full-Time Video Editor (Remote, Overseas)",
    "company": "Awe Inspired",
    "url": "https://weworkremotely.com/remote-jobs/awe-inspired-full-time-video-editor-remote-overseas?utm_source=rss&utm_medium=feed&utm_campaign=remote-design-jobs",
@@ -47,73 +69,6 @@
    "first_seen": "2026-12-22T23:17:08+00:00"
   },
   {
-   "title": "Science Expert - AI Research Project",
-   "company": "G2i Inc.",
-   "url": "https://himalayas.app/companies/g2i-inc/jobs/science-expert-ai-research-project?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-30T03:35:15+00:00",
-   "tags": [
-    "Senior",
-    "Science-Expert",
-    "AI-Research-Science",
-    "Scientific-AI-Specialist",
-    "AI-For-Scientific-Research",
-    "Research-AI-Scientist",
-    "AI-Science",
-    "AI-For-Science",
-    "AI-Scientist",
-    "AI-Research-Scientist",
-    "AI-Research",
-    "Research-Scientist"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-30T06:46:47+00:00"
-  },
-  {
-   "title": "Computational Chemistry & Materials Expert - AI Research Project",
-   "company": "G2i Inc.",
-   "url": "https://himalayas.app/companies/g2i-inc/jobs/computational-chemistry-materials-expert-ai-research-project?utm_source=api",
-   "source": "Himalayas",
-   "location": "Worldwide",
-   "posted": "2026-12-30T03:05:09+00:00",
-   "tags": [
-    "Senior",
-    "Chemistry-AI-Researcher",
-    "AI-For-Chemistry",
-    "Computational-Materials-Scientist",
-    "Computational-Chemistry-Specialist",
-    "Computational-Chemistry",
-    "Computational-Chemistry-Data-Scientist",
-    "Cheminformatics-Research",
-    "Computational-Chemist",
-    "AI-For-Materials",
-    "Materials-Scientist",
-    "AI-Research",
-    "AI-Scientist"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 0,
-   "score_parts": {
-    "role": 1,
-    "location": 2,
-    "level": 1,
-    "fresh": 2
-   },
-   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
-   "first_seen": "2026-12-30T06:46:47+00:00"
-  },
-  {
    "title": "$6K Monthly Customer Service Agent",
    "company": "LaBottega USA",
    "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
@@ -134,14 +89,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 6,
+   "age_days": 7,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 1,
     "fresh": 1
    },
-   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
+   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 7 days ago",
    "first_seen": "2026-12-29T07:21:51+00:00"
   },
   {
@@ -170,28 +125,6 @@
    "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
-   "title": "Python Coding AI Trainer",
-   "company": "Code4AI",
-   "url": "https://weworkremotely.com/remote-jobs/code4ai-python-coding-ai-trainer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-19T19:09:12+00:00",
-   "tags": [
-    "All Other Remote"
-   ],
-   "group": "AI training",
-   "score": 6,
-   "age_days": 10,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 0
-   },
-   "why": "'ai trainer' in the title; remote worldwide; entry-level / flexible signs; posted 10 days ago",
-   "first_seen": "2026-12-19T21:28:06+00:00"
-  },
-  {
    "title": "Freelance Writer",
    "company": "IAPWE",
    "url": "https://remotive.com/remote-jobs/writing/freelance-writer-1185979",
@@ -204,14 +137,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 25,
+   "age_days": 26,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 25 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 26 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -257,50 +190,6 @@
     "fresh": 0
    },
    "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 28 days ago",
-   "first_seen": "2026-12-18T01:26:00+00:00"
-  },
-  {
-   "title": "Copy Writer",
-   "company": "Contra",
-   "url": "https://weworkremotely.com/remote-jobs/contra-copy-writer?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-01T23:45:59+00:00",
-   "tags": [
-    "All Other Remote"
-   ],
-   "group": "Generalist",
-   "score": 5,
-   "age_days": 28,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 0,
-    "fresh": 0
-   },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 28 days ago",
-   "first_seen": "2026-12-18T01:26:00+00:00"
-  },
-  {
-   "title": "Content writer",
-   "company": "Contra",
-   "url": "https://weworkremotely.com/remote-jobs/contra-content-writer-2?utm_source=rss&utm_medium=feed&utm_campaign=all-other-remote-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-01T23:44:56+00:00",
-   "tags": [
-    "All Other Remote"
-   ],
-   "group": "Generalist",
-   "score": 5,
-   "age_days": 28,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 0,
-    "fresh": 0
-   },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 28 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
