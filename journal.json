@@ -10126,8 +10126,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 1.06803
+   "r_twin": -1.089,
+   "zone_far": 1.06803,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -10145,8 +10149,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 2.3023
+   "r_twin": -1.111,
+   "zone_far": 2.3023,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
