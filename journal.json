@@ -10214,8 +10214,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-30 05:30:52.572040+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.287,
    "r_jaybe": 0.213,
    "r_swift": 0.213,
    "r_twin": -1.287,
@@ -10223,7 +10223,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2026-12-30 15:30:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-30 16:00:00+00:00"
   },
   {
    "strategy": "A",
