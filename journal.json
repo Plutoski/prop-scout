@@ -10559,14 +10559,14 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-30 05:45:37.999774+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 4.5178,
-   "swift_status": "pending",
-   "twin_status": "pending",
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
    "filled_at": null,
    "closed_at": null
   },
@@ -10794,7 +10794,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.4512
+   "zone_far": 0.4512,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
