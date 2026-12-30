@@ -10960,6 +10960,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "SUIUSD",
+   "direction": "SELL",
+   "entry": 0.5438,
+   "stop": 0.54578,
+   "target": 0.532,
+   "rr": 4.23,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2026-12-30 19:15:43.418194+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.5456
   }
  ],
  "gate": [],
