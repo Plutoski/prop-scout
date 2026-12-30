@@ -10076,12 +10076,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-30 01:00:47.361589+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.6493085026741028
+   "zone_far": 0.6493085026741028,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-30 01:15:00+00:00",
+   "closed_at": null
   },
   {
    "strategy": "A",
