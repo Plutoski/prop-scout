@@ -9501,8 +9501,8 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-29 00:45:45.744600+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "win",
+   "r_hold": 6.615,
    "r_jaybe": 0.354,
    "r_swift": 0.354,
    "r_twin": 0.354,
@@ -9510,7 +9510,7 @@
    "swift_status": "half_win",
    "twin_status": "half_win",
    "filled_at": "2026-12-29 01:00:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-30 08:30:00+00:00"
   },
   {
    "strategy": "A",
@@ -10611,6 +10611,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.3284
+  },
+  {
+   "strategy": "A",
+   "symbol": "XLMUSD",
+   "direction": "BUY",
+   "entry": 0.10948,
+   "stop": 0.10908,
+   "target": 0.11232,
+   "rr": 5.39,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-30 08:45:46.034143+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10912
   }
  ],
  "gate": [],
