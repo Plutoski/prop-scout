@@ -10950,15 +10950,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-30 18:15:36.305730+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.262,
    "zone_far": 0.10765,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2026-12-30 21:45:00+00:00",
    "closed_at": null
   },
   {
@@ -11023,8 +11023,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 453.6000061035156
+   "r_twin": -1.178,
+   "zone_far": 453.6000061035156,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "B",
