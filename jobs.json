@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-29T20:07:51+00:00",
+ "scanned_at": "2026-12-30T06:46:47+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -36,15 +36,82 @@
    ],
    "group": "Generalist",
    "score": 7,
-   "age_days": 6,
+   "age_days": 7,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 6 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 7 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
+  },
+  {
+   "title": "Science Expert - AI Research Project",
+   "company": "G2i Inc.",
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/science-expert-ai-research-project?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-30T03:35:15+00:00",
+   "tags": [
+    "Senior",
+    "Science-Expert",
+    "AI-Research-Science",
+    "Scientific-AI-Specialist",
+    "AI-For-Scientific-Research",
+    "Research-AI-Scientist",
+    "AI-Science",
+    "AI-For-Science",
+    "AI-Scientist",
+    "AI-Research-Scientist",
+    "AI-Research",
+    "Research-Scientist"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-30T06:46:47+00:00"
+  },
+  {
+   "title": "Computational Chemistry & Materials Expert - AI Research Project",
+   "company": "G2i Inc.",
+   "url": "https://himalayas.app/companies/g2i-inc/jobs/computational-chemistry-materials-expert-ai-research-project?utm_source=api",
+   "source": "Himalayas",
+   "location": "Worldwide",
+   "posted": "2026-12-30T03:05:09+00:00",
+   "tags": [
+    "Senior",
+    "Chemistry-AI-Researcher",
+    "AI-For-Chemistry",
+    "Computational-Materials-Scientist",
+    "Computational-Chemistry-Specialist",
+    "Computational-Chemistry",
+    "Computational-Chemistry-Data-Scientist",
+    "Cheminformatics-Research",
+    "Computational-Chemist",
+    "AI-For-Materials",
+    "Materials-Scientist",
+    "AI-Research",
+    "AI-Scientist"
+   ],
+   "group": "AI training",
+   "score": 6,
+   "age_days": 0,
+   "score_parts": {
+    "role": 1,
+    "location": 2,
+    "level": 1,
+    "fresh": 2
+   },
+   "why": "'ai training' in the description; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "first_seen": "2026-12-30T06:46:47+00:00"
   },
   {
    "title": "$6K Monthly Customer Service Agent",
@@ -92,14 +159,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 6,
+   "age_days": 7,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 1,
     "fresh": 1
    },
-   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 6 days ago",
+   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 7 days ago",
    "first_seen": "2026-12-23T23:12:21+00:00"
   },
   {
@@ -204,14 +271,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 27,
+   "age_days": 28,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 27 days ago",
+   "why": "'writer' in the title; remote worldwide; no entry-level signs; posted 28 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -226,14 +293,14 @@
    ],
    "group": "Generalist",
    "score": 5,
-   "age_days": 27,
+   "age_days": 28,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 0,
     "fresh": 0
    },
-   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 27 days ago",
+   "why": "'content writer' in the title; remote worldwide; no entry-level signs; posted 28 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   }
  ]
