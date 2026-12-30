@@ -11069,8 +11069,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 454.39999
+   "r_twin": -1.207,
+   "zone_far": 454.39999,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11088,8 +11092,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 4.583
+   "r_twin": -1.18,
+   "zone_far": 4.583,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11108,7 +11116,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.3201
+   "zone_far": 0.3201,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11127,7 +11139,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.09385
+   "zone_far": 0.09385,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "B",
@@ -11146,7 +11162,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.8945000171661377
+   "zone_far": 0.8945000171661377,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11204,6 +11224,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.095
+  },
+  {
+   "strategy": "A",
+   "symbol": "APTUSD",
+   "direction": "BUY",
+   "entry": 0.3243,
+   "stop": 0.32188,
+   "target": 0.331,
+   "rr": 2.25,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-30 22:45:41.549207+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.3221
   }
  ],
  "gate": [],
