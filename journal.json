@@ -10812,12 +10812,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-30 14:30:39.901699+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.10943
+   "zone_far": 0.10943,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2026-12-30 14:45:00+00:00",
+   "closed_at": null
   }
  ],
  "gate": [],
