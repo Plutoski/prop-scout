@@ -12225,6 +12225,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "LINKUSD",
+   "direction": "SELL",
+   "entry": 7.893,
+   "stop": 7.9414,
+   "target": 7.748,
+   "rr": 2.44,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 07:00:44.445481+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 7.937
   }
  ],
  "gate": [],
