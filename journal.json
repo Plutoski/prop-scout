@@ -11709,16 +11709,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 01:30:59.839158+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.143,
+   "r_jaybe": -1.143,
+   "r_swift": -1.143,
    "r_twin": null,
    "zone_far": 0.7636,
-   "swift_status": "open",
+   "swift_status": "loss",
    "twin_status": "open",
    "filled_at": "2026-12-31 01:45:00+00:00",
-   "closed_at": null
+   "closed_at": "2026-12-31 07:00:00+00:00"
   },
   {
    "strategy": "A",
