@@ -1,16 +1,16 @@
 {
- "scanned_at": "2026-12-31T00:00:46+00:00",
+ "scanned_at": "2026-12-31T00:04:03+00:00",
  "results": [
   {
-   "error": "EURUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "EURUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "EURUSD"
   },
   {
-   "error": "GBPUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "GBPUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "GBPUSD"
   },
   {
-   "error": "AUDUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "AUDUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "AUDUSD"
   },
   {
@@ -40,95 +40,95 @@
    "note": "gold/silver are futures prices, slightly above spot"
   },
   {
-   "error": "BTCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "BTCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "BTCUSD"
   },
   {
-   "error": "ETHUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "ETHUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "ETHUSD"
   },
   {
-   "error": "SOLUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "SOLUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "SOLUSD"
   },
   {
-   "error": "XRPUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "XRPUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "XRPUSD"
   },
   {
-   "error": "BNBUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "BNBUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "BNBUSD"
   },
   {
-   "error": "DOGEUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "DOGEUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "DOGEUSD"
   },
   {
-   "error": "ADAUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "ADAUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "ADAUSD"
   },
   {
-   "error": "LTCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "LTCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "LTCUSD"
   },
   {
-   "error": "LINKUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "LINKUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "LINKUSD"
   },
   {
-   "error": "AVAXUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "AVAXUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "AVAXUSD"
   },
   {
-   "error": "DOTUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "DOTUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "DOTUSD"
   },
   {
-   "error": "BCHUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "BCHUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "BCHUSD"
   },
   {
-   "error": "TRXUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "TRXUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "TRXUSD"
   },
   {
-   "error": "XLMUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "XLMUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "XLMUSD"
   },
   {
-   "error": "ATOMUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "ATOMUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "ATOMUSD"
   },
   {
-   "error": "ETCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "ETCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "ETCUSD"
   },
   {
-   "error": "FILUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "FILUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "FILUSD"
   },
   {
-   "error": "HBARUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "HBARUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "HBARUSD"
   },
   {
-   "error": "NEARUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "NEARUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "NEARUSD"
   },
   {
-   "error": "SUIUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "SUIUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "SUIUSD"
   },
   {
-   "error": "UNIUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "UNIUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "UNIUSD"
   },
   {
-   "error": "APTUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "APTUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "APTUSD"
   },
   {
-   "error": "ARBUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
+   "error": "ARBUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown.",
    "symbol": "ARBUSD"
   }
  ],
@@ -137,19 +137,19 @@
    "symbol": "EURUSD",
    "strategy": "B",
    "setups": [],
-   "error": "EURUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "EURUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "GBPUSD",
    "strategy": "B",
    "setups": [],
-   "error": "GBPUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "GBPUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "AUDUSD",
    "strategy": "B",
    "setups": [],
-   "error": "AUDUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "AUDUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "XAUUSD",
@@ -187,139 +187,139 @@
    "symbol": "BTCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BTCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "BTCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "ETHUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ETHUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "ETHUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "SOLUSD",
    "strategy": "B",
    "setups": [],
-   "error": "SOLUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "SOLUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "XRPUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XRPUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "XRPUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "BNBUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BNBUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "BNBUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "DOGEUSD",
    "strategy": "B",
    "setups": [],
-   "error": "DOGEUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "DOGEUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "ADAUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ADAUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "ADAUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "LTCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "LTCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "LTCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "LINKUSD",
    "strategy": "B",
    "setups": [],
-   "error": "LINKUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "LINKUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "AVAXUSD",
    "strategy": "B",
    "setups": [],
-   "error": "AVAXUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "AVAXUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "DOTUSD",
    "strategy": "B",
    "setups": [],
-   "error": "DOTUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "DOTUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "BCHUSD",
    "strategy": "B",
    "setups": [],
-   "error": "BCHUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "BCHUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "TRXUSD",
    "strategy": "B",
    "setups": [],
-   "error": "TRXUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "TRXUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "XLMUSD",
    "strategy": "B",
    "setups": [],
-   "error": "XLMUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "XLMUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "ATOMUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ATOMUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "ATOMUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "ETCUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ETCUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "ETCUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "FILUSD",
    "strategy": "B",
    "setups": [],
-   "error": "FILUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "FILUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "HBARUSD",
    "strategy": "B",
    "setups": [],
-   "error": "HBARUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "HBARUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "NEARUSD",
    "strategy": "B",
    "setups": [],
-   "error": "NEARUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "NEARUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "SUIUSD",
    "strategy": "B",
    "setups": [],
-   "error": "SUIUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "SUIUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "UNIUSD",
    "strategy": "B",
    "setups": [],
-   "error": "UNIUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "UNIUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "APTUSD",
    "strategy": "B",
    "setups": [],
-   "error": "APTUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "APTUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   },
   {
    "symbol": "ARBUSD",
    "strategy": "B",
    "setups": [],
-   "error": "ARBUSD: STALE DATA. The latest candle is 211 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
+   "error": "ARBUSD: STALE DATA. The latest candle is 214 minutes old (2026-12-30 20:30:00+00:00), so no setups are shown."
   }
  ],
  "alerts_from": [],
