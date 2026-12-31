@@ -12583,12 +12583,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 16:15:41.305991+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04731
+   "zone_far": 0.04731,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -12602,12 +12606,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 16:15:41.305991+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.12814
+   "zone_far": 0.12814,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -12625,8 +12633,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 4.9444
+   "r_twin": -1.133,
+   "zone_far": 4.9444,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -12665,6 +12677,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.10842
+  },
+  {
+   "strategy": "A",
+   "symbol": "NEARUSD",
+   "direction": "SELL",
+   "entry": 2.5746,
+   "stop": 2.59913,
+   "target": 2.5068,
+   "rr": 2.34,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 16:45:47.508942+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 2.5969
   }
  ],
  "gate": [],
