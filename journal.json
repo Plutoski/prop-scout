@@ -12271,6 +12271,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "DOTUSD",
+   "direction": "BUY",
+   "entry": 0.5461,
+   "stop": 0.54412,
+   "target": 0.554,
+   "rr": 2.91,
+   "score": 2,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 09:15:40.138244+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.5443
   }
  ],
  "gate": [],
