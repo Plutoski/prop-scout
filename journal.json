@@ -11295,12 +11295,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 00:15:40.787445+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.12316
+   "zone_far": 0.12316,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
