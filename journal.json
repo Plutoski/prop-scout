@@ -12765,6 +12765,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 7.618
+  },
+  {
+   "strategy": "A",
+   "symbol": "NEARUSD",
+   "direction": "SELL",
+   "entry": 2.5758,
+   "stop": 2.59901,
+   "target": 2.5058,
+   "rr": 2.54,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 17:30:44.156064+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 2.5969
   }
  ],
  "gate": [],
