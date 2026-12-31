@@ -11809,7 +11809,7 @@
    "zone_far": 0.13139,
    "swift_status": "open",
    "twin_status": "open",
-   "filled_at": "2026-12-31 13:00:00+00:00",
+   "filled_at": "2026-12-31 13:45:00+00:00",
    "closed_at": null
   },
   {
@@ -12353,16 +12353,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 11:30:42.313941+00:00",
-   "status": "pending",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
+   "status": "loss",
+   "r_hold": -1.08,
+   "r_jaybe": -1.08,
+   "r_swift": -1.08,
    "r_twin": -1.08,
    "zone_far": 3579.0,
-   "swift_status": "pending",
+   "swift_status": "loss",
    "twin_status": "loss",
-   "filled_at": null,
-   "closed_at": null
+   "filled_at": "2026-12-31 13:30:00+00:00",
+   "closed_at": "2026-12-31 13:45:00+00:00"
   }
  ],
  "gate": [],
