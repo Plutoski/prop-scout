@@ -11713,10 +11713,10 @@
    "r_hold": -1.143,
    "r_jaybe": -1.143,
    "r_swift": -1.143,
-   "r_twin": null,
+   "r_twin": 0.357,
    "zone_far": 0.7636,
    "swift_status": "loss",
-   "twin_status": "open",
+   "twin_status": "half_win",
    "filled_at": "2026-12-31 01:45:00+00:00",
    "closed_at": "2026-12-31 07:00:00+00:00"
   },
@@ -12265,8 +12265,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.04701
+   "r_twin": -1.144,
+   "zone_far": 0.04701,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
