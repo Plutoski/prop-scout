@@ -11322,8 +11322,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 48213.07031
+   "r_twin": -1.135,
+   "zone_far": 48213.07031,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11337,12 +11341,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 1557.44995
+   "zone_far": 1557.44995,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11360,8 +11368,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.7419
+   "r_twin": -1.285,
+   "zone_far": 0.7419,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11375,12 +11387,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 454.54999
+   "zone_far": 454.54999,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11394,12 +11410,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 0.04567
+   "r_twin": -1.244,
+   "zone_far": 0.04567,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11413,12 +11433,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 5.493
+   "r_twin": -1.239,
+   "zone_far": 5.493,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11432,12 +11456,16 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 179.83
+   "r_twin": -1.164,
+   "zone_far": 179.83,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11451,12 +11479,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04408
+   "zone_far": 0.04408,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11474,8 +11506,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 2.4915
+   "r_twin": -1.131,
+   "zone_far": 2.4915,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -11489,12 +11525,35 @@
    "strict": true,
    "alerted": false,
    "created": "2026-12-31 00:30:45.851834+00:00",
+   "status": "cancelled",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 4.7347,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "EURUSD",
+   "direction": "SELL",
+   "entry": 1.06259,
+   "stop": 1.06321,
+   "target": 1.05988,
+   "rr": 3.64,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 01:00:56.694955+00:00",
    "status": "pending",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 4.7347
+   "zone_far": 1.06315
   }
  ],
  "gate": [],
