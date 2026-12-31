@@ -12171,6 +12171,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.12617
+  },
+  {
+   "strategy": "A",
+   "symbol": "UNIUSD",
+   "direction": "SELL",
+   "entry": 5.0078,
+   "stop": 5.03541,
+   "target": 4.7509,
+   "rr": 7.46,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2026-12-31 04:45:38.409993+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 5.0329
   }
  ],
  "gate": [],
