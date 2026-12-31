@@ -1,9 +1,9 @@
 {
- "scanned_at": "2026-12-31T06:45:25+00:00",
+ "scanned_at": "2026-12-31T19:58:03+00:00",
  "sources": [
   {
    "source": "Remotive",
-   "fetched": 80,
+   "fetched": 72,
    "error": null
   },
   {
@@ -36,46 +36,15 @@
    ],
    "group": "Generalist",
    "score": 8,
-   "age_days": 0,
+   "age_days": 1,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 0 days ago",
+   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
    "first_seen": "2026-12-30T19:42:37+00:00"
-  },
-  {
-   "title": "$6K Monthly Customer Service Agent",
-   "company": "LaBottega USA",
-   "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
-   "source": "RemoteOK",
-   "location": "Remote",
-   "posted": "2026-12-23T16:19:41+00:00",
-   "tags": [
-    "customer support",
-    "sales",
-    "virtual assistant",
-    "admin",
-    "marketing",
-    "finance",
-    "exec",
-    "full time",
-    "accounting",
-    "front end"
-   ],
-   "group": "Generalist",
-   "score": 6,
-   "age_days": 7,
-   "score_parts": {
-    "role": 3,
-    "location": 1,
-    "level": 1,
-    "fresh": 1
-   },
-   "why": "'customer service' in the title; remote (location not stated); entry-level / flexible signs; posted 7 days ago",
-   "first_seen": "2026-12-29T07:21:51+00:00"
   },
   {
    "title": "Full-Time Video Editor (Remote, Overseas)",
@@ -112,14 +81,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 26,
+   "age_days": 27,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 26 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 27 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -157,40 +126,46 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 29,
+   "age_days": 30,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 29 days ago",
+   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 30 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
-   "title": "Video Editor",
-   "company": "Awe Inspired",
-   "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+   "title": "$6K Monthly Customer Service Agent",
+   "company": "LaBottega USA",
+   "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
    "source": "RemoteOK",
    "location": "Remote",
-   "posted": "2026-12-22T22:51:47+00:00",
+   "posted": "2026-12-23T16:19:41+00:00",
    "tags": [
-    "design",
-    "video",
-    "ecommerce",
-    "social media"
+    "customer support",
+    "exec",
+    "sales",
+    "marketing",
+    "finance",
+    "full time",
+    "accounting",
+    "virtual assistant",
+    "admin",
+    "front end"
    ],
    "group": "Generalist",
-   "score": 5,
+   "score": 4,
    "age_days": 8,
    "score_parts": {
     "role": 3,
     "location": 1,
-    "level": 1,
+    "level": 0,
     "fresh": 0
    },
-   "why": "'editor' in the title; remote (location not stated); entry-level / flexible signs; posted 8 days ago",
-   "first_seen": "2026-12-23T23:12:21+00:00"
+   "why": "'customer service' in the title; remote (location not stated); no entry-level signs; posted 8 days ago",
+   "first_seen": "2026-12-29T07:21:51+00:00"
   }
  ]
 }
