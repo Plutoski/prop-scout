@@ -13020,12 +13020,16 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-01 04:30:35.609021+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 40.13
+   "r_twin": -1.241,
+   "zone_far": 40.13,
+   "swift_status": "cancelled",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
