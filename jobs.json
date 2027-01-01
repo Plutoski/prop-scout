@@ -1,5 +1,5 @@
 {
- "scanned_at": "2027-01-01T07:11:58+00:00",
+ "scanned_at": "2027-01-01T20:00:03+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -36,14 +36,14 @@
    ],
    "group": "Generalist",
    "score": 8,
-   "age_days": 1,
+   "age_days": 2,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 2
    },
-   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 1 day ago",
+   "why": "'customer support' in the title; remote worldwide; entry-level / flexible signs; posted 2 days ago",
    "first_seen": "2026-12-30T19:42:37+00:00"
   },
   {
@@ -81,14 +81,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 27,
+   "age_days": 28,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 27 days ago",
+   "why": "'writer' in the title; remote worldwide; entry-level / flexible signs; posted 28 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
@@ -115,28 +115,6 @@
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
-   "title": "Community Specialist (Support & Social Media) - Remote",
-   "company": "Meowtel",
-   "url": "https://weworkremotely.com/remote-jobs/meowtel-community-specialist-support-social-media-remote?utm_source=rss&utm_medium=feed&utm_campaign=remote-customer-support-jobs",
-   "source": "We Work Remotely",
-   "location": "Anywhere in the World",
-   "posted": "2026-12-01T19:47:17+00:00",
-   "tags": [
-    "Customer Support"
-   ],
-   "group": "Generalist",
-   "score": 6,
-   "age_days": 30,
-   "score_parts": {
-    "role": 3,
-    "location": 2,
-    "level": 1,
-    "fresh": 0
-   },
-   "why": "'community' in the title; remote worldwide; entry-level / flexible signs; posted 30 days ago",
-   "first_seen": "2026-12-18T01:26:00+00:00"
-  },
-  {
    "title": "$6K Monthly Customer Service Agent",
    "company": "LaBottega USA",
    "url": "https://remoteOK.com/remote-jobs/remote-6k-monthly-customer-service-agent-labottega-usa-1139468",
@@ -157,14 +135,14 @@
    ],
    "group": "Generalist",
    "score": 4,
-   "age_days": 8,
+   "age_days": 9,
    "score_parts": {
     "role": 3,
     "location": 1,
     "level": 0,
     "fresh": 0
    },
-   "why": "'customer service' in the title; remote (location not stated); no entry-level signs; posted 8 days ago",
+   "why": "'customer service' in the title; remote (location not stated); no entry-level signs; posted 9 days ago",
    "first_seen": "2026-12-29T07:21:51+00:00"
   }
  ]
