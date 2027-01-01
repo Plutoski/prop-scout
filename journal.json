@@ -13135,13 +13135,13 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-01 11:00:43.013735+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.181,
    "zone_far": 0.12652,
-   "swift_status": "pending",
+   "swift_status": "cancelled",
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
@@ -13300,8 +13300,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 49061.94141
+   "r_twin": -1.268,
+   "zone_far": 49061.94141,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -13319,8 +13323,31 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
+   "r_twin": -1.266,
+   "zone_far": 0.04635,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "XLMUSD",
+   "direction": "BUY",
+   "entry": 0.1074,
+   "stop": 0.10705,
+   "target": 0.11086,
+   "rr": 7.3,
+   "score": 6,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-01 14:15:35.175625+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.04635
+   "zone_far": 0.10708
   }
  ],
  "gate": [],
