@@ -13716,6 +13716,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.5687999725341797
+  },
+  {
+   "strategy": "B",
+   "symbol": "SUIUSD",
+   "direction": "SELL",
+   "entry": 0.5633,
+   "stop": 0.56938,
+   "target": 0.5379,
+   "rr": 3.66,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2027-01-01 19:30:31.746718+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.5687000155448914
   }
  ],
  "gate": [],
