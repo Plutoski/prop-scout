@@ -13370,7 +13370,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.3346000015735626
+   "zone_far": 0.3346000015735626,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -13485,6 +13489,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.5454999804496765
+  },
+  {
+   "strategy": "B",
+   "symbol": "XLMUSD",
+   "direction": "SELL",
+   "entry": 0.10768,
+   "stop": 0.10824,
+   "target": 0.1052,
+   "rr": 3.57,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2027-01-01 15:00:42.546055+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.10813199728727341
   }
  ],
  "gate": [],
