@@ -1,5 +1,5 @@
 {
- "scanned_at": "2026-12-31T19:58:03+00:00",
+ "scanned_at": "2027-01-01T07:11:58+00:00",
  "sources": [
   {
    "source": "Remotive",
@@ -58,14 +58,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 8,
+   "age_days": 9,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 8 days ago",
+   "why": "'editor' in the title; remote worldwide; entry-level / flexible signs; posted 9 days ago",
    "first_seen": "2026-12-22T23:17:08+00:00"
   },
   {
@@ -104,14 +104,14 @@
    ],
    "group": "Generalist",
    "score": 6,
-   "age_days": 28,
+   "age_days": 29,
    "score_parts": {
     "role": 3,
     "location": 2,
     "level": 1,
     "fresh": 0
    },
-   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 28 days ago",
+   "why": "'copywriter' in the title; remote worldwide; entry-level / flexible signs; posted 29 days ago",
    "first_seen": "2026-12-18T01:26:00+00:00"
   },
   {
