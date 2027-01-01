@@ -12961,6 +12961,25 @@
    "twin_status": "loss",
    "filled_at": "2027-01-01 02:30:00+00:00",
    "closed_at": "2027-01-01 02:30:00+00:00"
+  },
+  {
+   "strategy": "B",
+   "symbol": "ETCUSD",
+   "direction": "BUY",
+   "entry": 4.63,
+   "stop": 4.59144,
+   "target": 4.912,
+   "rr": 6.27,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2027-01-01 03:00:39.991273+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 4.5970001220703125
   }
  ],
  "gate": [],
