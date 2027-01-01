@@ -12836,16 +12836,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 21:45:48.485797+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
-   "r_twin": null,
+   "status": "loss",
+   "r_hold": -1.206,
+   "r_jaybe": -1.206,
+   "r_swift": -1.206,
+   "r_twin": -1.206,
    "zone_far": 0.09399,
-   "swift_status": "open",
-   "twin_status": "open",
+   "swift_status": "loss",
+   "twin_status": "loss",
    "filled_at": "2027-01-01 01:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2027-01-01 02:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -12859,16 +12859,16 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 22:00:39.920266+00:00",
-   "status": "open",
-   "r_hold": null,
-   "r_jaybe": null,
-   "r_swift": null,
-   "r_twin": null,
+   "status": "loss",
+   "r_hold": -1.218,
+   "r_jaybe": -1.218,
+   "r_swift": -1.218,
+   "r_twin": -1.218,
    "zone_far": 0.09402,
-   "swift_status": "open",
-   "twin_status": "open",
+   "swift_status": "loss",
+   "twin_status": "loss",
    "filled_at": "2027-01-01 01:15:00+00:00",
-   "closed_at": null
+   "closed_at": "2027-01-01 02:00:00+00:00"
   },
   {
    "strategy": "A",
@@ -12910,7 +12910,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 49617.66016
+   "zone_far": 49617.66016,
+   "swift_status": "pending",
+   "twin_status": "pending",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -12928,8 +12932,12 @@
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
-   "r_twin": null,
-   "zone_far": 4.699
+   "r_twin": -1.222,
+   "zone_far": 4.699,
+   "swift_status": "pending",
+   "twin_status": "loss",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
