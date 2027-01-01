@@ -13618,15 +13618,15 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-01 16:30:38.307048+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.292,
    "zone_far": 0.04365,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2027-01-01 18:15:00+00:00",
    "closed_at": null
   },
   {
