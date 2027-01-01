@@ -13738,7 +13738,11 @@
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 0.5687000155448914
+   "zone_far": 0.5687000155448914,
+   "swift_status": "pending",
+   "twin_status": "open",
+   "filled_at": null,
+   "closed_at": null
   }
  ],
  "gate": [],
