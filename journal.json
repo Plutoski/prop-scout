@@ -13095,6 +13095,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.0431
+  },
+  {
+   "strategy": "A",
+   "symbol": "BTCUSD",
+   "direction": "BUY",
+   "entry": 49165.08984,
+   "stop": 49054.57422,
+   "target": 49690.98828,
+   "rr": 3.53,
+   "score": 4,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-01 10:15:35.531045+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 49064.62109
   }
  ],
  "gate": [],
