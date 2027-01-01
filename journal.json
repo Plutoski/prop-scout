@@ -13674,6 +13674,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "B",
+   "symbol": "AVAXUSD",
+   "direction": "SELL",
+   "entry": 5.661,
+   "stop": 5.70468,
+   "target": 5.444,
+   "rr": 4.28,
+   "score": 8,
+   "strict": true,
+   "alerted": false,
+   "created": "2027-01-01 18:15:56.494942+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 5.698999881744385
   }
  ],
  "gate": [],
