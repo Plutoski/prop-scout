@@ -12660,7 +12660,7 @@
    "zone_far": 60.91,
    "swift_status": "open",
    "twin_status": "open",
-   "filled_at": "2026-12-31 22:15:00+00:00",
+   "filled_at": "2027-01-01 09:45:00+00:00",
    "closed_at": null
   },
   {
@@ -12721,15 +12721,15 @@
    "strict": false,
    "alerted": false,
    "created": "2026-12-31 17:15:36.898527+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": -1.094,
    "zone_far": 60.92,
-   "swift_status": "pending",
+   "swift_status": "open",
    "twin_status": "loss",
-   "filled_at": null,
+   "filled_at": "2027-01-01 09:45:00+00:00",
    "closed_at": null
   },
   {
@@ -12905,15 +12905,15 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-01 01:45:39.902946+00:00",
-   "status": "pending",
+   "status": "open",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
    "zone_far": 49617.66016,
-   "swift_status": "pending",
-   "twin_status": "pending",
-   "filled_at": null,
+   "swift_status": "open",
+   "twin_status": "open",
+   "filled_at": "2027-01-01 09:45:00+00:00",
    "closed_at": null
   },
   {
@@ -13076,6 +13076,25 @@
    "twin_status": "pending",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "HBARUSD",
+   "direction": "BUY",
+   "entry": 0.04328,
+   "stop": 0.04308,
+   "target": 0.04534,
+   "rr": 8.03,
+   "score": 3,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-01 10:00:38.298959+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.0431
   }
  ],
  "gate": [],
