@@ -153,6 +153,43 @@ def test_every_market_has_costs_and_history_and_locked_tests_stay_put():
     assert set(contest.EXPECTED_MARKETS) == set(scanner.CORE_MARKETS) - {"XAGUSD"}
 
 
+def test_binance_backup_when_yahoo_crypto_is_stale():
+    import scanner as sc
+    now = pd.Timestamp("2027-01-01 00:10", tz="UTC")
+    def yahoo(t, period, interval):                       # frozen at 22:00 like 31 Dec
+        step = sc.BAR[interval]
+        idx = pd.date_range(end=pd.Timestamp("2026-12-31 22:00", tz="UTC"), periods=50, freq=step)
+        return pd.DataFrame({"Open": 1.0, "High": 1.1, "Low": 0.9, "Close": 1.0}, index=idx)
+    calls = []
+    def fake_get(url):
+        calls.append(url)
+        interval = url.split("interval=")[1].split("&")[0]
+        n = int(url.split("limit=")[1].split("&")[0])
+        step = int(sc.BAR[interval].total_seconds() * 1000)
+        end = int(url.split("endTime=")[1]) if "endTime=" in url else int(now.timestamp() * 1000)
+        start = end - n * step
+        return [[start + i * step, "2", "2.2", "1.8", "2.1", "0"] for i in range(n)]
+    real_fetch, real_get = sc.fetch, sc._get_json
+    sc.fetch = yahoo
+    sc.binance_klines.__defaults__ = (fake_get,)
+    try:
+        d1, h1, m15 = sc.fetch_frames("BTCUSD", now=now)
+    finally:
+        sc.fetch = real_fetch
+        sc.binance_klines.__defaults__ = (real_get,)
+    assert float(m15["Close"].iloc[-1]) == 2.1 and sc.stale_minutes("BTCUSD", m15.index[-1], now) is None
+    assert len(h1) >= 24 * 59                              # 60 days of 1h needed 2 pages
+    assert any("endTime=" in u for u in calls) and all("BTCUSDT" in u for u in calls)
+
+
+def test_forex_holiday_is_not_stale():
+    import scanner as sc
+    now = pd.Timestamp("2027-01-01 00:10", tz="UTC")
+    assert sc.market_holiday(now) and sc.stale_minutes("EURUSD", pd.Timestamp("2026-12-31 22:00", tz="UTC"), now) is None
+    assert not sc.market_holiday(pd.Timestamp("2027-01-02 12:00", tz="UTC"))
+    assert sc.stale_minutes("BTCUSD", pd.Timestamp("2026-12-31 22:00", tz="UTC"), now) is not None   # crypto never closes
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

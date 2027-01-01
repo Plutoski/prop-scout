@@ -10,7 +10,9 @@ No AI in this file. It does the maths; the agent judges the results.
 Run it alone:   python scanner.py            (all markets)
                 python scanner.py XAUUSD     (one market)
 """
+import json
 import sys
+import urllib.request
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -66,6 +68,53 @@ H1_DAYS = 60           # 1H history used for sweeps and 4H structure
 def fetch(ticker, period, interval):
     df = yf.Ticker(ticker).history(period=period, interval=interval)
     return df[["Open", "High", "Low", "Close"]].dropna()
+
+
+# Backup source for crypto. Yahoo froze every crypto market at 22:00 UTC on 31 Dec 2026
+# for hours, so when Yahoo's crypto candles are stale the scanner asks Binance's public
+# market-data mirrors instead (no key; read-only). Same candles Prop Scout's tests use.
+BINANCE_HOSTS = ("https://data-api.binance.vision", "https://api.binance.us")
+BINANCE_SYMBOL = {s: s[:-3] + "USDT" for s in MARKETS if s not in ("EURUSD", "GBPUSD", "AUDUSD", "XAUUSD", "XAGUSD")}
+BINANCE_LIMIT = 1000
+
+
+def _get_json(url, timeout=15):
+    req = urllib.request.Request(url, headers={"User-Agent": "prop-scout"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def binance_klines(sym, interval, days, get=_get_json):
+    """Recent candles for a crypto market from Binance (first host that answers).
+    Returns Open/High/Low/Close indexed by UTC candle open time, oldest first."""
+    pair = BINANCE_SYMBOL[sym]
+    step = BAR[interval]
+    need = int(pd.Timedelta(days=days) / step)
+    last_err = None
+    for host in BINANCE_HOSTS:
+        try:
+            rows, end = [], None
+            while len(rows) < need:
+                n = min(BINANCE_LIMIT, need - len(rows))
+                url = f"{host}/api/v3/klines?symbol={pair}&interval={interval}&limit={n}"
+                if end is not None:
+                    url += f"&endTime={end}"
+                batch = get(url)
+                if not batch:
+                    break
+                rows = batch + rows
+                end = int(batch[0][0]) - 1
+                if len(batch) < n:
+                    break
+            if not rows:
+                continue
+            idx = pd.to_datetime([int(r[0]) for r in rows], unit="ms", utc=True)
+            df = pd.DataFrame({"Open": [float(r[1]) for r in rows], "High": [float(r[2]) for r in rows],
+                               "Low": [float(r[3]) for r in rows], "Close": [float(r[4]) for r in rows]}, index=idx)
+            return df[~df.index.duplicated()].sort_index()
+        except Exception as err:               # try the next host
+            last_err = err
+    raise RuntimeError(f"Binance backup failed for {sym}: {last_err}")
 
 
 def swings(df, n=SWING_N):
@@ -201,6 +250,16 @@ def zones_15m(m15):
 CRYPTO = ("BTCUSD", "ETHUSD", "SOLUSD", "XRPUSD", "BNBUSD", "DOGEUSD", "ADAUSD") + tuple(EXTRA_CRYPTO)
 
 
+def market_holiday(now):
+    """Forex and metals close for Christmas Day and New Year's Day (from the evening
+    before, about 21:00 UTC, until about 22:00 UTC on the day)."""
+    for month, day in ((12, 25), (1, 1)):
+        day_of = pd.Timestamp(year=now.year, month=month, day=day, tz="UTC")
+        if day_of - pd.Timedelta(hours=3) <= now < day_of + pd.Timedelta(hours=22):
+            return True
+    return False
+
+
 def stale_minutes(sym, last_candle, now=None):
     """How many minutes old the data is, IF that is too old to trust; else None.
     (Bug found 18 Dec: Yahoo sent ETHUSD data ending 2 hours early, and the
@@ -212,7 +271,7 @@ def stale_minutes(sym, last_candle, now=None):
         return round(age) if age > 45 else None
     wd, hr = now.weekday(), now.hour          # forex/metals close at the weekend
     weekend = wd == 5 or (wd == 4 and hr >= 21) or (wd == 6 and hr < 22)
-    if weekend:
+    if weekend or market_holiday(now):
         return None
     return round(age) if age > 90 else None
 
@@ -256,12 +315,30 @@ def closed_only(df, interval, now=None):
 
 
 def fetch_frames(sym, now=None):
-    """Live data for one market, finished candles only. Returns (d1, h1, m15)."""
+    """Live data for one market, finished candles only. Returns (d1, h1, m15).
+    Crypto falls back to Binance when Yahoo's candles are missing or stale."""
     t = MARKETS[sym]
     now = now or pd.Timestamp.now(tz="UTC")
-    return (closed_only(fetch(t, "1y", "1d"), "1d", now),
-            closed_only(fetch(t, f"{H1_DAYS}d", "1h"), "1h", now),
-            closed_only(fetch(t, f"{M15_DAYS}d", "15m"), "15m", now))
+    try:
+        frames = (closed_only(fetch(t, "1y", "1d"), "1d", now),
+                  closed_only(fetch(t, f"{H1_DAYS}d", "1h"), "1h", now),
+                  closed_only(fetch(t, f"{M15_DAYS}d", "15m"), "15m", now))
+    except Exception as err:
+        if sym not in BINANCE_SYMBOL:
+            raise
+        print(f"{sym}: Yahoo failed ({err}); using Binance")
+        frames = (pd.DataFrame(),) * 3
+    if sym in BINANCE_SYMBOL:
+        m15 = frames[2]
+        if m15.empty or stale_minutes(sym, m15.index[-1], now):
+            try:
+                frames = (closed_only(binance_klines(sym, "1d", 365), "1d", now),
+                          closed_only(binance_klines(sym, "1h", H1_DAYS), "1h", now),
+                          closed_only(binance_klines(sym, "15m", M15_DAYS), "15m", now))
+                print(f"{sym}: Yahoo stale or empty, used Binance candles")
+            except Exception as err:
+                print(f"{sym}: {err}")
+    return frames
 
 
 def scan(symbol):
