@@ -16125,8 +16125,8 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-02 11:45:34.470654+00:00",
-   "status": "open",
-   "r_hold": null,
+   "status": "loss",
+   "r_hold": -1.229,
    "r_jaybe": 0.271,
    "r_swift": 0.271,
    "r_twin": -1.229,
@@ -16134,7 +16134,7 @@
    "swift_status": "half_win",
    "twin_status": "loss",
    "filled_at": "2027-01-02 12:30:00+00:00",
-   "closed_at": null
+   "closed_at": "2027-01-02 13:45:00+00:00"
   }
  ],
  "gate": [],
