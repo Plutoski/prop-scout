@@ -15763,6 +15763,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 39.258
+  },
+  {
+   "strategy": "A",
+   "symbol": "SOLUSD",
+   "direction": "SELL",
+   "entry": 58.39,
+   "stop": 58.654,
+   "target": 56.84,
+   "rr": 4.84,
+   "score": 7,
+   "strict": true,
+   "alerted": false,
+   "created": "2027-01-02 03:00:42.522775+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 58.63
   }
  ],
  "gate": [],
