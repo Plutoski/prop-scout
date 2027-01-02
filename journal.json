@@ -15872,12 +15872,16 @@
    "strict": false,
    "alerted": false,
    "created": "2027-01-02 05:30:39.135114+00:00",
-   "status": "pending",
+   "status": "cancelled",
    "r_hold": null,
    "r_jaybe": null,
    "r_swift": null,
    "r_twin": null,
-   "zone_far": 2.5738
+   "zone_far": 2.5738,
+   "swift_status": "cancelled",
+   "twin_status": "cancelled",
+   "filled_at": null,
+   "closed_at": null
   },
   {
    "strategy": "A",
@@ -15954,6 +15958,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.501
+  },
+  {
+   "strategy": "A",
+   "symbol": "NEARUSD",
+   "direction": "SELL",
+   "entry": 2.502,
+   "stop": 2.52741,
+   "target": 2.3548,
+   "rr": 5.08,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-02 06:00:41.728523+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 2.5251
   }
  ],
  "gate": [],
