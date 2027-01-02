@@ -15609,6 +15609,25 @@
    "r_swift": null,
    "r_twin": null,
    "zone_far": 0.04234
+  },
+  {
+   "strategy": "A",
+   "symbol": "HBARUSD",
+   "direction": "SELL",
+   "entry": 0.0431,
+   "stop": 0.04359,
+   "target": 0.03965,
+   "rr": 6.22,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-02 00:45:36.760785+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 0.04355
   }
  ],
  "gate": [],
