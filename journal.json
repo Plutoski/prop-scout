@@ -15997,6 +15997,25 @@
    "twin_status": "loss",
    "filled_at": null,
    "closed_at": null
+  },
+  {
+   "strategy": "A",
+   "symbol": "NEARUSD",
+   "direction": "SELL",
+   "entry": 2.502,
+   "stop": 2.52763,
+   "target": 2.3548,
+   "rr": 5.04,
+   "score": 5,
+   "strict": false,
+   "alerted": false,
+   "created": "2027-01-02 07:15:34.198107+00:00",
+   "status": "pending",
+   "r_hold": null,
+   "r_jaybe": null,
+   "r_swift": null,
+   "r_twin": null,
+   "zone_far": 2.5253
   }
  ],
  "gate": [],
